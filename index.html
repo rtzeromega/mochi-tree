@@ -645,30 +645,6 @@
       stroke-linejoin: round;
     }
 
-    .glass-glyph-btn.star-btn {
-      color: #f6dda6;
-      text-decoration: none;
-      animation: starBreathe 4.2s ease-in-out infinite;
-    }
-
-    .glass-glyph-btn.star-btn svg {
-      fill: currentColor;
-      stroke: none;
-    }
-
-    .glass-glyph-btn.star-btn:hover {
-      animation-play-state: paused;
-    }
-
-    @keyframes starBreathe {
-      0%, 100% {
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 rgba(230, 207, 163, 0);
-      }
-      50% {
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 20px rgba(230, 207, 163, 0.42);
-      }
-    }
-
     .badge-dot {
       position: absolute;
       top: -2px;
@@ -1542,17 +1518,20 @@
 
     @media (max-width: 680px) {
       #installationIsland {
-        top: 10px;
+        top: max(10px, env(safe-area-inset-top));
         left: 12px;
       }
       #topRightIcons {
-        top: 56px;
-        right: 12px;
-        gap: 6px;
+        top: calc(max(10px, env(safe-area-inset-top)) + 46px);
+        right: 10px;
+        max-width: calc(100vw - 20px);
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 5px;
       }
       .glass-glyph-btn {
-        width: 32px;
-        height: 32px;
+        width: 30px;
+        height: 30px;
       }
       #couturePaletteDock {
         left: 10px;
@@ -1566,13 +1545,718 @@
         display: none;
       }
     }
+
+    /* =========================================================================
+       3-Chapter Luxury Collector's Greeting Card & Hero Mochi Frog Blessing
+       ========================================================================= */
+    body.intro-ui-hidden #installationIsland,
+    body.intro-ui-hidden #topRightIcons,
+    body.intro-ui-hidden #dispenserDock,
+    body.intro-ui-hidden #spatialControlDock,
+    body.intro-ui-hidden #couturePaletteDock,
+    body.intro-ui-hidden #hearthPartyHud,
+    body.intro-ui-hidden #editorialPlaque {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    body.intro-ui-hidden #installationIsland {
+      transform: translate3d(0, -18px, 0) scale(0.97) !important;
+    }
+    body.intro-ui-hidden #topRightIcons {
+      transform: translate3d(0, -18px, 0) scale(0.97) !important;
+    }
+    body.intro-ui-hidden #couturePaletteDock {
+      transform: translate3d(-20px, -50%, 0) scale(0.97) !important;
+    }
+    body.intro-ui-hidden #dispenserDock {
+      transform: translate3d(20px, -50%, 0) scale(0.97) !important;
+    }
+    body.intro-ui-hidden #hearthPartyHud {
+      transform: translate3d(-50%, 20px, 0) scale(0.97) !important;
+    }
+    body.intro-ui-hidden #spatialControlDock {
+      transform: translate3d(-50%, 24px, 0) scale(0.97) !important;
+    }
+    body.intro-ui-hidden #editorialPlaque {
+      transform: translate3d(-16px, 16px, 0) scale(0.98) !important;
+    }
+
+    @media (max-width: 680px) {
+      body.intro-ui-hidden #couturePaletteDock {
+        transform: translate3d(-16px, -46%, 0) scale(0.85) !important;
+      }
+      body.intro-ui-hidden #dispenserDock {
+        transform: translate3d(16px, -46%, 0) scale(0.85) !important;
+      }
+    }
+
+    body.intro-ui-revealing #installationIsland,
+    body.intro-ui-revealing #topRightIcons,
+    body.intro-ui-revealing #dispenserDock,
+    body.intro-ui-revealing #spatialControlDock,
+    body.intro-ui-revealing #couturePaletteDock,
+    body.intro-ui-revealing #hearthPartyHud,
+    body.intro-ui-revealing #editorialPlaque {
+      transition: opacity 0.92s cubic-bezier(0.16, 1, 0.3, 1), transform 0.96s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    body.intro-ui-revealing #installationIsland { transition-delay: 0.04s !important; }
+    body.intro-ui-revealing #topRightIcons      { transition-delay: 0.09s !important; }
+    body.intro-ui-revealing #couturePaletteDock { transition-delay: 0.14s !important; }
+    body.intro-ui-revealing #dispenserDock      { transition-delay: 0.18s !important; }
+    body.intro-ui-revealing #editorialPlaque    { transition-delay: 0.22s !important; }
+    body.intro-ui-revealing #hearthPartyHud     { transition-delay: 0.25s !important; }
+    body.intro-ui-revealing #spatialControlDock { transition-delay: 0.29s !important; }
+
+    /* Chapter I: Obsidian-Velvet Collector's Shadow-Box Greeting Card */
+    #introCardCurtain {
+      position: fixed;
+      inset: 0;
+      z-index: 68;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse 56% 50% at 50% 46%, rgba(230, 207, 163, 0.08) 0%, rgba(12, 18, 19, 0.84) 52%, rgba(4, 7, 8, 0.96) 100%);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.95s linear;
+    }
+
+    #introCardCurtain.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #introCardStage {
+      position: relative;
+      perspective: 1800px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #introCardBook {
+      --card-rx: 0deg;
+      --card-ry: 0deg;
+      position: relative;
+      width: min(86vw, 396px);
+      height: min(74dvh, 512px);
+      min-height: min(416px, 68dvh);
+      transform-style: preserve-3d;
+      transform: rotateX(var(--card-rx)) rotateY(var(--card-ry));
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 22px;
+      box-shadow:
+        0 44px 115px rgba(0, 0, 0, 0.82),
+        0 12px 32px rgba(0, 0, 0, 0.55),
+        0 0 84px rgba(230, 207, 163, 0.07);
+    }
+
+    #introCardCurtain.unsealing #introCardBook {
+      transition: transform 1.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.85s ease;
+      transform: translate3d(0, 0, 60px) scale(1.05);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Hinged Double Gatefold Velvet Doors */
+    .card-velvet-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.2%;
+      background:
+        radial-gradient(120% 90% at 50% 35%, rgba(26, 36, 36, 0.72) 0%, rgba(11, 16, 17, 0.97) 58%, rgba(7, 10, 11, 0.99) 100%);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      transition: transform 1.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.92s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .card-velvet-door::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.055;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+      pointer-events: none;
+    }
+
+    #cardDoorLeft {
+      left: 0;
+      border-radius: 22px 0 0 22px;
+      transform-origin: left center;
+      border-top: 1px solid rgba(230, 207, 163, 0.22);
+      border-bottom: 1px solid rgba(230, 207, 163, 0.14);
+      border-left: 1px solid rgba(230, 207, 163, 0.22);
+      border-right: 0.5px solid rgba(230, 207, 163, 0.10);
+    }
+
+    #cardDoorRight {
+      right: 0;
+      border-radius: 0 22px 22px 0;
+      transform-origin: right center;
+      border-top: 1px solid rgba(230, 207, 163, 0.22);
+      border-bottom: 1px solid rgba(230, 207, 163, 0.14);
+      border-right: 1px solid rgba(230, 207, 163, 0.22);
+      border-left: 0.5px solid rgba(0, 0, 0, 0.55);
+    }
+
+    /* Recessed Brushed Champagne-Gold Hairline Border inside Gatefold */
+    #cardDoorLeft::after,
+    #cardDoorRight::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      bottom: 15px;
+      border-top: 1px solid rgba(230, 207, 163, 0.20);
+      border-bottom: 1px solid rgba(230, 207, 163, 0.16);
+      pointer-events: none;
+    }
+    #cardDoorLeft::after {
+      left: 15px;
+      right: 0;
+      border-left: 1px solid rgba(230, 207, 163, 0.20);
+      border-radius: 12px 0 0 12px;
+    }
+    #cardDoorRight::after {
+      right: 15px;
+      left: 0;
+      border-right: 1px solid rgba(230, 207, 163, 0.20);
+      border-radius: 0 12px 12px 0;
+    }
+
+    #introCardCurtain.unsealing #cardDoorLeft {
+      transform: rotateY(-132deg);
+      opacity: 0.16;
+    }
+    #introCardCurtain.unsealing #cardDoorRight {
+      transform: rotateY(132deg);
+      opacity: 0.16;
+    }
+
+    /* Card Front Minimalist Centerpiece (Generous Negative Space) */
+    #cardFrontContent {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(38px, 6.2vh, 54px) 28px clamp(32px, 5.2vh, 46px);
+      transform: translateZ(18px);
+      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    #introCardCurtain.unsealing #cardFrontContent {
+      opacity: 0;
+      transform: translate3d(0, -12px, 42px) scale(0.95);
+    }
+
+    .card-foil-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-foil-title {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(26px, 3.4vw, 32px);
+      letter-spacing: 0.11em;
+      background: linear-gradient(135deg, #fbf1dd 0%, #e7cda0 48%, #b99158 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 6px 24px rgba(230, 207, 163, 0.16);
+    }
+
+    .card-foil-rule {
+      width: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(230, 207, 163, 0.55), transparent);
+    }
+
+    /* Recessed Backlit Parisian Arched Shadow-Box Window */
+    #cardCameoWindow {
+      position: relative;
+      width: 152px;
+      height: 180px;
+      border-radius: 999px 999px 26px 26px;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(244, 214, 152, 0.24) 0%, rgba(42, 34, 24, 0.42) 48%, rgba(6, 9, 10, 0.94) 100%);
+      border: 1px solid rgba(230, 207, 163, 0.34);
+      box-shadow:
+        inset 0 10px 26px rgba(0, 0, 0, 0.78),
+        inset 0 -8px 20px rgba(230, 207, 163, 0.12),
+        0 14px 34px rgba(0, 0, 0, 0.55),
+        0 0 38px rgba(230, 207, 163, 0.09);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: border-color 0.35s var(--ease-silk), box-shadow 0.4s var(--ease-silk), transform 0.35s var(--ease-spring);
+    }
+
+    #cardCameoWindow::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 999px 999px 21px 21px;
+      border: 0.5px solid rgba(255, 244, 222, 0.16);
+      pointer-events: none;
+    }
+
+    #cardCameoWindow:hover {
+      border-color: rgba(245, 226, 188, 0.56);
+      box-shadow:
+        inset 0 10px 24px rgba(0, 0, 0, 0.72),
+        inset 0 -10px 24px rgba(230, 207, 163, 0.20),
+        0 18px 40px rgba(0, 0, 0, 0.62),
+        0 0 46px rgba(230, 207, 163, 0.16);
+      transform: translateY(-2px);
+    }
+
+    #cardCameoFrogCanvas {
+      width: 138px;
+      height: 142px;
+      margin-bottom: 8px;
+      display: block;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
+      pointer-events: none;
+    }
+
+    #cardGlazeWhisper {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translate3d(-50%, -4px, 0);
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(10, 14, 15, 0.72);
+      border: 0.5px solid rgba(230, 207, 163, 0.32);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      color: rgba(246, 235, 212, 0.88);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.32s var(--ease-silk), transform 0.36s var(--ease-silk);
+      pointer-events: none;
+    }
+
+    #cardGlazeWhisper.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    /* Sculpted Bordeaux-Crimson & Champagne-Gold Molten Wax Seal Clasp */
+    .card-seal-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    #waxSealOpenBtn {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border: none;
+      border-radius: 52% 48% 50% 50% / 49% 52% 48% 51%;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 34% 28%, #c9484b 0%, #8f2228 48%, #541015 88%, #3b0a0e 100%);
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.68),
+        0 0 24px rgba(188, 56, 62, 0.28),
+        inset 0 2px 4px rgba(255, 214, 198, 0.36),
+        inset 0 -4px 8px rgba(32, 4, 7, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f3dfb9;
+      transition: transform 0.42s var(--ease-spring), box-shadow 0.38s var(--ease-silk);
+    }
+
+    #waxSealOpenBtn::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 219, 174, 0.38);
+      box-shadow:
+        inset 0 2px 5px rgba(35, 5, 8, 0.65),
+        0 1px 0 rgba(255, 224, 190, 0.24);
+      pointer-events: none;
+    }
+
+    #waxSealOpenBtn svg {
+      width: 22px;
+      height: 22px;
+      stroke: #f3dfb9;
+      stroke-width: 1.45;
+      fill: rgba(243, 223, 185, 0.14);
+      filter: drop-shadow(0 1px 2px rgba(28, 4, 6, 0.72));
+      transition: transform 0.45s var(--ease-spring);
+    }
+
+    #waxSealOpenBtn:hover {
+      transform: scale(1.08) translateY(-1px);
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.74),
+        0 0 34px rgba(230, 207, 163, 0.26),
+        inset 0 2px 5px rgba(255, 228, 206, 0.48),
+        inset 0 -4px 8px rgba(32, 4, 7, 0.78);
+    }
+
+    #waxSealOpenBtn:hover svg {
+      transform: rotate(12deg) scale(1.06);
+    }
+
+    #waxSealOpenBtn:active {
+      transform: scale(0.94);
+    }
+
+    .card-seal-whisper {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.52em;
+      padding-left: 0.52em;
+      color: rgba(230, 207, 163, 0.56);
+      text-transform: uppercase;
+    }
+
+    /* =========================================================================
+       Chapter II: Post-Card Hero Mochi Frog Spotlight & Editorial Blessing Stage
+       ========================================================================= */
+    #blessingInterlude {
+      position: fixed;
+      inset: 0;
+      z-index: 62;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(6px, 1.6vh, 18px);
+      padding: clamp(18px, 3.6vh, 40px) 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.88s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.88s linear;
+    }
+
+    #blessingInterlude.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #blessingInterlude.exiting {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.82s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.82s linear;
+    }
+
+    #blessingBackdropVeil {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 37%, rgba(230, 207, 163, 0.11) 0%, rgba(8, 12, 14, 0.50) 46%, rgba(4, 6, 8, 0.78) 100%);
+      pointer-events: auto;
+    }
+
+    #blessingHeroWrap {
+      position: relative;
+      z-index: 2;
+      width: min(82vw, 332px);
+      height: min(43vh, 306px);
+      min-height: 204px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #blessingHeroWrap:active {
+      cursor: grabbing;
+    }
+
+    #blessingHeroCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Frameless Masked Luxury Editorial Blessing Typography */
+    #blessingEditorialBlock {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: min(90vw, 480px);
+      gap: 7px;
+      pointer-events: none;
+    }
+
+    .bless-mask-row {
+      overflow: hidden;
+      padding: 2px 6px;
+    }
+
+    .bless-mask-inner {
+      display: block;
+      opacity: 0;
+      transform: translate3d(0, 112%, 0);
+      transition: transform 0.96s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #blessingInterlude.active .bless-mask-row:nth-child(1) .bless-mask-inner {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition-delay: 0.12s;
+    }
+    #blessingInterlude.active .bless-mask-row:nth-child(2) .bless-mask-inner {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition-delay: 0.24s;
+    }
+    #blessingInterlude.active .bless-mask-row:nth-child(3) .bless-mask-inner {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition-delay: 0.38s;
+    }
+    #blessingInterlude.active .bless-mask-row:nth-child(4) .bless-mask-inner {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition-delay: 0.50s;
+    }
+    #blessingInterlude.active .bless-mask-row:nth-child(5) .bless-mask-inner {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition-delay: 0.64s;
+    }
+
+    #blessingInterlude.exiting .bless-mask-inner {
+      opacity: 0 !important;
+      transform: translate3d(0, -65%, 0) !important;
+      transition-duration: 0.52s !important;
+      transition-delay: 0s !important;
+    }
+
+    .bless-eyebrow {
+      font-size: 9.5px;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      text-transform: uppercase;
+      color: rgba(230, 207, 163, 0.66);
+    }
+
+    .bless-headline {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(28px, 4.4vw, 40px);
+      line-height: 1.14;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #fff8eb 0%, #ebd2a7 55%, #c59c62 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .bless-poem-line {
+      font-family: var(--font-editorial);
+      font-size: clamp(13.5px, 1.85vw, 15.5px);
+      line-height: 1.65;
+      letter-spacing: 0.14em;
+      color: rgba(247, 241, 230, 0.88);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.72);
+    }
+
+    .bless-cta-wrap {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    #blessingProgressTrack {
+      position: relative;
+      width: 124px;
+      height: 1.5px;
+      border-radius: 999px;
+      background: rgba(230, 207, 163, 0.16);
+      overflow: hidden;
+    }
+
+    #blessingProgressFill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(230, 207, 163, 0.45), #f6e4be);
+      box-shadow: 0 0 8px rgba(245, 226, 188, 0.65);
+      pointer-events: none;
+    }
+
+    @media (max-width: 680px), (max-height: 660px) {
+      #cardFrontContent {
+        padding: 26px 20px 24px;
+      }
+      #cardCameoWindow {
+        width: min(38vw, 138px);
+        height: min(24dvh, 164px);
+      }
+      #cardCameoFrogCanvas {
+        width: 88%;
+        height: auto;
+        margin-bottom: 6px;
+      }
+      #waxSealOpenBtn {
+        width: 54px;
+        height: 54px;
+      }
+      #blessingHeroWrap {
+        width: min(72vw, 270px);
+        height: min(35dvh, 240px);
+        min-height: 164px;
+      }
+      .bless-poem-line {
+        letter-spacing: 0.08em;
+      }
+    }
+
+    /* =========================================================================
+       GitHub Star Luxury Guidance (Top-Right Icon + Symmetrical Gallery Pill)
+       ========================================================================= */
+    a.glass-glyph-btn {
+      text-decoration: none;
+    }
+
+    .github-star-btn {
+      position: relative;
+    }
+
+    .github-star-btn .gh-star-spark {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3d1 0%, #e6cfa3 60%, rgba(230, 207, 163, 0) 100%);
+      box-shadow: 0 0 8px rgba(230, 207, 163, 0.85);
+      animation: ghStarPulse 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .github-star-btn.is-starred {
+      border-color: rgba(230, 207, 163, 0.46);
+      color: #f6e1b8;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.46), 0 0 18px rgba(230, 207, 163, 0.22);
+    }
+
+    .github-star-btn.is-starred .gh-star-spark {
+      animation: none;
+      opacity: 0.95;
+      transform: scale(1.1);
+    }
+
+    @keyframes ghStarPulse {
+      0%, 100% { opacity: 0.48; transform: scale(0.82); }
+      50%      { opacity: 1;    transform: scale(1.25); }
+    }
+
   </style>
 </head>
-<body>
+<body class="intro-ui-hidden">
   <div id="canvasContainer"></div>
   <div id="vignetteOverlay"></div>
   <div id="filmGrainOverlay" aria-hidden="true"></div>
   <canvas id="overlayFxCanvas"></canvas>
+
+  <!-- Chapter I: Obsidian-Velvet Collector's Shadow-Box Greeting Card -->
+  <section id="introCardCurtain" aria-label="MochiTree Winter Greeting Card">
+    <div id="introCardStage">
+      <div id="introCardBook">
+        <div id="cardDoorLeft" class="card-velvet-door" aria-hidden="true"></div>
+        <div id="cardDoorRight" class="card-velvet-door" aria-hidden="true"></div>
+
+        <div id="cardFrontContent">
+          <div class="card-foil-brand">
+            <span class="card-foil-title">MochiTree</span>
+            <span class="card-foil-rule" aria-hidden="true"></span>
+          </div>
+
+          <div id="cardCameoWindow" role="button" tabindex="0" aria-label="Interactive Mochi Frog Cameo" data-tip="轻触麻薯青蛙切换釉色 · Tap Mochi">
+            <span id="cardGlazeWhisper">原味奶黄釉</span>
+            <canvas id="cardCameoFrogCanvas" width="450" height="460"></canvas>
+          </div>
+
+          <div class="card-seal-cluster">
+            <button id="waxSealOpenBtn" type="button" aria-label="Unseal Winter Greeting Card" data-tip="启封冬日贺卡 · Unseal">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.6l2.3 6.1 6.1 2.3-6.1 2.3-2.3 6.1-2.3-6.1-6.1-2.3 6.1-2.3L12 2.6z"/>
+                <circle cx="12" cy="11" r="1.35"/>
+              </svg>
+            </button>
+            <span class="card-seal-whisper">轻 启</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter II: Hero Soft-Body Mochi Frog Spotlight & Editorial Blessing -->
+  <section id="blessingInterlude" aria-label="Winter Blessing Stage">
+    <div id="blessingBackdropVeil"></div>
+
+    <div id="blessingHeroWrap" data-tip="轻揉或拖拽麻薯青蛙互动 · Pet &amp; Spin">
+      <canvas id="blessingHeroCanvas"></canvas>
+    </div>
+
+    <div id="blessingEditorialBlock">
+      <div class="bless-mask-row">
+        <span class="bless-mask-inner bless-eyebrow" id="blessingEyebrow">WINTER SOFT-BODY EDITION</span>
+      </div>
+      <div class="bless-mask-row">
+        <h2 class="bless-mask-inner bless-headline">Merry Christmas</h2>
+      </div>
+      <div class="bless-mask-row">
+        <p class="bless-mask-inner bless-poem-line" id="blessingLine1">愿这一季松烟与暖金落满枝头</p>
+      </div>
+      <div class="bless-mask-row">
+        <p class="bless-mask-inner bless-poem-line" id="blessingLine2">软糯麻薯青蛙替你接住岁末所有的温柔与欢喜</p>
+      </div>
+      <div class="bless-mask-row">
+        <div class="bless-mask-inner bless-cta-wrap">
+          <div id="blessingProgressTrack" aria-hidden="true">
+            <span id="blessingProgressFill"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Hidden 1:1 Reference Mochi Frog 9-Angle Turntable & Dispenser Nozzle Assets -->
   <div id="mochiSpriteVault" hidden aria-hidden="true">
@@ -1668,6 +2352,21 @@
 
   <!-- Top-Right Pure Icon Glass Cluster -->
   <div id="topRightIcons">
+    <button id="replayCardBtn" class="glass-glyph-btn" type="button" aria-label="Replay Greeting Card" data-tip="重温冬日贺卡 · Greeting Card (R)">
+      <svg viewBox="0 0 24 24">
+        <rect x="3.5" y="3" width="17" height="18" rx="2.5"/>
+        <line x1="12" y1="3" x2="12" y2="21"/>
+        <circle cx="12" cy="12" r="2.6"/>
+      </svg>
+    </button>
+
+    <a id="githubStarBtn" class="glass-glyph-btn github-star-btn" href="https://github.com/xjsbx8/mochi-tree" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub" data-tip="点亮 GitHub Star · xjsbx8/mochi-tree">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+      </svg>
+      <span class="gh-star-spark" aria-hidden="true"></span>
+    </a>
+
     <button id="topAddCardBtn" class="glass-glyph-btn" type="button" aria-label="Compose Note">
       <svg viewBox="0 0 24 24">
         <rect x="2" y="4" width="20" height="16" rx="2.5"/>
@@ -1734,12 +2433,6 @@
         <line class="mute-slash" x1="22" y1="9" x2="16" y2="15"/>
       </svg>
     </button>
-
-    <a class="glass-glyph-btn star-btn" href="https://github.com/xjsbx8/mochi-tree" target="_blank" rel="noopener noreferrer" data-tip="点个 Star · Star on GitHub" aria-label="Star MochiTree on GitHub">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6z"/>
-      </svg>
-    </a>
   </div>
 
   <!-- Right-Side Wordless Sculptural Pull-Lever Dispenser -->
@@ -4044,7 +4737,9 @@
         document.body.classList.remove('zen-idle');
         if (zenTimer) clearTimeout(zenTimer);
         zenTimer = setTimeout(() => {
-          if (!document.getElementById('atelierDrawer').classList.contains('open') &&
+          if (!document.body.classList.contains('intro-ui-hidden') &&
+              !document.body.classList.contains('intro-ui-revealing') &&
+              !document.getElementById('atelierDrawer').classList.contains('open') &&
               !document.getElementById('cardStudioModal').classList.contains('open') &&
               !document.getElementById('cardViewerModal').classList.contains('open')) {
             document.body.classList.add('zen-idle');
@@ -5312,6 +6007,20 @@
       window.addEventListener('keydown', (e) => {
         const tag = (e.target && e.target.tagName) || '';
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (introCeremony.phase === 'card') {
+          if (e.code === 'Space' || e.code === 'Enter') {
+            e.preventDefault();
+            openIntroGreetingCard();
+          }
+          return;
+        }
+        if (introCeremony.phase === 'blessing') {
+          if (e.code === 'Space' || e.code === 'Enter' || e.code === 'Escape') {
+            e.preventDefault();
+            enterFullMochiTreeStage();
+          }
+          return;
+        }
         if (e.code === 'Space') {
           e.preventDefault();
           runAnimatedLeverDispense();
@@ -5321,6 +6030,7 @@
         else if (e.key === '4') setSpatialMode('nebula');
         else if (e.key === '5') setSpatialMode('vortex');
         else if (e.key.toLowerCase() === 'w') triggerMochiDominoWave();
+        else if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey) replayIntroGreetingCard();
       });
 
       // =========================================================================
@@ -5355,6 +6065,780 @@
         const nextVel = vel + force * dt;
         const nextCur = cur + nextVel * dt;
         return [nextCur, nextVel];
+      }
+
+      // =========================================================================
+      // 12B. 3-Chapter Greeting Card -> Hero Mochi Frog Blessing -> MochiTree Stage
+      // =========================================================================
+      const introCardCurtainEl   = document.getElementById('introCardCurtain');
+      const introCardBookEl      = document.getElementById('introCardBook');
+      const cardCameoWindowEl    = document.getElementById('cardCameoWindow');
+      const cardCameoCanvas      = document.getElementById('cardCameoFrogCanvas');
+      const cardCameoCtx         = cardCameoCanvas ? cardCameoCanvas.getContext('2d') : null;
+      const cardGlazeWhisperEl   = document.getElementById('cardGlazeWhisper');
+      const waxSealOpenBtnEl     = document.getElementById('waxSealOpenBtn');
+      const blessingInterludeEl  = document.getElementById('blessingInterlude');
+      const blessingBackdropEl   = document.getElementById('blessingBackdropVeil');
+      const blessingHeroWrapEl   = document.getElementById('blessingHeroWrap');
+      const blessingHeroCanvas   = document.getElementById('blessingHeroCanvas');
+      const blessingHeroCtx      = blessingHeroCanvas ? blessingHeroCanvas.getContext('2d') : null;
+      const blessingEyebrowEl    = document.getElementById('blessingEyebrow');
+      const blessingLine1El      = document.getElementById('blessingLine1');
+      const blessingLine2El      = document.getElementById('blessingLine2');
+      const blessingProgressEl   = document.getElementById('blessingProgressFill');
+      const replayCardBtnEl      = document.getElementById('replayCardBtn');
+
+      const GLAZE_BLESSINGS = {
+        classic: {
+          label: '原味奶黄釉',
+          eyebrow: 'CUSTARD GLAZE · WINTER EDITION',
+          line1: '愿这一季松烟与暖金落满枝头',
+          line2: '软糯麻薯青蛙替你接住岁末所有的温柔与欢喜'
+        },
+        matcha: {
+          label: '青瓷抹茶釉',
+          eyebrow: 'CELADON MATCHA · WINTER EDITION',
+          line1: '松雪初霁，茶烟与星光轻轻相拥',
+          line2: '愿新岁如青瓷麻薯青蛙般澄澈松弛，万事顺遂'
+        },
+        cocoa: {
+          label: '焦糖琥珀釉',
+          eyebrow: 'AMBER CARAMEL · WINTER EDITION',
+          line1: '炉火微温，琥珀流光映亮冬夜长街',
+          line2: '愿每一份软糯甜意，都化作你新年的暖阳'
+        },
+        berry: {
+          label: '丝绒莓果釉',
+          eyebrow: 'VELVET BERRY · WINTER EDITION',
+          line1: '绯红丝绒拂过冬夜星河与松针',
+          line2: '愿烂漫与惊喜常伴左右，岁岁皆有回甘'
+        }
+      };
+      const GLAZE_ORDER = ['classic', 'matcha', 'cocoa', 'berry'];
+
+      // Dedicated 450x460 offscreen compositors so 2D Hero & Cameo Mochi Frogs have
+      // crisp 3D-foreshortened gaze-tracking black pupils, specular catchlights & crossfaded angles!
+      const mochi2dCellA = document.createElement('canvas');
+      mochi2dCellA.width = CELL_W;
+      mochi2dCellA.height = CELL_H;
+      const mochi2dCtxA = mochi2dCellA.getContext('2d');
+
+      const mochi2dCellB = document.createElement('canvas');
+      mochi2dCellB.width = CELL_W;
+      mochi2dCellB.height = CELL_H;
+      const mochi2dCtxB = mochi2dCellB.getContext('2d');
+
+      function compositeSingleMochi2DCell(ctx, frameIdx, localLookDx, localLookDy, blinkAmt, moodKey, glazeKey, blushAmt) {
+        const f = clamp(Math.round(frameIdx), 0, 8);
+        const baseImg = turnImgEls[f];
+        if (!baseImg || !baseImg.complete || baseImg.naturalWidth === 0) return false;
+
+        ctx.clearRect(0, 0, CELL_W, CELL_H);
+        ctx.drawImage(baseImg, 0, 0, CELL_W, CELL_H);
+
+        const tint = GLAZE_TINTS[glazeKey] || null;
+        if (tint) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'source-atop';
+          ctx.fillStyle = tint.color;
+          ctx.globalAlpha = tint.alpha;
+          ctx.fillRect(0, 0, CELL_W, CELL_H);
+          ctx.restore();
+        }
+
+        const lidColor = tint ? tint.lid : '#fce95f';
+        const zenClose = moodKey === 'zen' ? 0.56 : 0.0;
+        const lidClose = clamp(Math.max(blinkAmt, zenClose), 0, 1);
+        const oy = clamp(localLookDy * MAX_EYE_OFFSET * 0.86, -MAX_EYE_OFFSET * 0.86, MAX_EYE_OFFSET * 0.86);
+
+        const eyeMeta = TURN_EYE_TABLE[f];
+        [eyeMeta.re, eyeMeta.le].forEach((e) => {
+          const ex = e[0] * SCALE_RIG;
+          const ey = e[1] * SCALE_RIG;
+          const erx = e[2] * SCALE_RIG;
+          const ery = e[3] * SCALE_RIG;
+          const evis = e[4];
+          if (evis <= 0.04 || erx <= 0.25) return;
+
+          const foreshorten = erx / (14.2 * SCALE_RIG);
+          const ox = clamp(localLookDx * MAX_EYE_OFFSET * 1.12 * foreshorten, -erx * 0.66, erx * 0.66);
+
+          ctx.save();
+          ctx.globalAlpha = clamp(evis * 1.25, 0, 1);
+          ctx.fillStyle = '#0a0d0e';
+          ctx.beginPath();
+          ctx.ellipse(ex + ox, ey + oy, erx, ery, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Warm dual gallery catchlights on the pupils for lively luxury close-up realism
+          if (lidClose < 0.55) {
+            ctx.fillStyle = 'rgba(255, 250, 238, 0.88)';
+            ctx.beginPath();
+            ctx.ellipse(ex + ox - erx * 0.28, ey + oy - ery * 0.30, Math.max(0.9, erx * 0.22), Math.max(0.9, ery * 0.22), 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(245, 222, 178, 0.45)';
+            ctx.beginPath();
+            ctx.arc(ex + ox + erx * 0.24, ey + oy + ery * 0.26, Math.max(0.55, erx * 0.11), 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (lidClose > 0.02) {
+            ctx.beginPath();
+            ctx.ellipse(ex, ey, Math.max(4, erx * 1.85), 13.5, 0, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.fillStyle = lidColor;
+            ctx.fillRect(ex - 16, ey - 15, 32, lidClose * 28);
+          }
+          ctx.restore();
+
+          // Soft Rosy Cheek Blush below outer eye corner
+          if (blushAmt > 0.02 && evis > 0.25) {
+            const cheekSide = e === eyeMeta.re ? -1 : 1;
+            const bx = ex + cheekSide * (erx * 1.15);
+            const by = ey + 15.5;
+            const bGrad = ctx.createRadialGradient(bx, by, 1, bx, by, 13.5 * foreshorten + 3);
+            bGrad.addColorStop(0, `rgba(228, 114, 118, ${(0.42 * blushAmt * evis).toFixed(3)})`);
+            bGrad.addColorStop(1, 'rgba(228, 114, 118, 0)');
+            ctx.save();
+            ctx.fillStyle = bGrad;
+            ctx.beginPath();
+            ctx.arc(bx, by, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        });
+
+        if (moodKey === 'happy' && f >= 6) {
+          const smileVis = (f - 5.5) / 2.5;
+          const shiftX = (8 - f) * 12;
+          const widthScale = 0.55 + 0.45 * smileVis;
+          const mx = 227 + shiftX;
+          const halfM = 18 * widthScale;
+          ctx.save();
+          ctx.globalAlpha = clamp(smileVis, 0, 1);
+          ctx.fillStyle = '#6e2c22';
+          ctx.beginPath();
+          ctx.moveTo(mx - halfM, 89);
+          ctx.quadraticCurveTo(mx, 91, mx + halfM, 89);
+          ctx.quadraticCurveTo(mx, 103, mx - halfM, 89);
+          ctx.fill();
+          ctx.restore();
+        }
+        return true;
+      }
+
+      // Draw smoothly crossfaded 360° soft-body Mochi Frog anchored at footY
+      function drawSoftMochiFrog2D(destCtx, cx, footY, drawW, drawH, opts) {
+        const yawRad = opts.yawRad || 0; // 0 = facing viewer directly
+        const normYaw = Math.atan2(Math.sin(yawRad), Math.cos(yawRad)); // [-PI, PI]
+        const absDeg = Math.abs(normYaw) * (180 / Math.PI); // 0° front -> 180° back
+        const angleIdx = clamp(8.0 - absDeg / 22.5, 0.0, 8.0);
+        const flipX = normYaw > 0.001;
+        const f0 = Math.floor(angleIdx);
+        const f1 = Math.min(8, f0 + 1);
+        const mix = angleIdx - f0;
+
+        const localDx = flipX ? -opts.lookDx : opts.lookDx;
+        const ok0 = compositeSingleMochi2DCell(mochi2dCtxA, f0, localDx, opts.lookDy, opts.blink, opts.mood, opts.glaze, opts.blush);
+        if (!ok0) return;
+        if (mix > 0.01 && f1 !== f0) {
+          compositeSingleMochi2DCell(mochi2dCtxB, f1, localDx, opts.lookDy, opts.blink, opts.mood, opts.glaze, opts.blush);
+        }
+
+        const squish = opts.squish || 0;
+        const sx = (1 + squish * 0.22) * (flipX ? -1 : 1);
+        const sy = 1 - squish * 0.20;
+        // Feet sit at y=450/460 inside the 450x460 frame
+        const footAnchorRatio = 450 / 460;
+
+        destCtx.save();
+        destCtx.translate(cx, footY);
+        if (opts.tiltRad) destCtx.rotate(opts.tiltRad);
+        destCtx.scale(sx, sy);
+
+        const x0 = -drawW * 0.5;
+        const y0 = -drawH * footAnchorRatio;
+
+        destCtx.globalAlpha = (opts.alpha === undefined ? 1 : opts.alpha) * (1 - mix * (f1 !== f0 ? 0.45 : 0));
+        destCtx.drawImage(mochi2dCellA, x0, y0, drawW, drawH);
+
+        if (mix > 0.01 && f1 !== f0) {
+          destCtx.globalAlpha = (opts.alpha === undefined ? 1 : opts.alpha) * mix;
+          destCtx.drawImage(mochi2dCellB, x0, y0, drawW, drawH);
+        }
+        destCtx.restore();
+      }
+
+      const introCeremony = {
+        phase: 'card', // 'card' | 'blessing' | 'tree'
+        cardHoverX: 0,
+        cardHoverY: 0,
+        cameoSquish: 0,
+        cameoSquishVel: 0,
+        cameoHop: 0,
+        cameoHopVel: 0,
+        cameoYaw: 0,
+        cameoYawVel: 0,
+        cameoBlush: 0.16,
+        whisperTimer: null,
+
+        blessingDuration: 4.2,
+        blessingElapsed: 0,
+        heroScale: 0.35,
+        heroScaleVel: 0,
+        heroSquish: 0,
+        heroSquishVel: 0,
+        heroTilt: 0,
+        heroTiltVel: 0,
+        heroYaw: 0,
+        heroYawTarget: 0,
+        heroYawVel: 0,
+        heroBlush: 0.22,
+        heroHappyHold: 0,
+        isPettingHero: false,
+        isHoveringHero: false,
+        lastPetX: 0,
+        lastPetY: 0,
+        sparks: [],
+        revealTimer: null,
+        unsealTimer: null
+      };
+
+      // Pull camera slightly back behind the sealed greeting card for a silky dolly-in
+      state.camDistCur = 13.6;
+
+      function syncBlessingCopyToGlaze() {
+        const meta = GLAZE_BLESSINGS[state.glazeEdition] || GLAZE_BLESSINGS.classic;
+        if (blessingEyebrowEl) blessingEyebrowEl.textContent = meta.eyebrow;
+        if (blessingLine1El) blessingLine1El.textContent = meta.line1;
+        if (blessingLine2El) blessingLine2El.textContent = meta.line2;
+        if (cardGlazeWhisperEl) cardGlazeWhisperEl.textContent = meta.label;
+      }
+      syncBlessingCopyToGlaze();
+
+      function resizeBlessingHeroCanvas() {
+        if (!blessingHeroCanvas || !blessingHeroWrapEl) return;
+        const rect = blessingHeroWrapEl.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(240, Math.round(rect.width));
+        const h = Math.max(200, Math.round(rect.height));
+        if (blessingHeroCanvas.width !== Math.round(w * dpr) || blessingHeroCanvas.height !== Math.round(h * dpr)) {
+          blessingHeroCanvas.width = Math.round(w * dpr);
+          blessingHeroCanvas.height = Math.round(h * dpr);
+        }
+      }
+      window.addEventListener('resize', resizeBlessingHeroCanvas);
+
+      function spawnHeroSpark(normX, normY, glyph) {
+        introCeremony.sparks.push({
+          nx: normX + (Math.random() - 0.5) * 0.16,
+          ny: normY + (Math.random() - 0.5) * 0.10,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: -0.18 - Math.random() * 0.16,
+          age: 0,
+          life: 0.85 + Math.random() * 0.45,
+          glyph: glyph || (Math.random() > 0.42 ? '✦' : '♥'),
+          size: 11 + Math.random() * 6
+        });
+      }
+
+      // 3D Tilt on the Collector's Shadow-Box Greeting Card
+      if (introCardCurtainEl && introCardBookEl) {
+        introCardCurtainEl.addEventListener('pointermove', (e) => {
+          if (introCeremony.phase !== 'card') return;
+          const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+          const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+          introCeremony.cardHoverX = nx;
+          introCeremony.cardHoverY = ny;
+          state.pointerNormX = nx;
+          state.pointerNormY = ny;
+          const ry = clamp(nx * 8.5, -10, 10).toFixed(2);
+          const rx = clamp(-ny * 6.5, -8, 8).toFixed(2);
+          introCardBookEl.style.setProperty('--card-rx', `${rx}deg`);
+          introCardBookEl.style.setProperty('--card-ry', `${ry}deg`);
+        });
+      }
+
+      // Cameo Mochi Frog Easter Egg: Tap before unsealing to hop, squeak & cycle Haute Glaze!
+      if (cardCameoWindowEl) {
+        cardCameoWindowEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (introCeremony.phase !== 'card') return;
+          SoundEngine.unlockAndEnable();
+          const curIdx = GLAZE_ORDER.indexOf(state.glazeEdition);
+          state.glazeEdition = GLAZE_ORDER[(curIdx + 1) % GLAZE_ORDER.length];
+          document.querySelectorAll('.glaze-pebble').forEach((b) => {
+            b.classList.toggle('selected', b.dataset.glaze === state.glazeEdition);
+          });
+          updateMochiTurntableAtlas(state.smoothLookX, state.smoothLookY, state.blinkAmount, state.mood, state.glazeEdition, true);
+          syncBlessingCopyToGlaze();
+
+          introCeremony.cameoSquishVel -= 4.6;
+          introCeremony.cameoHopVel = 155;
+          introCeremony.cameoYawVel += (Math.random() > 0.5 ? 1 : -1) * 3.2;
+          introCeremony.cameoBlush = 0.88;
+
+          SoundEngine.playFoley('squeak', 0.68);
+          SoundEngine.playCarolStep();
+
+          if (cardGlazeWhisperEl) {
+            cardGlazeWhisperEl.classList.add('show');
+            if (introCeremony.whisperTimer) clearTimeout(introCeremony.whisperTimer);
+            introCeremony.whisperTimer = setTimeout(() => {
+              cardGlazeWhisperEl.classList.remove('show');
+            }, 1450);
+          }
+        });
+      }
+
+      // Transition Chapter I -> Chapter II (Unseal Card -> Hero Mochi Frog Spotlight & Blessing)
+      function openIntroGreetingCard() {
+        if (introCeremony.phase !== 'card') return;
+        introCeremony.phase = 'blessing';
+        syncBlessingCopyToGlaze();
+
+        SoundEngine.unlockAndEnable();
+        SoundEngine.playFoley('reveal');
+        setTimeout(() => SoundEngine.playCarolStep(), 140);
+        setTimeout(() => SoundEngine.playCarolStep(), 310);
+
+        if (introCardCurtainEl) {
+          introCardCurtainEl.classList.add('unsealing');
+          if (introCeremony.unsealTimer) clearTimeout(introCeremony.unsealTimer);
+          introCeremony.unsealTimer = setTimeout(() => {
+            introCardCurtainEl.classList.add('hidden');
+          }, 920);
+        }
+
+        introCeremony.blessingElapsed = 0;
+        introCeremony.heroScale = 0.42;
+        introCeremony.heroScaleVel = 3.4;
+        introCeremony.heroSquish = -0.18;
+        introCeremony.heroSquishVel = 2.6;
+        introCeremony.heroYaw = 0;
+        introCeremony.heroYawTarget = 0;
+        introCeremony.heroBlush = 0.34;
+        introCeremony.heroHappyHold = 1.4;
+        introCeremony.sparks.length = 0;
+
+        resizeBlessingHeroCanvas();
+        for (let s = 0; s < 7; s++) {
+          spawnHeroSpark(0.5 + (Math.random() - 0.5) * 0.36, 0.46 + (Math.random() - 0.5) * 0.22, '✦');
+        }
+
+        if (blessingInterludeEl) {
+          blessingInterludeEl.classList.remove('exiting');
+          blessingInterludeEl.classList.add('active');
+        }
+
+        // Gentle background tree shimmer while Hero Mochi Frog takes spotlight
+        state.auroraBoost = 0.65;
+        state.camDistVel -= 1.6;
+        triggerIceRipple(0, 0);
+      }
+
+      if (waxSealOpenBtnEl) {
+        waxSealOpenBtnEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openIntroGreetingCard();
+        });
+      }
+
+      function revealMochiChromeUI() {
+        if (dockSpatialEl) dockSpatialEl.style.transform = '';
+        if (dockPaletteEl) dockPaletteEl.style.transform = '';
+        if (dockDispenserEl) dockDispenserEl.style.transform = '';
+        document.body.classList.remove('zen-idle');
+        document.body.classList.add('intro-ui-revealing');
+        requestAnimationFrame(() => {
+          document.body.classList.remove('intro-ui-hidden');
+        });
+        if (introCeremony.revealTimer) clearTimeout(introCeremony.revealTimer);
+        introCeremony.revealTimer = setTimeout(() => {
+          document.body.classList.remove('intro-ui-revealing');
+          wakeUI();
+        }, 1280);
+      }
+
+      // Transition Chapter II -> Chapter III (Hero Frog merges into Full 3D Spatial MochiTree)
+      function enterFullMochiTreeStage() {
+        if (introCeremony.phase !== 'blessing') return;
+        introCeremony.phase = 'tree';
+        introCeremony.isPettingHero = false;
+        introCeremony.isHoveringHero = false;
+
+        SoundEngine.unlockAndEnable();
+        SoundEngine.playFoley('reveal');
+        setTimeout(() => SoundEngine.playCarolStep(), 120);
+
+        introCeremony.heroScaleVel = 2.2;
+        introCeremony.heroSquishVel = -3.6;
+
+        if (blessingInterludeEl) {
+          blessingInterludeEl.classList.remove('active');
+          blessingInterludeEl.classList.add('exiting');
+          setTimeout(() => {
+            if (introCeremony.phase === 'tree') {
+              blessingInterludeEl.classList.remove('exiting');
+            }
+          }, 860);
+        }
+
+        state.auroraBoost = 0.95;
+        spawnStardustBurst(new THREE.Vector3(0, 4.1, 0.4), 26, false);
+        triggerIceRipple(0, 0);
+        triggerMochiDominoWave();
+        pulseAura();
+        revealMochiChromeUI();
+      }
+
+      if (blessingBackdropEl) {
+        blessingBackdropEl.addEventListener('click', () => {
+          enterFullMochiTreeStage();
+        });
+      }
+
+      // Replay Full 3-Chapter Greeting Card Ceremony Anytime (Top-Right Icon or 'R' Key)
+      function replayIntroGreetingCard() {
+        if (introCeremony.unsealTimer) clearTimeout(introCeremony.unsealTimer);
+        if (introCeremony.revealTimer) clearTimeout(introCeremony.revealTimer);
+
+        document.getElementById('atelierDrawer').classList.remove('open');
+        document.getElementById('cardStudioModal').classList.remove('open');
+        document.getElementById('cardViewerModal').classList.remove('open');
+        document.getElementById('postcardModal').classList.remove('open');
+
+        if (dockSpatialEl) dockSpatialEl.style.transform = '';
+        if (dockPaletteEl) dockPaletteEl.style.transform = '';
+        if (dockDispenserEl) dockDispenserEl.style.transform = '';
+
+        document.body.classList.remove('zen-idle', 'intro-ui-revealing');
+        document.body.classList.add('intro-ui-hidden');
+
+        if (blessingInterludeEl) {
+          blessingInterludeEl.classList.remove('active', 'exiting');
+        }
+        if (blessingProgressEl) {
+          blessingProgressEl.style.width = '0%';
+        }
+        if (introCardBookEl) {
+          introCardBookEl.style.setProperty('--card-rx', '0deg');
+          introCardBookEl.style.setProperty('--card-ry', '0deg');
+        }
+        if (introCardCurtainEl) {
+          introCardCurtainEl.classList.remove('hidden', 'unsealing');
+        }
+
+        introCeremony.phase = 'card';
+        introCeremony.blessingElapsed = 0;
+        introCeremony.cameoSquish = -0.14;
+        introCeremony.cameoSquishVel = 2.4;
+        introCeremony.cameoBlush = 0.24;
+        state.camDistCur = Math.max(state.camDistCur, 13.4);
+        syncBlessingCopyToGlaze();
+        SoundEngine.playFoley('click');
+      }
+
+      if (replayCardBtnEl) {
+        replayCardBtnEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          SoundEngine.unlockAndEnable();
+          replayIntroGreetingCard();
+        });
+      }
+
+      // Top-Right GitHub Star Icon Controller
+      const GH_STAR_STORAGE_KEY = 'mochitree_gh_star_done_v1';
+      const githubStarBtnEl = document.getElementById('githubStarBtn');
+      try {
+        if (localStorage.getItem(GH_STAR_STORAGE_KEY) === '1' && githubStarBtnEl) {
+          githubStarBtnEl.classList.add('is-starred');
+        }
+      } catch (_) {}
+      if (githubStarBtnEl) {
+        githubStarBtnEl.addEventListener('click', () => {
+          wakeUI();
+          try { localStorage.setItem(GH_STAR_STORAGE_KEY, '1'); } catch (_) {}
+          githubStarBtnEl.classList.add('is-starred', 'jelly-pop');
+          setTimeout(() => githubStarBtnEl.classList.remove('jelly-pop'), 560);
+          SoundEngine.unlockAndEnable();
+          SoundEngine.playFoley('reveal');
+          setTimeout(() => SoundEngine.playCarolStep(), 130);
+          spawnStardustBurst(new THREE.Vector3(0, 4.4, 0.2), 20, false);
+          pulseAura();
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 28, spread: 58, origin: { x: 0.88, y: 0.12 }, colors: ['#f5e7cb', '#e6cfa3', '#8cb5a6'] });
+          }
+        });
+      }
+
+      // Hero Soft-Body Mochi Frog Interactive Petting, Belly-Squish & 360° Turntable Spin!
+      if (blessingHeroWrapEl) {
+        blessingHeroWrapEl.addEventListener('pointerenter', () => {
+          introCeremony.isHoveringHero = true;
+        });
+        blessingHeroWrapEl.addEventListener('pointerleave', () => {
+          introCeremony.isHoveringHero = false;
+          introCeremony.isPettingHero = false;
+        });
+        blessingHeroWrapEl.addEventListener('pointerdown', (e) => {
+          if (introCeremony.phase !== 'blessing') return;
+          e.stopPropagation();
+          try { blessingHeroWrapEl.setPointerCapture(e.pointerId); } catch (_) {}
+          introCeremony.isPettingHero = true;
+          introCeremony.lastPetX = e.clientX;
+          introCeremony.lastPetY = e.clientY;
+          introCeremony.heroSquishVel += 4.2;
+          introCeremony.heroBlush = Math.min(1, introCeremony.heroBlush + 0.35);
+          introCeremony.heroHappyHold = 1.8;
+
+          const r = blessingHeroWrapEl.getBoundingClientRect();
+          const nx = clamp((e.clientX - r.left) / Math.max(1, r.width), 0.15, 0.85);
+          const ny = clamp((e.clientY - r.top) / Math.max(1, r.height), 0.15, 0.78);
+          spawnHeroSpark(nx, ny, '♥');
+          spawnHeroSpark(nx, ny, '✦');
+
+          SoundEngine.unlockAndEnable();
+          SoundEngine.playFoley('squeak', 0.62 + Math.random() * 0.25);
+          SoundEngine.playCarolStep();
+        });
+        blessingHeroWrapEl.addEventListener('pointermove', (e) => {
+          const nxScreen = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+          const nyScreen = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+          state.pointerNormX = nxScreen;
+          state.pointerNormY = nyScreen;
+          state.pointerActiveClock = 0.8;
+
+          if (!introCeremony.isPettingHero || introCeremony.phase !== 'blessing') return;
+          const dx = e.clientX - introCeremony.lastPetX;
+          const dy = e.clientY - introCeremony.lastPetY;
+          introCeremony.lastPetX = e.clientX;
+          introCeremony.lastPetY = e.clientY;
+
+          introCeremony.heroYawTarget += dx * 0.016;
+          introCeremony.heroTiltVel += dx * 0.018;
+          introCeremony.heroSquishVel += dy * 0.045;
+          introCeremony.heroBlush = Math.min(1, introCeremony.heroBlush + Math.hypot(dx, dy) * 0.006);
+          introCeremony.heroHappyHold = 1.5;
+
+          if (Math.hypot(dx, dy) > 9 && Math.random() > 0.45) {
+            const r = blessingHeroWrapEl.getBoundingClientRect();
+            const nx = clamp((e.clientX - r.left) / Math.max(1, r.width), 0.15, 0.85);
+            const ny = clamp((e.clientY - r.top) / Math.max(1, r.height), 0.15, 0.78);
+            spawnHeroSpark(nx, ny, Math.random() > 0.4 ? '♥' : '✦');
+          }
+        });
+        const endHeroPet = (e) => {
+          if (!introCeremony.isPettingHero) return;
+          introCeremony.isPettingHero = false;
+          introCeremony.heroSquishVel -= 2.4;
+          try { blessingHeroWrapEl.releasePointerCapture(e.pointerId); } catch (_) {}
+        };
+        blessingHeroWrapEl.addEventListener('pointerup', endHeroPet);
+        blessingHeroWrapEl.addEventListener('pointercancel', endHeroPet);
+      }
+
+      function updateIntroAndBlessingStage(dt, elapsed) {
+        // 1. Chapter I Cameo Mochi Frog Live Render inside Collector's Velvet Card
+        if (cardCameoCtx && (!introCardCurtainEl || !introCardCurtainEl.classList.contains('hidden'))) {
+          const targetCameoYaw = clamp(-state.smoothLookX * 0.42, -0.55, 0.55);
+          [introCeremony.cameoYaw, introCeremony.cameoYawVel] = stepSpring(
+            introCeremony.cameoYaw, introCeremony.cameoYawVel, targetCameoYaw, 85, 9.2, dt
+          );
+          [introCeremony.cameoSquish, introCeremony.cameoSquishVel] = stepSpring(
+            introCeremony.cameoSquish, introCeremony.cameoSquishVel, Math.sin(elapsed * 2.3) * 0.025, 155, 9.8, dt
+          );
+          introCeremony.cameoHopVel -= 620 * dt;
+          introCeremony.cameoHop = Math.max(0, introCeremony.cameoHop + introCeremony.cameoHopVel * dt);
+          if (introCeremony.cameoHop === 0 && introCeremony.cameoHopVel < 0) introCeremony.cameoHopVel = 0;
+          introCeremony.cameoBlush = lerp(introCeremony.cameoBlush, 0.18, dt * 1.4);
+
+          cardCameoCtx.clearRect(0, 0, CELL_W, CELL_H);
+          const cameoMood = introCeremony.cameoBlush > 0.42 ? 'happy' : state.mood;
+          drawSoftMochiFrog2D(
+            cardCameoCtx,
+            CELL_W * 0.5,
+            CELL_H * 0.965 - introCeremony.cameoHop,
+            CELL_W * 0.96,
+            CELL_H * 0.96,
+            {
+              yawRad: introCeremony.cameoYaw,
+              lookDx: state.smoothLookX,
+              lookDy: state.smoothLookY,
+              blink: state.blinkAmount,
+              mood: cameoMood,
+              glaze: state.glazeEdition,
+              blush: introCeremony.cameoBlush,
+              squish: clamp(introCeremony.cameoSquish, -0.35, 0.35),
+              tiltRad: state.smoothLookX * 0.04
+            }
+          );
+        }
+
+        // 2. Chapter II Hero Soft-Body Mochi Frog Spotlight & Orbital Ring Render
+        const interludeVisible = blessingInterludeEl &&
+          (blessingInterludeEl.classList.contains('active') || blessingInterludeEl.classList.contains('exiting'));
+        if (!interludeVisible || !blessingHeroCtx || !blessingHeroCanvas) return;
+
+        resizeBlessingHeroCanvas();
+        const cw = blessingHeroCanvas.width;
+        const ch = blessingHeroCanvas.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        if (introCeremony.phase === 'blessing') {
+          if (!introCeremony.isPettingHero) {
+            introCeremony.blessingElapsed += dt;
+            if (introCeremony.blessingElapsed >= introCeremony.blessingDuration) {
+              enterFullMochiTreeStage();
+            }
+          }
+          if (blessingProgressEl) {
+            const pct = clamp((introCeremony.blessingElapsed / introCeremony.blessingDuration) * 100, 0, 100);
+            blessingProgressEl.style.width = `${pct.toFixed(1)}%`;
+          }
+        }
+
+        const targetScale = introCeremony.phase === 'blessing' ? 1.0 : 0.55;
+        [introCeremony.heroScale, introCeremony.heroScaleVel] = stepSpring(
+          introCeremony.heroScale, introCeremony.heroScaleVel, targetScale, 118, 9.4, dt
+        );
+        const breathSquish = Math.sin(elapsed * 2.2) * 0.028;
+        [introCeremony.heroSquish, introCeremony.heroSquishVel] = stepSpring(
+          introCeremony.heroSquish, introCeremony.heroSquishVel, breathSquish, 145, 9.2, dt
+        );
+        [introCeremony.heroTilt, introCeremony.heroTiltVel] = stepSpring(
+          introCeremony.heroTilt, introCeremony.heroTiltVel, state.smoothLookX * 0.045, 110, 9.0, dt
+        );
+
+        if (!introCeremony.isPettingHero) {
+          // Gently return spin toward front-facing cursor gaze
+          const nearestTurn = Math.round(introCeremony.heroYawTarget / (Math.PI * 2)) * (Math.PI * 2);
+          const gazeYaw = nearestTurn - state.smoothLookX * 0.36;
+          introCeremony.heroYawTarget = lerp(introCeremony.heroYawTarget, gazeYaw, Math.min(1, dt * 3.8));
+        }
+        [introCeremony.heroYaw, introCeremony.heroYawVel] = stepSpring(
+          introCeremony.heroYaw, introCeremony.heroYawVel, introCeremony.heroYawTarget, 96, 9.5, dt
+        );
+
+        introCeremony.heroBlush = lerp(introCeremony.heroBlush, 0.24, dt * 0.9);
+        introCeremony.heroHappyHold = Math.max(0, introCeremony.heroHappyHold - dt);
+
+        blessingHeroCtx.clearRect(0, 0, cw, ch);
+
+        const cx = cw * 0.5;
+        const bobY = Math.sin(elapsed * 2.0) * 5.5 * dpr;
+        const ringY = ch * 0.835 + bobY * 0.35;
+        const ringRx = Math.min(cw * 0.33, ch * 0.34) * clamp(introCeremony.heroScale, 0.3, 1.15);
+        const ringRy = ringRx * 0.23;
+
+        // Warm Champagne-Gold Gallery Spotlight Aura behind Hero Mochi Frog
+        const auraR = Math.min(cw, ch) * 0.46;
+        const auraY = ch * 0.48 + bobY * 0.5;
+        const auraGrad = blessingHeroCtx.createRadialGradient(cx, auraY, auraR * 0.06, cx, auraY, auraR);
+        auraGrad.addColorStop(0, 'rgba(246, 219, 164, 0.32)');
+        auraGrad.addColorStop(0.48, 'rgba(222, 182, 118, 0.13)');
+        auraGrad.addColorStop(1, 'rgba(222, 182, 118, 0)');
+        blessingHeroCtx.fillStyle = auraGrad;
+        blessingHeroCtx.beginPath();
+        blessingHeroCtx.arc(cx, auraY, auraR, 0, Math.PI * 2);
+        blessingHeroCtx.fill();
+
+        // Back Half of Champagne-Gold Orbital Ellipse Ring
+        blessingHeroCtx.save();
+        blessingHeroCtx.strokeStyle = 'rgba(236, 212, 168, 0.34)';
+        blessingHeroCtx.lineWidth = 1.15 * dpr;
+        blessingHeroCtx.beginPath();
+        blessingHeroCtx.ellipse(cx, ringY, ringRx, ringRy, 0, Math.PI, Math.PI * 2);
+        blessingHeroCtx.stroke();
+
+        blessingHeroCtx.strokeStyle = 'rgba(236, 212, 168, 0.16)';
+        blessingHeroCtx.lineWidth = 0.85 * dpr;
+        blessingHeroCtx.beginPath();
+        blessingHeroCtx.ellipse(cx, ringY + 3 * dpr, ringRx * 1.14, ringRy * 1.18, 0, Math.PI, Math.PI * 2);
+        blessingHeroCtx.stroke();
+        blessingHeroCtx.restore();
+
+        // Soft Contact Shadow Pad on Orbital Plane
+        const shGrad = blessingHeroCtx.createRadialGradient(cx, ringY - 2 * dpr, 2, cx, ringY - 2 * dpr, ringRx * 0.72);
+        shGrad.addColorStop(0, 'rgba(8, 10, 12, 0.42)');
+        shGrad.addColorStop(1, 'rgba(8, 10, 12, 0)');
+        blessingHeroCtx.fillStyle = shGrad;
+        blessingHeroCtx.beginPath();
+        blessingHeroCtx.ellipse(cx, ringY - 2 * dpr, ringRx * 0.72, ringRy * 0.68, 0, 0, Math.PI * 2);
+        blessingHeroCtx.fill();
+
+        // Hero Soft-Body Mochi Frog Centerpiece
+        const frogBaseH = Math.min(ch * 0.76, cw * 0.74) * clamp(introCeremony.heroScale, 0.2, 1.22);
+        const frogBaseW = frogBaseH * (CELL_W / CELL_H);
+        const heroMood = introCeremony.heroHappyHold > 0.05 ? 'happy' : state.mood;
+
+        drawSoftMochiFrog2D(
+          blessingHeroCtx,
+          cx,
+          ringY + 2 * dpr + bobY,
+          frogBaseW,
+          frogBaseH,
+          {
+            yawRad: introCeremony.heroYaw,
+            lookDx: state.smoothLookX,
+            lookDy: state.smoothLookY,
+            blink: state.blinkAmount,
+            mood: heroMood,
+            glaze: state.glazeEdition,
+            blush: introCeremony.heroBlush,
+            squish: clamp(introCeremony.heroSquish, -0.36, 0.38),
+            tiltRad: clamp(introCeremony.heroTilt, -0.26, 0.26)
+          }
+        );
+
+        // Front Half of Champagne-Gold Orbital Ellipse Ring + Orbiting Starlight Pearls
+        blessingHeroCtx.save();
+        blessingHeroCtx.strokeStyle = 'rgba(246, 226, 186, 0.62)';
+        blessingHeroCtx.lineWidth = 1.3 * dpr;
+        blessingHeroCtx.beginPath();
+        blessingHeroCtx.ellipse(cx, ringY, ringRx, ringRy, 0, 0, Math.PI);
+        blessingHeroCtx.stroke();
+
+        blessingHeroCtx.strokeStyle = 'rgba(236, 212, 168, 0.25)';
+        blessingHeroCtx.lineWidth = 0.9 * dpr;
+        blessingHeroCtx.beginPath();
+        blessingHeroCtx.ellipse(cx, ringY + 3 * dpr, ringRx * 1.14, ringRy * 1.18, 0, 0, Math.PI);
+        blessingHeroCtx.stroke();
+
+        for (let p = 0; p < 3; p++) {
+          const ang = elapsed * 0.85 + p * ((Math.PI * 2) / 3);
+          const rMul = p === 1 ? 1.14 : 1.0;
+          const px = cx + Math.cos(ang) * ringRx * rMul;
+          const py = ringY + (p === 1 ? 3 * dpr : 0) + Math.sin(ang) * ringRy * rMul;
+          const frontBoost = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(ang));
+          blessingHeroCtx.fillStyle = `rgba(255, 243, 214, ${(0.85 * frontBoost).toFixed(3)})`;
+          blessingHeroCtx.beginPath();
+          blessingHeroCtx.arc(px, py, (1.8 + frontBoost * 1.1) * dpr, 0, Math.PI * 2);
+          blessingHeroCtx.fill();
+        }
+        blessingHeroCtx.restore();
+
+        // Floating Golden Sparks & Hearts when Petting Hero Mochi Frog
+        for (let i = introCeremony.sparks.length - 1; i >= 0; i--) {
+          const sp = introCeremony.sparks[i];
+          sp.age += dt;
+          if (sp.age >= sp.life) {
+            introCeremony.sparks.splice(i, 1);
+            continue;
+          }
+          sp.nx += sp.vx * dt;
+          sp.ny += sp.vy * dt;
+          const alpha = Math.sin((1 - sp.age / sp.life) * Math.PI * 0.5);
+          blessingHeroCtx.save();
+          blessingHeroCtx.font = `${Math.round(sp.size * dpr)}px serif`;
+          blessingHeroCtx.textAlign = 'center';
+          blessingHeroCtx.fillStyle = sp.glyph === '♥'
+            ? `rgba(238, 146, 152, ${(alpha * 0.92).toFixed(3)})`
+            : `rgba(248, 226, 180, ${(alpha * 0.92).toFixed(3)})`;
+          blessingHeroCtx.fillText(sp.glyph, sp.nx * cw, sp.ny * ch);
+          blessingHeroCtx.restore();
+        }
       }
 
       function animate() {
@@ -5595,7 +7079,8 @@
           const meterPx = clamp((bendWorldX + whipWorldX * 0.65) * 18, -28, 28);
           swayMeterDotEl.style.transform = `translate(calc(-50% + ${meterPx.toFixed(1)}px), -50%)`;
         }
-        if (dockSpatialEl && window.innerWidth > 680) {
+        const uiIntroLocked = document.body.classList.contains('intro-ui-hidden') || document.body.classList.contains('intro-ui-revealing');
+        if (!uiIntroLocked && dockSpatialEl && window.innerWidth > 680) {
           const px = (state.smoothLookX * 3.2).toFixed(2);
           const py = (-state.smoothLookY * 2.0).toFixed(2);
           dockSpatialEl.style.transform = `translate3d(calc(-50% + ${px}px), ${py}px, 0)`;
@@ -5919,6 +7404,8 @@
             overlayCtx.stroke();
           }
         }
+
+        updateIntroAndBlessingStage(dt, elapsed);
 
         renderer.render(scene, camera);
       }
