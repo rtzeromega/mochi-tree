@@ -86,30 +86,60 @@
       pointer-events: none;
       z-index: 2;
       background:
-        radial-gradient(ellipse 60% 52% at 50% 44%, rgba(230, 207, 163, 0.042) 0%, transparent 68%),
-        radial-gradient(ellipse 96% 92% at 50% 50%, transparent 46%, rgba(3, 5, 8, 0.74) 100%);
+        radial-gradient(ellipse 54% 48% at 50% 45%, rgba(230, 207, 163, 0.028) 0%, transparent 66%),
+        radial-gradient(ellipse 92% 88% at 50% 50%, transparent 42%, rgba(2, 4, 6, 0.84) 100%);
       transition: background 0.9s var(--ease-silk);
     }
 
-    /* Tactile Cinema Film Grain Layer (Awwwards / Luxury Gallery Texture) */
+    /* Static Pre-Baked Cinema Micro-Grain (Zero SVG feTurbulence / Zero Blend-Mode Stall!) */
     #filmGrainOverlay {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 3;
-      opacity: 0.036;
-      mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
+      opacity: 0.024;
+      background-repeat: repeat;
+      background-size: 128px 128px;
     }
 
     #overlayFxCanvas {
+      display: none !important;
+    }
+
+    body.is-dragging-3d #installationIsland,
+    body.is-dragging-3d #topRightIcons,
+    body.is-dragging-3d #dispenserDock,
+    body.is-dragging-3d #spatialControlDock,
+    body.is-dragging-3d #couturePaletteDock,
+    body.is-dragging-3d #hearthPartyHud,
+    body.is-dragging-3d #editorialPlaque {
+      pointer-events: none;
+    }
+
+    #opticalCursorCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 4;
+      z-index: 94;
+      display: none;
+    }
+
+    @media (pointer: fine) {
+      #opticalCursorCanvas {
+        display: block;
+      }
+      body.optical-cursor-ready,
+      body.optical-cursor-ready #canvasContainer,
+      body.optical-cursor-ready #canvasContainer.dragging,
+      body.optical-cursor-ready #canvasContainer.hovering-interactive,
+      body.optical-cursor-ready button,
+      body.optical-cursor-ready a,
+      body.optical-cursor-ready [role="button"],
+      body.optical-cursor-ready #blessingHeroWrap {
+        cursor: none !important;
+      }
     }
 
     /* Wordless Ambient Feedback Pulse Aura */
@@ -169,8 +199,8 @@
       background: linear-gradient(155deg, rgba(16, 18, 20, 0.44) 0%, rgba(8, 9, 11, 0.54) 100%);
       border: 1px solid rgba(245, 236, 220, 0.11);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 250, 240, 0.16);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
       cursor: pointer;
     }
 
@@ -265,7 +295,7 @@
       position: fixed;
       left: 0;
       top: 0;
-      z-index: 48;
+      z-index: 90;
       padding: 5px 11px;
       border-radius: 999px;
       background: rgba(16, 18, 28, 0.78);
@@ -273,8 +303,8 @@
       box-shadow:
         0 10px 28px rgba(0, 0, 0, 0.46),
         inset 0 1px 0 rgba(255, 255, 255, 0.26);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      backdrop-filter: blur(16px) saturate(200%);
+      -webkit-backdrop-filter: blur(16px) saturate(200%);
       color: rgba(255, 252, 244, 0.95);
       font-size: 11.5px;
       font-weight: 500;
@@ -309,8 +339,8 @@
       box-shadow:
         0 22px 50px rgba(0, 0, 0, 0.52),
         inset 0 1px 0.5px var(--glass-highlight);
-      backdrop-filter: blur(36px) saturate(205%);
-      -webkit-backdrop-filter: blur(36px) saturate(205%);
+      backdrop-filter: blur(16px) saturate(205%);
+      -webkit-backdrop-filter: blur(16px) saturate(205%);
     }
 
     .couture-orb-btn {
@@ -400,8 +430,8 @@
       box-shadow:
         0 18px 44px rgba(0, 0, 0, 0.48),
         inset 0 1px 0 var(--glass-highlight);
-      backdrop-filter: blur(30px) saturate(185%);
-      -webkit-backdrop-filter: blur(30px) saturate(185%);
+      backdrop-filter: blur(16px) saturate(185%);
+      -webkit-backdrop-filter: blur(16px) saturate(185%);
     }
 
     #installationIsland.collapsed {
@@ -412,6 +442,13 @@
     #installationIsland.collapsed .island-collapsible-body,
     #installationIsland.collapsed #islandFoldBtn {
       display: none;
+    }
+
+    #constellationHarpBtn.active {
+      background: linear-gradient(135deg, rgba(246, 223, 178, 0.34), rgba(214, 172, 108, 0.22));
+      border-color: rgba(246, 224, 180, 0.68);
+      color: #fff5df;
+      box-shadow: 0 0 18px rgba(230, 207, 163, 0.36), inset 0 1px 0 rgba(255, 250, 238, 0.35);
     }
 
     #islandOrbBtn {
@@ -600,8 +637,8 @@
       border-radius: 50%;
       border: 1px solid var(--glass-border);
       background: var(--glass-bg);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
       color: rgba(255, 250, 238, 0.84);
       display: inline-flex;
       align-items: center;
@@ -698,8 +735,8 @@
       box-shadow:
         0 24px 54px rgba(0, 0, 0, 0.55),
         inset 0 1px 0 rgba(255, 255, 255, 0.20);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      backdrop-filter: blur(16px) saturate(185%);
+      -webkit-backdrop-filter: blur(16px) saturate(185%);
     }
 
     #leverTrack {
@@ -774,8 +811,8 @@
       border-radius: 50%;
       border: 1px solid var(--glass-border);
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
       color: var(--accent-primary);
       display: flex;
       align-items: center;
@@ -829,8 +866,8 @@
       box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.46),
         inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -920,8 +957,8 @@
       background: rgba(20, 20, 30, 0.78);
       border: 1px solid rgba(248, 206, 70, 0.34);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
     }
 
     body.gather-active #hearthActiveBar {
@@ -991,8 +1028,8 @@
       box-shadow:
         0 20px 52px rgba(0, 0, 0, 0.62),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(30px) saturate(185%);
-      -webkit-backdrop-filter: blur(30px) saturate(185%);
+      backdrop-filter: blur(16px) saturate(185%);
+      -webkit-backdrop-filter: blur(16px) saturate(185%);
       max-width: calc(100vw - 24px);
       overflow-x: auto;
       scrollbar-width: none;
@@ -1123,8 +1160,8 @@
       box-shadow:
         0 28px 68px rgba(0, 0, 0, 0.68),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(32px) saturate(185%);
-      -webkit-backdrop-filter: blur(32px) saturate(185%);
+      backdrop-filter: blur(16px) saturate(185%);
+      -webkit-backdrop-filter: blur(16px) saturate(185%);
       z-index: 24;
       opacity: 0;
       transform: translate3d(0, -10px, 0) scale(0.95);
@@ -1315,8 +1352,8 @@
       position: fixed;
       inset: 0;
       background: rgba(8, 10, 18, 0.72);
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1643,24 +1680,67 @@
     #introCardBook {
       --card-rx: 0deg;
       --card-ry: 0deg;
+      --sheen-x: 50%;
+      --sheen-y: 38%;
       position: relative;
       width: min(86vw, 396px);
       height: min(74dvh, 512px);
       min-height: min(416px, 68dvh);
       transform-style: preserve-3d;
       transform: rotateX(var(--card-rx)) rotateY(var(--card-ry));
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
       border-radius: 22px;
       box-shadow:
-        0 44px 115px rgba(0, 0, 0, 0.82),
-        0 12px 32px rgba(0, 0, 0, 0.55),
-        0 0 84px rgba(230, 207, 163, 0.07);
+        0 46px 120px rgba(0, 0, 0, 0.84),
+        0 14px 36px rgba(0, 0, 0, 0.56),
+        0 0 92px rgba(230, 207, 163, 0.08);
+    }
+
+    #cardSpecularSheen {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: 22px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle 250px at var(--sheen-x) var(--sheen-y), rgba(255, 243, 216, 0.11) 0%, rgba(230, 207, 163, 0.03) 44%, transparent 74%);
+      mix-blend-mode: screen;
+      transition: opacity 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    #introCardCurtain.unsealing #cardSpecularSheen {
+      opacity: 0;
+    }
+
+    /* Golden Crease Light-Seam Ignition on Unseal */
+    #cardCenterSeam {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 50%;
+      width: 2px;
+      z-index: 4;
+      transform: translateX(-50%) scaleY(0.12);
+      background: linear-gradient(180deg, transparent 0%, rgba(255, 244, 216, 0.95) 28%, #fff9eb 50%, rgba(255, 244, 216, 0.95) 72%, transparent 100%);
+      box-shadow: 0 0 22px 4px rgba(246, 222, 174, 0.78);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #introCardCurtain.unsealing #cardCenterSeam {
+      animation: cardSeamIgnite 0.78s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    }
+
+    @keyframes cardSeamIgnite {
+      0%   { opacity: 0; transform: translateX(-50%) scaleY(0.14); }
+      26%  { opacity: 1; transform: translateX(-50%) scaleY(1.0); }
+      100% { opacity: 0; transform: translateX(-50%) scaleY(1.06) scaleX(4.5); }
     }
 
     #introCardCurtain.unsealing #introCardBook {
-      transition: transform 1.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.85s ease;
-      transform: translate3d(0, 0, 60px) scale(1.05);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      transition: transform 1.24s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.9s ease;
+      transform: translate3d(0, 0, 76px) scale(1.06);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
     }
 
     /* Hinged Double Gatefold Velvet Doors */
@@ -1673,7 +1753,7 @@
         radial-gradient(120% 90% at 50% 35%, rgba(26, 36, 36, 0.72) 0%, rgba(11, 16, 17, 0.97) 58%, rgba(7, 10, 11, 0.99) 100%);
       transform-style: preserve-3d;
       backface-visibility: hidden;
-      transition: transform 1.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.92s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 1.28s cubic-bezier(0.19, 1, 0.22, 1), opacity 1.02s cubic-bezier(0.19, 1, 0.22, 1);
       overflow: hidden;
     }
 
@@ -1768,18 +1848,46 @@
       gap: 7px;
     }
 
+    @keyframes foilWordmarkSheen {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
     .card-foil-title {
       font-family: var(--font-editorial);
       font-style: italic;
       font-weight: 400;
       font-size: clamp(26px, 3.4vw, 32px);
-      letter-spacing: 0.11em;
-      background: linear-gradient(135deg, #fbf1dd 0%, #e7cda0 48%, #b99158 100%);
+      letter-spacing: 0.12em;
+      background: linear-gradient(115deg, #e8cfa1 0%, #fff9ec 28%, #d6b278 52%, #fff6e0 76%, #b88f55 100%);
+      background-size: 220% 100%;
+      animation: foilWordmarkSheen 7.5s ease-in-out infinite;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       text-shadow: 0 6px 24px rgba(230, 207, 163, 0.16);
     }
+
+    /* Ultra-Fine Cartier-Style Corner Filigree Registration Hairlines */
+    .card-corner-filigree {
+      position: absolute;
+      inset: 22px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .card-corner-filigree span {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: rgba(238, 214, 168, 0.36);
+      border-style: solid;
+      border-width: 0;
+    }
+    .card-corner-filigree .cf-tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+    .card-corner-filigree .cf-tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+    .card-corner-filigree .cf-bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+    .card-corner-filigree .cf-br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+    #introCardCurtain.unsealing .card-corner-filigree { opacity: 0; transition: opacity 0.35s ease; }
 
     .card-foil-rule {
       width: 26px;
@@ -1942,6 +2050,164 @@
     /* =========================================================================
        Chapter II: Post-Card Hero Mochi Frog Spotlight & Editorial Blessing Stage
        ========================================================================= */
+    /* =========================================================================
+       Winter Condensation Fog Mirror Stage (Post-Card & Anytime 'F' Toggle)
+       ========================================================================= */
+    #fogMirrorCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 64;
+      display: none;
+      touch-action: none;
+      pointer-events: none;
+    }
+
+    #fogMirrorCanvas.active {
+      display: block;
+    }
+
+    #fogMirrorCanvas.interactive-sketch {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* Keep Blessing Copy crisply readable above frosted glass, gently dimming while user draws */
+    #blessingEditorialBlock {
+      z-index: 65 !important;
+      transition: opacity 0.45s cubic-bezier(0.19, 1, 0.22, 1), transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    body.fog-sketching #blessingEditorialBlock {
+      opacity: 0.12 !important;
+      transform: translate3d(0, 8px, 0);
+    }
+
+    /* Video-Inspired Miniature Frosted Mist Control Pill at Bottom Center */
+    #fogMirrorHudPill {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom, 18px));
+      transform: translate3d(-50%, 14px, 0) scale(0.95);
+      z-index: 66;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(24, 28, 34, 0.46);
+      border: 1px solid rgba(255, 252, 246, 0.28);
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.55s cubic-bezier(0.19, 1, 0.22, 1), transform 0.58s cubic-bezier(0.19, 1, 0.22, 1), visibility 0.55s linear;
+    }
+
+    #fogMirrorHudPill.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(-50%, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    .fog-pill-icon-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 252, 246, 0.92);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.25s ease, transform 0.32s var(--ease-spring);
+    }
+
+    .fog-pill-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: scale(1.1);
+    }
+
+    .fog-pill-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .fog-pill-icon-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #fogDensitySlider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 78px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      outline: none;
+      cursor: pointer;
+    }
+
+    #fogDensitySlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #fffdf9;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.38);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    #fogDensitySlider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    #fogWhisperHint {
+      position: fixed;
+      top: max(22px, env(safe-area-inset-top, 18px));
+      left: 50%;
+      transform: translate3d(-50%, -6px, 0);
+      z-index: 66;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(16, 20, 24, 0.36);
+      border: 1px solid rgba(255, 252, 245, 0.22);
+      color: rgba(255, 252, 246, 0.86);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.55s cubic-bezier(0.19, 1, 0.22, 1), transform 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    #fogWhisperHint.visible {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    #fogMirrorToggleBtn.active {
+      border-color: rgba(240, 246, 255, 0.65);
+      background: linear-gradient(145deg, rgba(220, 232, 245, 0.28), rgba(140, 165, 190, 0.18));
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(220, 234, 248, 0.28);
+    }
+
     #blessingInterlude {
       position: fixed;
       inset: 0;
@@ -1975,7 +2241,7 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 37%, rgba(230, 207, 163, 0.11) 0%, rgba(8, 12, 14, 0.50) 46%, rgba(4, 6, 8, 0.78) 100%);
+        radial-gradient(circle at 50% 38%, rgba(230, 207, 163, 0.05) 0%, rgba(6, 10, 12, 0.18) 48%, rgba(3, 5, 8, 0.64) 100%);
       pointer-events: auto;
     }
 
@@ -2023,8 +2289,9 @@
     .bless-mask-inner {
       display: block;
       opacity: 0;
-      transform: translate3d(0, 112%, 0);
-      transition: transform 0.96s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translate3d(0, 108%, 0);
+      will-change: transform, opacity;
+      transition: transform 1.08s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.92s cubic-bezier(0.19, 1, 0.22, 1);
     }
 
     #blessingInterlude.active .bless-mask-row:nth-child(1) .bless-mask-inner {
@@ -2182,6 +2449,170 @@
       transform: scale(1.1);
     }
 
+    /* Discreet Language Monogram Switchers (Card Stage + Top-Right Glass Cluster) */
+    #cardLangToggle {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      right: clamp(18px, 2.6vw, 30px);
+      z-index: 72;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 207, 163, 0.24);
+      background: rgba(10, 14, 15, 0.46);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: rgba(244, 229, 199, 0.72);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      transition: opacity 0.45s cubic-bezier(0.19, 1, 0.22, 1), transform 0.38s var(--ease-spring), border-color 0.3s ease, color 0.3s ease;
+    }
+
+    #cardLangToggle:hover {
+      color: #fff6e3;
+      border-color: rgba(230, 207, 163, 0.56);
+      transform: translateY(-1px) scale(1.04);
+    }
+
+    #introCardCurtain.unsealing #cardLangToggle,
+    #introCardCurtain.hidden #cardLangToggle {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #langToggleBtn .lang-glyph-text {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: rgba(255, 248, 234, 0.9);
+      pointer-events: none;
+    }
+
+    .i18n-crossfade {
+      transition: opacity 0.24s cubic-bezier(0.19, 1, 0.22, 1), transform 0.26s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    body.lang-switching .i18n-crossfade {
+      opacity: 0.18;
+      transform: translateY(2px);
+    }
+
+    /* 30-Second Feather-Light GitHub Star Whisper (Anchored Below Top-Right Star Icon) */
+    .github-star-btn.gh-nudge-active {
+      border-color: rgba(246, 224, 180, 0.68);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.46),
+        0 0 0 4px rgba(230, 207, 163, 0.14),
+        0 0 24px rgba(230, 207, 163, 0.34);
+    }
+
+    #githubGentleWhisper {
+      position: fixed;
+      top: 64px;
+      right: 24px;
+      z-index: 46;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(155deg, rgba(18, 21, 24, 0.78) 0%, rgba(9, 12, 14, 0.88) 100%);
+      border: 1px solid rgba(230, 207, 163, 0.34);
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.54),
+        0 0 22px rgba(230, 207, 163, 0.12),
+        inset 0 1px 0 rgba(255, 249, 236, 0.22);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, -8px, 0) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.68s cubic-bezier(0.19, 1, 0.22, 1), transform 0.72s cubic-bezier(0.19, 1, 0.22, 1), visibility 0.68s linear;
+    }
+
+    #githubGentleWhisper::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      right: var(--whisper-arrow-right, 22px);
+      width: 8px;
+      height: 8px;
+      background: rgba(18, 21, 24, 0.88);
+      border-top: 1px solid rgba(230, 207, 163, 0.34);
+      border-left: 1px solid rgba(230, 207, 163, 0.34);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    #githubGentleWhisper.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    body.intro-ui-hidden #githubGentleWhisper,
+    body.intro-ui-revealing #githubGentleWhisper {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    #githubWhisperLink {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #f6ecd8;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    #githubWhisperLink .gh-whisper-star {
+      color: #ebd09e;
+      font-size: 11.5px;
+      transition: transform 0.38s var(--ease-spring);
+    }
+
+    #githubWhisperLink:hover .gh-whisper-star {
+      transform: scale(1.25) rotate(18deg);
+    }
+
+    #githubWhisperClose {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(246, 236, 216, 0.52);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    #githubWhisperClose:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff8eb;
+    }
+
+    #githubWhisperClose svg {
+      width: 9px;
+      height: 9px;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      fill: none;
+    }
+
     @keyframes ghStarPulse {
       0%, 100% { opacity: 0.48; transform: scale(0.82); }
       50%      { opacity: 1;    transform: scale(1.25); }
@@ -2194,13 +2625,18 @@
   <div id="vignetteOverlay"></div>
   <div id="filmGrainOverlay" aria-hidden="true"></div>
   <canvas id="overlayFxCanvas"></canvas>
+  <canvas id="opticalCursorCanvas" aria-hidden="true"></canvas>
 
   <!-- Chapter I: Obsidian-Velvet Collector's Shadow-Box Greeting Card -->
   <section id="introCardCurtain" aria-label="MochiTree Winter Greeting Card">
+    <button id="cardLangToggle" type="button" aria-label="Switch Language">EN</button>
     <div id="introCardStage">
       <div id="introCardBook">
         <div id="cardDoorLeft" class="card-velvet-door" aria-hidden="true"></div>
         <div id="cardDoorRight" class="card-velvet-door" aria-hidden="true"></div>
+        <div id="cardSpecularSheen" aria-hidden="true"></div>
+        <div id="cardCenterSeam" aria-hidden="true"></div>
+        <div class="card-corner-filigree" aria-hidden="true"><span class="cf-tl"></span><span class="cf-tr"></span><span class="cf-bl"></span><span class="cf-br"></span></div>
 
         <div id="cardFrontContent">
           <div class="card-foil-brand">
@@ -2220,7 +2656,7 @@
                 <circle cx="12" cy="11" r="1.35"/>
               </svg>
             </button>
-            <span class="card-seal-whisper">轻 启</span>
+            <span class="card-seal-whisper i18n-crossfade" id="cardSealWhisper">轻 启</span>
           </div>
         </div>
       </div>
@@ -2231,7 +2667,7 @@
   <section id="blessingInterlude" aria-label="Winter Blessing Stage">
     <div id="blessingBackdropVeil"></div>
 
-    <div id="blessingHeroWrap" data-tip="轻揉或拖拽麻薯青蛙互动 · Pet &amp; Spin">
+    <div id="blessingHeroWrap" data-tip="轻揉或拖拽麻薯青蛙互动" data-tip-zh="轻揉或拖拽麻薯青蛙互动" data-tip-en="Pet or drag Mochi Frog to spin">
       <canvas id="blessingHeroCanvas"></canvas>
     </div>
 
@@ -2243,10 +2679,10 @@
         <h2 class="bless-mask-inner bless-headline">Merry Christmas</h2>
       </div>
       <div class="bless-mask-row">
-        <p class="bless-mask-inner bless-poem-line" id="blessingLine1">愿这一季松烟与暖金落满枝头</p>
+        <p class="bless-mask-inner bless-poem-line i18n-crossfade" id="blessingLine1">愿这一季松烟与暖金落满枝头</p>
       </div>
       <div class="bless-mask-row">
-        <p class="bless-mask-inner bless-poem-line" id="blessingLine2">软糯麻薯青蛙替你接住岁末所有的温柔与欢喜</p>
+        <p class="bless-mask-inner bless-poem-line i18n-crossfade" id="blessingLine2">软糯麻薯青蛙替你接住岁末所有的温柔与欢喜</p>
       </div>
       <div class="bless-mask-row">
         <div class="bless-mask-inner bless-cta-wrap">
@@ -2257,6 +2693,25 @@
       </div>
     </div>
   </section>
+
+  <!-- Winter Condensation Fog Mirror Canvas & Video-Style Miniature Mist Bar -->
+  <canvas id="fogMirrorCanvas" aria-label="Interactive Frosted Fog Mirror"></canvas>
+  <div id="fogWhisperHint" aria-hidden="true">指尖擦拭雾窗 · 可画 ♡ 或哈气重雾</div>
+  <div id="fogMirrorHudPill" role="toolbar" aria-label="Fog Mirror Controls">
+    <button id="fogBreathBtn" class="fog-pill-icon-btn" type="button" aria-label="Breathe Fog">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 15.5c1.5-2.2 4.2-2.5 6.2-.8 2-1.8 5.2-1.4 6.8 1.1 1.6.4 2.5 1.8 2 3.2-.4 1.2-1.6 2-3 2H7.2c-1.8 0-3.2-1.3-3.2-2.9 0-1.1.4-2 1-2.6z"/>
+        <path d="M9 6.5c0 1.5 1.5 2.2 1.5 3.8"/>
+        <path d="M14 5.5c0 1.5 1.5 2.2 1.5 3.8"/>
+      </svg>
+    </button>
+    <input id="fogDensitySlider" type="range" min="0" max="100" value="92" aria-label="Fog Density" />
+    <button id="fogMeltEnterBtn" class="fog-pill-icon-btn" type="button" aria-label="Clear Fog Mirror">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/>
+      </svg>
+    </button>
+  </div>
 
   <!-- Hidden 1:1 Reference Mochi Frog 9-Angle Turntable & Dispenser Nozzle Assets -->
   <div id="mochiSpriteVault" hidden aria-hidden="true">
@@ -2282,7 +2737,7 @@
       <span class="plaque-serif-title">MochiTree</span>
       <span class="plaque-edition-tag">Atelier IV</span>
     </div>
-    <div class="plaque-palette-label" id="plaquePaletteName">松烟香槟 · Pine Smoke &amp; Champagne</div>
+    <div class="plaque-palette-label i18n-crossfade" id="plaquePaletteName">松烟香槟 · Pine Smoke &amp; Champagne</div>
     <div class="plaque-sway-row">
       <span class="plaque-sway-caption">Sway</span>
       <div class="plaque-sway-track">
@@ -2340,6 +2795,17 @@
         <svg viewBox="0 0 24 24"><path d="M2 12c2.5-4.5 5-4.5 7.5 0s5 4.5 7.5 0 3.5-3.5 5-1"/></svg>
       </button>
 
+      <button type="button" id="constellationHarpBtn" class="island-chip-btn" aria-label="Constellation Harp">
+        <svg viewBox="0 0 24 24">
+          <circle cx="5.5" cy="17.5" r="2"/>
+          <circle cx="12" cy="6" r="2.2"/>
+          <circle cx="18.5" cy="15.5" r="2"/>
+          <line x1="6.8" y1="15.8" x2="10.9" y2="7.8"/>
+          <line x1="13.2" y1="7.8" x2="17.3" y2="13.8"/>
+          <line x1="7.5" y1="17.2" x2="16.5" y2="15.8" stroke-dasharray="2 2"/>
+        </svg>
+      </button>
+
       <button type="button" id="partyGatherBtn" class="island-chip-btn" aria-label="Circle Gathering">
         <svg viewBox="0 0 24 24"><path d="M12 3.5c2.6 3 3.9 5.4 3.9 7.7a3.9 3.9 0 1 1-7.8 0c0-2.3 1.3-4.7 3.9-7.7z"/><path d="M5 20h14"/></svg>
       </button>
@@ -2360,12 +2826,23 @@
       </svg>
     </button>
 
+    <button id="fogMirrorToggleBtn" class="glass-glyph-btn" type="button" aria-label="Fog Mirror">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="3"/>
+        <path d="M12 15.6s-3.6-2.3-4.5-4.7a2.5 2.5 0 0 1 4.5-1.5 2.5 2.5 0 0 1 4.5 1.5c-.9 2.4-4.5 4.7-4.5 4.7z"/>
+      </svg>
+    </button>
+
     <a id="githubStarBtn" class="glass-glyph-btn github-star-btn" href="https://github.com/xjsbx8/mochi-tree" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub" data-tip="点亮 GitHub Star · xjsbx8/mochi-tree">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
       </svg>
       <span class="gh-star-spark" aria-hidden="true"></span>
     </a>
+
+    <button id="langToggleBtn" class="glass-glyph-btn" type="button" aria-label="Switch Language">
+      <span class="lang-glyph-text" id="langToggleGlyph">EN</span>
+    </button>
 
     <button id="topAddCardBtn" class="glass-glyph-btn" type="button" aria-label="Compose Note">
       <svg viewBox="0 0 24 24">
@@ -2435,6 +2912,20 @@
     </button>
   </div>
 
+  <!-- 30s Active-Session Feather-Light GitHub Star Whisper (Auto-fades cleanly) -->
+  <div id="githubGentleWhisper" role="status" aria-live="polite">
+    <a id="githubWhisperLink" href="https://github.com/xjsbx8/mochi-tree" target="_blank" rel="noopener noreferrer">
+      <span class="gh-whisper-star" aria-hidden="true">✦</span>
+      <span id="githubWhisperText">喜欢这棵松塔？点亮 GitHub Star</span>
+    </a>
+    <button id="githubWhisperClose" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
   <!-- Right-Side Wordless Sculptural Pull-Lever Dispenser -->
   <aside id="dispenserDock" aria-label="Soft-Serve Dispenser">
     <div class="dispenser-housing">
@@ -2481,12 +2972,12 @@
       <input id="wiggleSlider" type="range" min="10" max="100" value="72" class="apple-slider" aria-label="Tempo" />
     </div>
 
-    <div class="slider-icon-row" data-tip="星芒折射光度 · Brilliance">
+    <div class="slider-icon-row" data-tip="星芒折射光度 · Brilliance" data-tip-zh="星芒折射光度 · Brilliance" data-tip-en="Prismatic Star Brilliance">
       <svg viewBox="0 0 24 24"><polygon points="12 2 14.6 9.4 22 12 14.6 14.6 12 22 9.4 14.6 2 12 9.4 9.4 12 2"/></svg>
       <input id="shimmerSlider" type="range" min="20" max="100" value="84" class="apple-slider" aria-label="Prismatic Brilliance" />
     </div>
 
-    <div class="slider-icon-row" data-tip="鼠标控树摆动柔韧度 · Tree Sway">
+    <div class="slider-icon-row" data-tip="鼠标控树摆动柔韧度 · Tree Sway" data-tip-zh="鼠标控树摆动柔韧度 · Tree Sway" data-tip-en="Cantilever Tree Sway Flexibility">
       <svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 3c-2.5 3.5-5 6-5 9a5 5 0 0 0 10 0c0-3-2.5-5.5-5-9z"/><path d="M4 13c2-2 4-2 6 0"/></svg>
       <input id="swaySlider" type="range" min="15" max="140" value="95" class="apple-slider" aria-label="Tree Sway Flexibility" />
     </div>
@@ -2739,6 +3230,7 @@
         let ctx = null;
         let enabled = false;
         let carolCursor = 0;
+        let ambientMasterGain = null;
 
         function ensureCtx() {
           if (!ctx) {
@@ -2749,6 +3241,56 @@
             ctx.resume().catch(() => {});
           }
           return ctx;
+        }
+
+        function ensureAmbientPad() {
+          const ac = ensureCtx();
+          if (!ac || ambientMasterGain) return;
+          try {
+            ambientMasterGain = ac.createGain();
+            ambientMasterGain.gain.setValueAtTime(0.0001, ac.currentTime);
+
+            const lp = ac.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(430, ac.currentTime);
+            lp.Q.setValueAtTime(0.7, ac.currentTime);
+
+            // Warm C4 + G4 + D5 gallery crystal glass drone
+            [261.63, 392.00, 587.33].forEach((hz, idx) => {
+              const osc = ac.createOscillator();
+              const subGain = ac.createGain();
+              osc.type = idx === 2 ? 'triangle' : 'sine';
+              osc.frequency.setValueAtTime(hz, ac.currentTime);
+              osc.detune.setValueAtTime((idx - 1) * 3.5, ac.currentTime);
+              subGain.gain.setValueAtTime(idx === 2 ? 0.16 : 0.42, ac.currentTime);
+              osc.connect(subGain).connect(lp);
+              osc.start();
+            });
+
+            // Slow 0.11 Hz breathing LFO on filter cutoff
+            const lfo = ac.createOscillator();
+            const lfoGain = ac.createGain();
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(0.11, ac.currentTime);
+            lfoGain.gain.setValueAtTime(95, ac.currentTime);
+            lfo.connect(lfoGain).connect(lp.frequency);
+            lfo.start();
+
+            lp.connect(ambientMasterGain).connect(ac.destination);
+          } catch (_) {
+            ambientMasterGain = null;
+          }
+        }
+
+        function syncAmbientLevel() {
+          if (!ctx) return;
+          if (enabled && !ambientMasterGain) ensureAmbientPad();
+          if (!ambientMasterGain) return;
+          try {
+            const now = ctx.currentTime;
+            ambientMasterGain.gain.cancelScheduledValues(now);
+            ambientMasterGain.gain.setTargetAtTime(enabled ? 0.013 : 0.0001, now, enabled ? 0.65 : 0.18);
+          } catch (_) {}
         }
 
         function syncIcon() {
@@ -2762,12 +3304,14 @@
             enabled = true;
             syncIcon();
           }
+          syncAmbientLevel();
         }
 
         function toggle() {
           ensureCtx();
           enabled = !enabled;
           syncIcon();
+          syncAmbientLevel();
           if (enabled) playFoley('reveal');
           return enabled;
         }
@@ -2845,6 +3389,51 @@
               overtone.start(now);
               osc.stop(now + 0.62);
               overtone.stop(now + 0.62);
+            } else if (kind === 'breath') {
+              // Warm 'haaa' winter breath condensation whoosh (filtered noise envelope)
+              const len = Math.floor(ac.sampleRate * 0.55);
+              const buf = ac.createBuffer(1, len, ac.sampleRate);
+              const data = buf.getChannelData(0);
+              for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1);
+              const src = ac.createBufferSource();
+              src.buffer = buf;
+              const bp = ac.createBiquadFilter();
+              bp.type = 'bandpass';
+              bp.frequency.setValueAtTime(520, now);
+              bp.frequency.exponentialRampToValueAtTime(320, now + 0.52);
+              bp.Q.setValueAtTime(0.85, now);
+              const gain = ac.createGain();
+              gain.gain.setValueAtTime(0.001, now);
+              gain.gain.linearRampToValueAtTime(0.055, now + 0.14);
+              gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.54);
+              src.connect(bp).connect(gain).connect(ac.destination);
+              src.start(now);
+              src.stop(now + 0.55);
+            } else if (kind === 'wipe') {
+              // Subtle tactile finger-on-steamed-glass whisper
+              const osc = ac.createOscillator();
+              const gain = ac.createGain();
+              osc.type = 'sine';
+              const f0 = 680 + pitchNorm * 420;
+              osc.frequency.setValueAtTime(f0, now);
+              osc.frequency.exponentialRampToValueAtTime(f0 * 1.18, now + 0.045);
+              gain.gain.setValueAtTime(0.012, now);
+              gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.05);
+              osc.connect(gain).connect(ac.destination);
+              osc.start(now);
+              osc.stop(now + 0.052);
+            } else if (kind === 'meteor') {
+              [783.99, 987.77, 1174.66, 1567.98, 1975.53].forEach((freq, i) => {
+                const osc = ac.createOscillator();
+                const gain = ac.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + i * 0.038);
+                gain.gain.setValueAtTime(0.034, now + i * 0.038);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.038 + 0.52);
+                osc.connect(gain).connect(ac.destination);
+                osc.start(now + i * 0.038);
+                osc.stop(now + i * 0.038 + 0.54);
+              });
             } else if (kind === 'reveal') {
               [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
                 const osc = ac.createOscillator();
@@ -2926,28 +3515,21 @@
       const hoodTex = new THREE.Texture(hoodImgEl);
       hoodTex.encoding = THREE.sRGBEncoding;
 
-      let lastAtlasSig = '';
-      function updateMochiTurntableAtlas(lookDx, lookDy, blinkAmt, mood, glazeKey, force = false) {
-        const allReady = turnImgEls.every((im) => im && im.complete && im.naturalWidth > 0);
-        if (!allReady) return;
+      // Pre-bake 9 glaze-tinted base sprites ONCE per glazeKey so gaze/blink updates skip 9x source-atop composites!
+      const glazeBakedAtlas = document.createElement('canvas');
+      glazeBakedAtlas.width = CELL_W * 3;
+      glazeBakedAtlas.height = CELL_H * 3;
+      const glazeBakedCtx = glazeBakedAtlas.getContext('2d');
+      let bakedGlazeKey = '';
 
-        const sig = `${lookDx.toFixed(3)}|${lookDy.toFixed(3)}|${blinkAmt.toFixed(3)}|${mood}|${glazeKey}`;
-        if (!force && sig === lastAtlasSig) return;
-        lastAtlasSig = sig;
-
-        atlasCtx.clearRect(0, 0, atlasCanvas.width, atlasCanvas.height);
-
+      function ensureBakedGlazeAtlas(glazeKey) {
+        if (bakedGlazeKey === glazeKey) return;
+        bakedGlazeKey = glazeKey;
+        glazeBakedCtx.clearRect(0, 0, glazeBakedAtlas.width, glazeBakedAtlas.height);
         const tint = GLAZE_TINTS[glazeKey] || null;
-        const lidColor = tint ? tint.lid : '#fce95f';
-        const zenClose = mood === 'zen' ? 0.56 : 0.0;
-        const lidClose = clamp(Math.max(blinkAmt, zenClose), 0, 1);
-        const oy = clamp(lookDy * MAX_EYE_OFFSET * 0.78, -MAX_EYE_OFFSET * 0.78, MAX_EYE_OFFSET * 0.78);
-
         for (let f = 0; f < 9; f++) {
-          const baseImg = turnImgEls[f];
           cellCtx.clearRect(0, 0, CELL_W, CELL_H);
-          cellCtx.drawImage(baseImg, 0, 0, CELL_W, CELL_H);
-
+          cellCtx.drawImage(turnImgEls[f], 0, 0, CELL_W, CELL_H);
           if (tint) {
             cellCtx.save();
             cellCtx.globalCompositeOperation = 'source-atop';
@@ -2956,58 +3538,92 @@
             cellCtx.fillRect(0, 0, CELL_W, CELL_H);
             cellCtx.restore();
           }
+          const col = f % 3;
+          const row = Math.floor(f / 3);
+          glazeBakedCtx.drawImage(cellScratch, col * CELL_W, row * CELL_H);
+        }
+      }
 
-          // Composite exact 3D-foreshortened jet-black pupils & eyelids onto the mint-jade eyes!
+      let lastAtlasSig = '';
+      let lastAtlasUploadMs = 0;
+      function updateMochiTurntableAtlas(lookDx, lookDy, blinkAmt, mood, glazeKey, force = false) {
+        const allReady = turnImgEls.every((im) => im && im.complete && im.naturalWidth > 0);
+        if (!allReady) return;
+
+        // Skip 7.45MB GPU texImage2D uploads while actively dragging unless forced or mid-blink!
+        const activelyDragging = typeof state !== 'undefined' && (state.isDraggingScene || state.draggedMochi || state.isBendingTree);
+        if (!force && activelyDragging && blinkAmt < 0.02) return;
+
+        const nowMs = performance.now();
+        if (!force && blinkAmt < 0.02 && (nowMs - lastAtlasUploadMs) < 52) return;
+
+        // Quantize pupil look offset to ~0.18px steps to avoid redundant 7.45MB VRAM uploads
+        const qx = Math.round(lookDx * 18) / 18;
+        const qy = Math.round(lookDy * 18) / 18;
+        const qb = Math.round(blinkAmt * 16) / 16;
+        const sig = `${qx.toFixed(2)}|${qy.toFixed(2)}|${qb.toFixed(2)}|${mood}|${glazeKey}`;
+        if (!force && sig === lastAtlasSig) return;
+        lastAtlasSig = sig;
+        lastAtlasUploadMs = nowMs;
+
+        ensureBakedGlazeAtlas(glazeKey);
+        atlasCtx.clearRect(0, 0, atlasCanvas.width, atlasCanvas.height);
+        atlasCtx.drawImage(glazeBakedAtlas, 0, 0);
+
+        const tint = GLAZE_TINTS[glazeKey] || null;
+        const lidColor = tint ? tint.lid : '#fce95f';
+        const zenClose = mood === 'zen' ? 0.56 : 0.0;
+        const lidClose = clamp(Math.max(qb, zenClose), 0, 1);
+        const oy = clamp(qy * MAX_EYE_OFFSET * 0.78, -MAX_EYE_OFFSET * 0.78, MAX_EYE_OFFSET * 0.78);
+
+        for (let f = 0; f < 9; f++) {
+          const oxCell = (f % 3) * CELL_W;
+          const oyCell = Math.floor(f / 3) * CELL_H;
           const eyeMeta = TURN_EYE_TABLE[f];
-          [eyeMeta.re, eyeMeta.le].forEach((e) => {
-            const ex = e[0] * SCALE_RIG;
-            const ey = e[1] * SCALE_RIG;
-            const erx = e[2] * SCALE_RIG;
-            const ery = e[3] * SCALE_RIG;
+          for (let ei = 0; ei < 2; ei++) {
+            const e = ei === 0 ? eyeMeta.re : eyeMeta.le;
             const evis = e[4];
-            if (evis <= 0.04 || erx <= 0.25) return;
-
+            const erx = e[2] * SCALE_RIG;
+            if (evis <= 0.04 || erx <= 0.25) continue;
+            const ex = oxCell + e[0] * SCALE_RIG;
+            const ey = oyCell + e[1] * SCALE_RIG;
+            const ery = e[3] * SCALE_RIG;
             const foreshorten = erx / (14.2 * SCALE_RIG);
-            const ox = clamp(lookDx * MAX_EYE_OFFSET * foreshorten, -erx * 0.62, erx * 0.62);
+            const ox = clamp(qx * MAX_EYE_OFFSET * foreshorten, -erx * 0.62, erx * 0.62);
 
-            cellCtx.save();
-            cellCtx.globalAlpha = clamp(evis * 1.25, 0, 1);
-            cellCtx.fillStyle = '#0a0d0e';
-            cellCtx.beginPath();
-            cellCtx.ellipse(ex + ox, ey + oy, erx, ery, 0, 0, Math.PI * 2);
-            cellCtx.fill();
+            atlasCtx.save();
+            atlasCtx.globalAlpha = clamp(evis * 1.25, 0, 1);
+            atlasCtx.fillStyle = '#0a0d0e';
+            atlasCtx.beginPath();
+            atlasCtx.ellipse(ex + ox, ey + oy, erx, ery, 0, 0, Math.PI * 2);
+            atlasCtx.fill();
 
             if (lidClose > 0.02) {
-              cellCtx.beginPath();
-              cellCtx.ellipse(ex, ey, Math.max(4, erx * 1.85), 13.5, 0, 0, Math.PI * 2);
-              cellCtx.clip();
-              cellCtx.fillStyle = lidColor;
-              cellCtx.fillRect(ex - 16, ey - 15, 32, lidClose * 28);
+              atlasCtx.beginPath();
+              atlasCtx.ellipse(ex, ey, Math.max(4, erx * 1.85), 13.5, 0, 0, Math.PI * 2);
+              atlasCtx.clip();
+              atlasCtx.fillStyle = lidColor;
+              atlasCtx.fillRect(ex - 16, ey - 15, 32, lidClose * 28);
             }
-            cellCtx.restore();
-          });
+            atlasCtx.restore();
+          }
 
-          // Joyful open smile morphs smoothly in as front face rotates into view (frames 6..8)
           if (mood === 'happy' && f >= 6) {
             const smileVis = (f - 5.5) / 2.5;
             const shiftX = (8 - f) * 12;
             const widthScale = 0.55 + 0.45 * smileVis;
-            const mx = 227 + shiftX;
+            const mx = oxCell + 227 + shiftX;
             const halfM = 18 * widthScale;
-            cellCtx.save();
-            cellCtx.globalAlpha = clamp(smileVis, 0, 1);
-            cellCtx.fillStyle = '#6e2c22';
-            cellCtx.beginPath();
-            cellCtx.moveTo(mx - halfM, 89);
-            cellCtx.quadraticCurveTo(mx, 91, mx + halfM, 89);
-            cellCtx.quadraticCurveTo(mx, 103, mx - halfM, 89);
-            cellCtx.fill();
-            cellCtx.restore();
+            atlasCtx.save();
+            atlasCtx.globalAlpha = clamp(smileVis, 0, 1);
+            atlasCtx.fillStyle = '#6e2c22';
+            atlasCtx.beginPath();
+            atlasCtx.moveTo(mx - halfM, oyCell + 89);
+            atlasCtx.quadraticCurveTo(mx, oyCell + 91, mx + halfM, oyCell + 89);
+            atlasCtx.quadraticCurveTo(mx, oyCell + 103, mx - halfM, oyCell + 89);
+            atlasCtx.fill();
+            atlasCtx.restore();
           }
-
-          const col = f % 3;
-          const row = Math.floor(f / 3);
-          atlasCtx.drawImage(cellScratch, col * CELL_W, row * CELL_H);
         }
 
         mochiAtlasTex.needsUpdate = true;
@@ -3041,7 +3657,7 @@
       const HAUTE_PALETTES = [
         {
           name: '松烟香槟 · Pine Smoke & Champagne',
-          skyTop: '#050809', skyMid: '#0d1616', auroraA: '#e6cfa3', auroraB: '#3d6e61', auroraC: '#c7876d',
+          skyTop: '#030506', skyMid: '#090e0f', auroraA: '#e6cfa3', auroraB: '#3d6e61', auroraC: '#c7876d',
           foliage: ['#102e26', '#245245', '#6e9c8d', '#ebd4a7', '#d1886f', '#f7f2e8'],
           ribbons: ['#ebd4a7', '#8cb5a6', '#dba088'],
           jewels: ['#b84a58', '#ebd4a7', '#356e5e', '#d6987c', '#7c95ab', '#f7f2e8'],
@@ -3051,7 +3667,7 @@
         },
         {
           name: '月白钛金 · Lunar Titanium & Pearl',
-          skyTop: '#06070b', skyMid: '#11141d', auroraA: '#e5d5bc', auroraB: '#62738a', auroraC: '#a88d9c',
+          skyTop: '#040508', skyMid: '#0a0d13', auroraA: '#e5d5bc', auroraB: '#62738a', auroraC: '#a88d9c',
           foliage: ['#1b2330', '#384659', '#8395ab', '#eadbc2', '#bfa0ae', '#f5f4f0'],
           ribbons: ['#eadbc2', '#9fb0c4', '#cbb0bc'],
           jewels: ['#8f9fb3', '#eadbc2', '#4c5d73', '#bfa0ae', '#d4c5ae', '#f7f6f2'],
@@ -3061,7 +3677,7 @@
         },
         {
           name: '勃艮第鎏金 · Noir Bordeaux & Doré',
-          skyTop: '#0b0507', skyMid: '#1a0c11', auroraA: '#e3c38d', auroraB: '#8a2d42', auroraC: '#c47d62',
+          skyTop: '#060305', skyMid: '#11080c', auroraA: '#e3c38d', auroraB: '#8a2d42', auroraC: '#c47d62',
           foliage: ['#291119', '#5e1f2e', '#a85263', '#e6c893', '#cf896e', '#f7efe6'],
           ribbons: ['#e6c893', '#bf697a', '#d99a7e'],
           jewels: ['#96263c', '#e6c893', '#cf896e', '#591624', '#f7efe6', '#3b5449'],
@@ -3071,7 +3687,7 @@
         },
         {
           name: '侘寂茶珀 · Wabi-Sabi Matcha & Hinoki',
-          skyTop: '#080906', skyMid: '#151610', auroraA: '#dfc08b', auroraB: '#5c6e4e', auroraC: '#b87656',
+          skyTop: '#050604', skyMid: '#0d0f0b', auroraA: '#dfc08b', auroraB: '#5c6e4e', auroraC: '#b87656',
           foliage: ['#21291b', '#445439', '#869977', '#e3c591', '#c27f5e', '#f4efe4'],
           ribbons: ['#e3c591', '#9aad8b', '#cc9274'],
           jewels: ['#b86f4c', '#e3c591', '#536646', '#cfa47e', '#869977', '#f4efe4'],
@@ -3081,7 +3697,7 @@
         },
         {
           name: '极夜青瓷 · Midnight Celadon & Mist',
-          skyTop: '#04080d', skyMid: '#0b1722', auroraA: '#82b5bf', auroraB: '#487688', auroraC: '#dfd0b4',
+          skyTop: '#030508', skyMid: '#081017', auroraA: '#82b5bf', auroraB: '#487688', auroraC: '#dfd0b4',
           foliage: ['#112736', '#264d61', '#6999a6', '#e3d5ba', '#8c99ba', '#eef4f6'],
           ribbons: ['#99c4cc', '#e3d5ba', '#9ba6c4'],
           jewels: ['#497c8f', '#e3d5ba', '#76a8b5', '#8c99ba', '#eef4f6', '#224759'],
@@ -3091,7 +3707,7 @@
         },
         {
           name: '暮色玫瑰木 · Smoked Rosewood & Cashmere',
-          skyTop: '#090709', skyMid: '#181116', auroraA: '#e8ccb5', auroraB: '#855869', auroraC: '#c9a88d',
+          skyTop: '#050406', skyMid: '#0f0b0e', auroraA: '#e8ccb5', auroraB: '#855869', auroraC: '#c9a88d',
           foliage: ['#2b1c23', '#593b48', '#9e7684', '#ebd0ba', '#cfb095', '#f8f2ee'],
           ribbons: ['#ebd0ba', '#b88f9d', '#d9be9f'],
           jewels: ['#8f586b', '#ebd0ba', '#b88998', '#c9a589', '#f8f2ee', '#543843'],
@@ -3207,17 +3823,36 @@
       const overlayCanvas = document.getElementById('overlayFxCanvas');
       const overlayCtx = overlayCanvas.getContext('2d');
 
+      // Bake lightweight static 128x128 micro-grain PNG tile once (replaces live SVG feTurbulence!)
+      (() => {
+        const grainEl = document.getElementById('filmGrainOverlay');
+        if (!grainEl) return;
+        const gc = document.createElement('canvas');
+        gc.width = 128;
+        gc.height = 128;
+        const gctx = gc.getContext('2d');
+        const img = gctx.createImageData(128, 128);
+        const d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = (Math.random() * 255) | 0;
+          d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+        }
+        gctx.putImageData(img, 0, 0);
+        grainEl.style.backgroundImage = `url(${gc.toDataURL('image/png')})`;
+      })();
+
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x0d1616, 0.016);
+      scene.fog = new THREE.FogExp2(0x090e0f, 0.0115);
       const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 140);
       camera.position.set(0, 3.65, 11.0);
 
       const renderer = new THREE.WebGLRenderer({
         antialias: true,
         powerPreference: 'high-performance',
-        preserveDrawingBuffer: true
+        preserveDrawingBuffer: false,
+        stencil: false
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -3287,7 +3922,7 @@
       };
 
       const skyDome = new THREE.Mesh(
-        new THREE.SphereGeometry(62, 48, 32),
+        new THREE.SphereGeometry(62, 40, 26),
         new THREE.ShaderMaterial({
           side: THREE.BackSide,
           depthWrite: false,
@@ -3311,36 +3946,91 @@
             varying vec3 vWorldPos;
             void main() {
               vec3 dir = normalize(vWorldPos);
-              float h = clamp(dir.y * 0.5 + 0.5, 0.0, 1.0);
-              vec3 col = mix(uMidColor, uTopColor, smoothstep(0.42, 0.95, h));
+              float elev = clamp(dir.y, -0.25, 1.0);
 
-              // Multi-curtain Silk Aurora Borealis
-              float w1 = sin(dir.x * 3.8 + uTime * 0.28 + sin(dir.z * 2.9 + uTime * 0.14)) * 0.5 + 0.5;
-              float w2 = sin(dir.x * 6.9 - uTime * 0.21 + dir.z * 3.7) * 0.5 + 0.5;
-              float w3 = cos(dir.z * 5.2 + uTime * 0.19 - dir.x * 2.4) * 0.5 + 0.5;
+              float az = atan(dir.x, dir.z);
+              vec3 champagneTone = mix(uAuroraA, vec3(0.97, 0.91, 0.80), 0.38);
+              vec3 stoneShadow   = uTopColor * 0.58;
+              vec3 stoneLit      = mix(uMidColor * 1.45, uAuroraB * 0.42, 0.32);
 
-              float band1 = smoothstep(0.03, 0.32, dir.y) * (1.0 - smoothstep(0.38, 0.80, dir.y));
-              float band2 = smoothstep(0.14, 0.48, dir.y) * (1.0 - smoothstep(0.52, 0.90, dir.y));
+              // 1. Monumental Neo-Classical Pantheon Rotunda Base & 12 Arched Gallery Colonnade Niches
+              vec3 col = mix(stoneLit, stoneShadow, smoothstep(0.0, 0.66, elev));
 
-              float curtain1 = pow(w1 * w2, 1.55) * band1 * (0.44 + uBoost * 0.58);
-              float curtain2 = pow(w2 * w3, 1.85) * band2 * (0.30 + uBoost * 0.45);
+              // 24 Monumental Fluted Stone Ribs + 12 Grand Arched Alcoves around 360° Perimeter
+              float fluting = 0.5 + 0.5 * cos(az * 24.0);
+              float fluteBevel = pow(fluting, 0.75);
+              float archCell = abs(fract(az * (12.0 / 6.2831853)) - 0.5) * 2.0; // 0 at arch center, 1 at pillar
+              float archCrownY = 0.34 - pow(archCell, 2.1) * 0.16;
+              float insideArch = smoothstep(archCrownY + 0.012, archCrownY - 0.012, elev) * smoothstep(0.92, 0.76, archCell) * smoothstep(-0.02, 0.03, elev);
+              float archMolding = exp(-pow((elev - archCrownY) * 58.0, 2.0)) * smoothstep(0.94, 0.72, archCell) * smoothstep(0.04, 0.14, elev);
+              float pillarRib   = smoothstep(0.76, 0.95, archCell) * smoothstep(0.46, 0.02, elev);
 
-              vec3 aurCol1 = mix(uAuroraA, uAuroraB, w2);
-              vec3 aurCol2 = mix(uAuroraB, uAuroraC, w3);
-              col += aurCol1 * curtain1 + aurCol2 * curtain2;
+              // Recess inside arches slightly darker, graze pillar bevels & arch moldings with warm champagne rim!
+              col *= (1.0 - insideArch * 0.24);
+              col += mix(stoneLit, champagneTone, 0.45) * (pillarRib * fluteBevel * 0.065 + archMolding * 0.14);
 
-              // Subtle horizon atmospheric bloom
-              float horizonGlow = exp(-pow(abs(dir.y - 0.04) * 6.5, 2.0)) * 0.14;
-              col += mix(uAuroraA, uAuroraC, 0.5) * horizonGlow;
+              // Coffered Dome Latitude Ribs leading up to the Zenith Oculus
+              float domeZone = smoothstep(0.36, 0.50, elev) * (1.0 - smoothstep(0.78, 0.88, elev));
+              float domeLatRibs = exp(-pow(sin(elev * 34.0), 2.0) * 14.0);
+              float domeMeridians = exp(-pow(sin(az * 12.0), 2.0) * 22.0);
+              col += champagneTone * (domeLatRibs * 0.032 + domeMeridians * 0.026) * domeZone;
 
-              gl_FragColor = vec4(col, 1.0);
+              // 2. Domain-Warped Baccarat Crystal Liquid-Silk Caustics Grazing the Rotunda Walls
+              vec2 uvC = vec2(az * 1.8, elev * 4.2);
+              float wA = sin(uvC.x * 2.1 + uTime * 0.16 + sin(uvC.y * 1.9 - uTime * 0.12));
+              float wB = cos(uvC.y * 2.7 - uTime * 0.14 + sin(uvC.x * 2.4 + uTime * 0.11));
+              float causticNet = pow(clamp(1.0 - abs(wA + wB) * 0.52, 0.0, 1.0), 2.6);
+
+              vec3 camForward = normalize(vec3(-cameraPosition.x, 0.0, -cameraPosition.z - 0.0001));
+              float backFocus = dot(normalize(vec3(dir.x, 0.0, dir.z)), camForward) * 0.5 + 0.5;
+              float wallZone = smoothstep(-0.02, 0.10, elev) * (1.0 - smoothstep(0.48, 0.76, elev));
+              float spotlightHalo = pow(backFocus, 1.55) * exp(-pow((elev - 0.19) * 2.7, 2.0));
+
+              col += mix(uAuroraB * 0.55, champagneTone, 0.68) * causticNet * wallZone * (0.065 + spotlightHalo * 0.13 + uBoost * 0.09);
+              col += mix(stoneLit, champagneTone, 0.52) * spotlightHalo * (0.12 + uBoost * 0.08);
+
+              // 3. James Turrell / Pantheon Luminous Zenith Oculus Skylight Overhead!
+              float radialZenith = length(dir.xz);
+              float oculusAperture = smoothstep(0.42, 0.36, radialZenith) * smoothstep(0.65, 0.92, elev);
+              float oculusRing1 = exp(-pow((radialZenith - 0.425) * 68.0, 2.0)) * smoothstep(0.60, 0.85, elev);
+              float oculusRing2 = exp(-pow((radialZenith - 0.515) * 52.0, 2.0)) * smoothstep(0.55, 0.82, elev);
+              float zenithShaft = exp(-radialZenith * radialZenith * 2.6) * smoothstep(0.28, 0.95, elev);
+
+              vec3 oculusSky = mix(uMidColor * 2.1 + vec3(0.05, 0.06, 0.08), champagneTone, 0.46 + uBoost * 0.22);
+              col = mix(col, oculusSky * (0.52 + uBoost * 0.28), oculusAperture * 0.82);
+              col += champagneTone * (oculusRing1 * 0.36 + oculusRing2 * 0.17 + zenithShaft * (0.085 + uBoost * 0.07));
+
+              // 4. Museum Floor-Washer Horizon Grazing Seam
+              float horizonSeam = exp(-pow(abs(elev - 0.006) * 22.0, 2.0)) * (0.085 + uBoost * 0.05);
+              float baseWash    = exp(-pow(abs(elev - 0.045) * 6.0, 2.0)) * 0.058;
+              col += champagneTone * horizonSeam + mix(stoneLit, uAuroraC, 0.30) * baseWash;
+
+              // 5. Crisp Celestial Stars Visible Through the Open Pantheon Oculus & Upper Dome
+              float starMask = smoothstep(0.22, 0.58, elev);
+              if (starMask > 0.01) {
+                vec3 p2 = floor(dir * 124.0 + 17.3);
+                float h2 = fract(sin(dot(p2, vec3(39.346, 11.135, 83.155))) * 29432.183);
+                if (h2 > 0.9968) {
+                  vec3 c2 = (p2 - 17.3 + 0.5) / 124.0;
+                  float d2 = length(dir - normalize(c2)) * 124.0;
+                  float tw2 = 0.62 + 0.38 * sin(uTime * 1.25 + h2 * 412.0);
+                  float s2 = smoothstep(0.30, 0.0, d2) * tw2;
+                  col += mix(vec3(1.0, 0.97, 0.91), champagneTone, 0.35) * s2 * (0.55 + oculusAperture * 0.55) * starMask;
+                }
+              }
+
+              // 6. Cinema 10-Bit Interleaved Gradient Noise (IGN) Dithering -> Zero Banding
+              float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+              col += (ign - 0.5) * (1.35 / 255.0);
+
+              gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
             }
           `
         })
       );
       scene.add(skyDome);
 
-      // Obsidian Frozen Mirror Lake with Dual-Chromatic Caustics & 5 Expanding Ripples
+      // Smoked Black-Lacquer & Brushed-Brass Astrolabe Museum Floor with 5 Damped Ripples
       const MAX_RIPPLES = 5;
       const rippleCenters = Array.from({ length: MAX_RIPPLES }, () => new THREE.Vector2(0, 0));
       const rippleTimes = new Float32Array([-99, -99, -99, -99, -99]);
@@ -3356,7 +4046,7 @@
       };
 
       const iceMirror = new THREE.Mesh(
-        new THREE.CircleGeometry(28, 96),
+        new THREE.CircleGeometry(28, 72),
         new THREE.ShaderMaterial({
           transparent: true,
           depthWrite: false,
@@ -3382,40 +4072,184 @@
             varying vec3 vWorldPos;
             void main() {
               float r = length(vWorldXZ);
-              float edgeFade = 1.0 - smoothstep(10.0, 26.5, r);
+              float edgeFade = 1.0 - smoothstep(10.5, 26.5, r);
               vec3 viewDir = normalize(cameraPosition - vWorldPos);
-              float fresnel = pow(1.0 - clamp(viewDir.y, 0.0, 1.0), 3.2);
+              float fresnel = pow(1.0 - clamp(viewDir.y, 0.0, 1.0), 3.6);
 
-              vec3 baseCol = vec3(0.024, 0.032, 0.042);
+              // Deep Smoked Obsidian-Lacquer Gallery Floor
+              vec3 baseCol = vec3(0.012, 0.015, 0.019);
 
+              // Anisotropic Specular Reflection Column of the Sculpture toward Viewer
+              vec2 camHoriz = normalize(cameraPosition.xz + vec2(0.0001));
+              vec2 shiftedXZ = vWorldXZ - vec2(uSwaySpotX * 0.72, 0.0);
+              float alongCam = dot(shiftedXZ, camHoriz);
+              float perpCam  = length(shiftedXZ - camHoriz * alongCam);
+              float specStreak = exp(-(perpCam * perpCam * 0.22 + max(0.0, alongCam) * alongCam * 0.024 + min(0.0, alongCam) * alongCam * 0.14)) * 0.165;
+              float corePool   = exp(-dot(shiftedXZ, shiftedXZ) * 0.085) * 0.14;
+
+              // Ultra-Fine Architectural Brushed-Brass Astrolabe Floor Inlay Rings (Cartier Gallery Craft)
               float angle = atan(vWorldXZ.y, vWorldXZ.x);
-              float silkGrooves = sin(r * 16.0 - uTime * 0.35) * 0.5 + 0.5;
-              float caustic = sin(angle * 6.0 + uTime * 0.32) * sin(r * 1.9 - uTime * 0.48) * 0.5 + 0.5;
-
-              vec2 shiftedPool = vWorldXZ - vec2(uSwaySpotX * 0.85, 0.0);
-              float centerPool = exp(-dot(shiftedPool, shiftedPool) * 0.075) * 0.24;
-              float outerPool = exp(-r * r * 0.018) * (0.07 + 0.04 * silkGrooves) * caustic;
+              float tickBreak = smoothstep(0.06, 0.22, abs(sin(angle * 6.0)));
+              float inlayInner = exp(-pow((r - 3.82) * 34.0, 2.0)) * 0.115 * tickBreak;
+              float inlayOuter = exp(-pow((r - 6.18) * 30.0, 2.0)) * 0.065;
+              float cardinalCross = exp(-pow(abs(sin(angle * 2.0)) * r * 7.5, 2.0)) * smoothstep(3.5, 4.1, r) * (1.0 - smoothstep(5.9, 6.5, r)) * 0.07;
 
               vec3 ringSum = vec3(0.0);
               for (int i = 0; i < 5; i++) {
                 float age = uTime - uRippleTimes[i];
-                if (age > 0.0 && age < 4.8) {
+                if (age > 0.0 && age < 4.4) {
                   float d = length(vWorldXZ - uRippleCenters[i]);
-                  float radius = age * 2.45;
-                  float band = exp(-pow((d - radius) * 3.8, 2.0)) * (1.0 - age / 4.8);
-                  ringSum += mix(uLakeGlowA, uLakeGlowB, clamp(age * 0.28, 0.0, 1.0)) * band * 0.54;
+                  float radius = age * 2.35;
+                  float band = exp(-pow((d - radius) * 4.4, 2.0)) * pow(1.0 - age / 4.4, 1.35);
+                  ringSum += mix(uLakeGlowA, uLakeGlowB, clamp(age * 0.3, 0.0, 1.0)) * band * 0.42;
                 }
               }
 
-              vec3 col = baseCol + uLakeGlowA * centerPool + uLakeGlowB * (outerPool + fresnel * 0.08) + ringSum;
-              float alpha = (0.78 + fresnel * 0.14 + length(ringSum) * 0.32) * edgeFade;
-              gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.94));
+              // Reflected Overhead Pantheon Oculus Halo + Subtle Submerged Liquid-Silk Caustic Veining
+              float oculusRefl = exp(-pow((r - 5.05) * 1.15, 2.0)) * 0.048;
+              float waterVein = pow(clamp(1.0 - abs(sin(vWorldXZ.x * 0.55 + uTime * 0.12 + sin(vWorldXZ.y * 0.48 - uTime * 0.09))), 0.0, 1.0), 3.2);
+              float veinMask = exp(-r * r * 0.0085) * 0.045;
+
+              vec3 brassTone = mix(uLakeGlowA, vec3(0.95, 0.88, 0.74), 0.35);
+              vec3 col = baseCol
+                + brassTone * (corePool + specStreak + inlayInner + inlayOuter + cardinalCross + oculusRefl + waterVein * veinMask)
+                + uLakeGlowB * (fresnel * 0.055 + oculusRefl * 0.45)
+                + ringSum;
+
+              float alpha = (0.84 + fresnel * 0.10 + length(ringSum) * 0.28) * edgeFade;
+              gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.95));
             }
           `
         })
       );
       iceMirror.rotation.x = -Math.PI * 0.5;
       scene.add(iceMirror);
+
+      // =========================================================================
+      // 3B. Grand Horlogerie 3D Armillary Brass Rings & Cinema f/1.2 Bokeh Field
+      //     (Multi-Plane 3D Museum Parallax at <0.05ms GPU Cost!)
+      // =========================================================================
+      const armillaryGroup = new THREE.Group();
+      armillaryGroup.position.set(0, 4.1, 0);
+      scene.add(armillaryGroup);
+
+      const armillaryRingMat = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(initPal.starEmissive),
+        transparent: true,
+        opacity: 0.17,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      const armillaryRings = [
+        { r: 12.2, tube: 0.015, rx: 0.42,  rz: -0.24, speedY:  0.032, speedX:  0.011 },
+        { r: 14.8, tube: 0.013, rx: -0.66, rz:  0.38, speedY: -0.024, speedX: -0.008 },
+        { r: 17.6, tube: 0.011, rx: 1.12,  rz:  0.16, speedY:  0.017, speedX:  0.006 }
+      ].map((cfg) => {
+        const mesh = new THREE.Mesh(new THREE.TorusGeometry(cfg.r, cfg.tube, 8, 128), armillaryRingMat);
+        mesh.rotation.set(cfg.rx, 0, cfg.rz);
+        mesh.userData = cfg;
+        armillaryGroup.add(mesh);
+        return mesh;
+      });
+
+      // 36 Luminous Astrolabe Degree Jewels along the Armillary Orbits
+      const ARM_NODE_COUNT = 36;
+      const armNodeGeo = new THREE.BufferGeometry();
+      const armNodePos = new Float32Array(ARM_NODE_COUNT * 3);
+      for (let i = 0; i < ARM_NODE_COUNT; i++) {
+        const ringCfg = armillaryRings[i % 3].userData;
+        const ang = (i / ARM_NODE_COUNT) * Math.PI * 2 * 3;
+        const v = new THREE.Vector3(Math.cos(ang) * ringCfg.r, Math.sin(ang) * ringCfg.r, 0);
+        v.applyEuler(new THREE.Euler(ringCfg.rx, 0, ringCfg.rz));
+        armNodePos[i * 3] = v.x;
+        armNodePos[i * 3 + 1] = v.y;
+        armNodePos[i * 3 + 2] = v.z;
+      }
+      armNodeGeo.setAttribute('position', new THREE.BufferAttribute(armNodePos, 3));
+      const armNodeMat = new THREE.PointsMaterial({
+        map: warmGlowTex,
+        color: new THREE.Color(initPal.starCore),
+        size: 0.44,
+        transparent: true,
+        opacity: 0.52,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const armillaryNodes = new THREE.Points(armNodeGeo, armNodeMat);
+      armillaryGroup.add(armillaryNodes);
+
+      // Cinema 85mm f/1.2 Out-of-Focus Optical Bokeh Depth-of-Field Field (1 Single GPU Draw Call!)
+      const BOKEH_COUNT = 68;
+      const bokehGeo = new THREE.BufferGeometry();
+      const bokehPos = new Float32Array(BOKEH_COUNT * 3);
+      const bokehMeta = new Float32Array(BOKEH_COUNT * 3); // x: size, y: phase, z: colorMix
+      for (let i = 0; i < BOKEH_COUNT; i++) {
+        const rad = 7.4 + Math.random() * 11.5;
+        const theta = Math.random() * Math.PI * 2;
+        bokehPos[i * 3]     = Math.cos(theta) * rad;
+        bokehPos[i * 3 + 1] = 0.5 + Math.random() * 11.2;
+        bokehPos[i * 3 + 2] = Math.sin(theta) * rad;
+        bokehMeta[i * 3]     = 42.0 + Math.random() * 88.0;
+        bokehMeta[i * 3 + 1] = Math.random() * Math.PI * 2;
+        bokehMeta[i * 3 + 2] = Math.random();
+      }
+      bokehGeo.setAttribute('position', new THREE.BufferAttribute(bokehPos, 3));
+      bokehGeo.setAttribute('aMeta', new THREE.BufferAttribute(bokehMeta, 3));
+
+      const bokehUniforms = {
+        uTime: { value: 0 },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.65) },
+        uColorA: { value: new THREE.Color(initPal.starEmissive) },
+        uColorB: { value: new THREE.Color(initPal.auroraB) }
+      };
+
+      const bokehFieldPoints = new THREE.Points(
+        bokehGeo,
+        new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          uniforms: bokehUniforms,
+          vertexShader: `
+            attribute vec3 aMeta;
+            uniform float uTime;
+            uniform float uPixelRatio;
+            varying float vAlpha;
+            varying float vMix;
+            void main() {
+              vec3 p = position;
+              float ph = aMeta.y;
+              p.y += sin(uTime * 0.24 + ph) * 0.55;
+              p.x += cos(uTime * 0.18 + ph * 1.3) * 0.42;
+              p.z += sin(uTime * 0.16 + ph * 0.7) * 0.42;
+              vec4 mv = modelViewMatrix * vec4(p, 1.0);
+              gl_Position = projectionMatrix * mv;
+              gl_PointSize = clamp((aMeta.x * uPixelRatio) / max(2.5, -mv.z * 0.18), 10.0, 96.0);
+              float breath = 0.55 + 0.45 * sin(uTime * 0.55 + ph * 2.0);
+              vAlpha = 0.058 * breath * smoothstep(3.5, 7.5, -mv.z);
+              vMix = aMeta.z;
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uColorA;
+            uniform vec3 uColorB;
+            varying float vAlpha;
+            varying float vMix;
+            void main() {
+              vec2 uv = gl_PointCoord - 0.5;
+              float r = length(uv);
+              if (r > 0.5) discard;
+              // Authentic Leica / Cinema f/1.2 Optical Bokeh Disc (Creamy Interior + Subtle Rim Ring)
+              float softCore = smoothstep(0.50, 0.12, r) * 0.65;
+              float lensRim  = smoothstep(0.34, 0.455, r) * smoothstep(0.50, 0.455, r) * 0.85;
+              vec3 col = mix(uColorA, mix(uColorB, vec3(1.0, 0.96, 0.88), 0.55), vMix * 0.65);
+              gl_FragColor = vec4(col, (softCore + lensRim) * vAlpha);
+            }
+          `
+        })
+      );
+      scene.add(bokehFieldPoints);
 
       function triggerIceRipple(x, z) {
         rippleCenters[rippleWriteIdx].set(x, z);
@@ -3986,6 +4820,152 @@
         new THREE.MeshBasicMaterial({ visible: false })
       );
       starGroup.add(starHitMesh);
+
+      // Volumetric Anamorphic Cathedral "God-Ray" Light Veil descending from Crown Star
+      const godRayUniforms = {
+        uTime: { value: 0 },
+        uColor: { value: new THREE.Color(initPal.starEmissive) },
+        uOpacity: { value: 0.11 },
+        uBendVec: { value: new THREE.Vector2(0, 0) },
+        uWhipVec: { value: new THREE.Vector2(0, 0) }
+      };
+
+      const godRayConeGeo = new THREE.ConeGeometry(4.15, TREE_HEIGHT + 0.55, 56, 20, true);
+      // Shift cone geometry so apex sits at y = STAR_HOME_Y and base flares toward y = 0.12
+      godRayConeGeo.translate(0, -(TREE_HEIGHT + 0.55) * 0.5 + STAR_HOME_Y, 0);
+
+      const godRayVeilMesh = new THREE.Mesh(
+        godRayConeGeo,
+        new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          uniforms: godRayUniforms,
+          vertexShader: `
+            uniform vec2 uBendVec;
+            uniform vec2 uWhipVec;
+            varying float vHeightNorm;
+            varying float vAngle;
+            varying vec3 vWorldNormal;
+            varying vec3 vWorldPos;
+            void main() {
+              vec3 pos = position;
+              float h = clamp((pos.y - 0.18) / 7.15, 0.0, 1.15);
+              vHeightNorm = h;
+              vAngle = atan(pos.x, pos.z);
+              float p1 = pow(h, 1.50);
+              float p2 = pow(h, 2.55);
+              vec2 disp = uBendVec * p1 + uWhipVec * p2;
+              pos.x += disp.x;
+              pos.z += disp.y;
+              pos.y -= 0.13 * dot(disp, disp) * h;
+              vec4 wp = modelMatrix * vec4(pos, 1.0);
+              vWorldPos = wp.xyz;
+              vWorldNormal = normalize(mat3(modelMatrix) * normal);
+              gl_Position = projectionMatrix * viewMatrix * wp;
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform vec3 uColor;
+            uniform float uOpacity;
+            varying float vHeightNorm;
+            varying float vAngle;
+            varying vec3 vWorldNormal;
+            varying vec3 vWorldPos;
+            void main() {
+              vec3 viewDir = normalize(cameraPosition - vWorldPos);
+              float fresnel = pow(abs(dot(normalize(vWorldNormal), viewDir)), 1.65);
+              float ray1 = 0.55 + 0.45 * sin(vAngle * 7.0 + uTime * 0.38);
+              float ray2 = 0.55 + 0.45 * cos(vAngle * 11.0 - uTime * 0.27);
+              float rays = pow(ray1 * ray2, 1.35);
+              float vertMask = smoothstep(0.0, 0.28, vHeightNorm) * smoothstep(1.04, 0.52, vHeightNorm);
+              float alpha = fresnel * (0.38 + 0.62 * rays) * vertMask * uOpacity;
+              gl_FragColor = vec4(uColor, alpha);
+            }
+          `
+        })
+      );
+      godRayVeilMesh.renderOrder = 2;
+      treeGroup.add(godRayVeilMesh);
+
+      // 3D Celestial Shooting Meteor Wishes (Ambient + Sky-Click Summoned)
+      const activeMeteors = [];
+      let nextAutoMeteorAt = 6.5;
+
+      function spawnShootingMeteor(interactive = false, aimDir = null) {
+        if (activeMeteors.length >= 4) return;
+        const baseAz = aimDir
+          ? Math.atan2(aimDir.x, aimDir.z) + (Math.random() - 0.5) * 0.35
+          : (Math.random() - 0.5) * 2.2 + Math.PI;
+        const radius = 36 + Math.random() * 8;
+        const startElev = aimDir ? clamp(aimDir.y * 28 + 6, 11, 25) : (16 + Math.random() * 9);
+        const dirSign = Math.random() > 0.5 ? 1 : -1;
+        const sweepArc = (0.55 + Math.random() * 0.35) * dirSign;
+
+        const pStart = new THREE.Vector3(
+          Math.sin(baseAz - sweepArc * 0.5) * radius,
+          startElev + 3.2,
+          Math.cos(baseAz - sweepArc * 0.5) * radius
+        );
+        const pMid = new THREE.Vector3(
+          Math.sin(baseAz) * (radius - 2.0),
+          startElev + 0.6,
+          Math.cos(baseAz) * (radius - 2.0)
+        );
+        const pEnd = new THREE.Vector3(
+          Math.sin(baseAz + sweepArc * 0.5) * radius,
+          Math.max(5.5, startElev - 6.8),
+          Math.cos(baseAz + sweepArc * 0.5) * radius
+        );
+
+        const curve = new THREE.QuadraticBezierCurve3(pStart, pMid, pEnd);
+        const SEG_COUNT = 22;
+        const posArr = new Float32Array(SEG_COUNT * 3);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+
+        const col = paletteTargets ? paletteTargets.starEmissive.clone().lerp(new THREE.Color(0xfff9ea), 0.55) : new THREE.Color(0xfff2d2);
+        const lineMat = new THREE.LineBasicMaterial({
+          color: col,
+          transparent: true,
+          opacity: 0.92,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const line = new THREE.Line(geo, lineMat);
+        scene.add(line);
+
+        const headSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: warmGlowTex,
+          color: 0xfffaf0,
+          transparent: true,
+          opacity: 0.95,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        }));
+        headSprite.scale.set(1.55, 1.55, 1);
+        headSprite.position.copy(pStart);
+        scene.add(headSprite);
+
+        activeMeteors.push({
+          curve,
+          geo,
+          line,
+          lineMat,
+          headSprite,
+          segCount: SEG_COUNT,
+          age: 0,
+          life: interactive ? 1.15 : 1.32
+        });
+
+        if (interactive) {
+          state.auroraBoost = Math.max(state.auroraBoost, 0.88);
+          SoundEngine.playFoley('meteor');
+          pulseAura();
+        }
+      }
 
       const snowGlobeMesh = new THREE.Mesh(
         new THREE.SphereGeometry(5.45, 44, 32),
@@ -4657,7 +5637,204 @@
         triggerIceRipple(0, 0);
       }
 
+      // =========================================================================
+      // 9B. Three Innovative Spatial Gameplay Mechanics:
+      //     1) Golden Crown Sovereign Mochi Hunt ("流金王冠许愿蛙寻宝")
+      //     2) Mochi Constellation Harp ("星轨连线·麻薯星座竖琴", Key 'H' or Shift+Brush)
+      //     3) Mochi Slingshot & Chain-Reaction Pinball ("麻薯弹弓与多米诺碰撞弹珠")
+      // =========================================================================
+      let sovereignMochiIdx = -1;
+      const sovereignCrownGroup = new THREE.Group();
+      const crownGoldMat = new THREE.MeshStandardMaterial({
+        color: 0xffe49c,
+        emissive: 0xd9a13b,
+        emissiveIntensity: 0.72,
+        metalness: 0.78,
+        roughness: 0.18
+      });
+      const crownBandMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.115, 0.085, 6, 1, true), crownGoldMat);
+      sovereignCrownGroup.add(crownBandMesh);
+      for (let cp = 0; cp < 5; cp++) {
+        const ang = (cp / 5) * Math.PI * 2;
+        const spire = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.11, 4), crownGoldMat);
+        spire.position.set(Math.cos(ang) * 0.125, 0.08, Math.sin(ang) * 0.125);
+        sovereignCrownGroup.add(spire);
+      }
+      const crownHaloSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: warmGlowTex,
+        color: 0xffdf85,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      crownHaloSprite.scale.set(0.85, 0.85, 1);
+      sovereignCrownGroup.add(crownHaloSprite);
+      sovereignCrownGroup.position.set(0, 0.045, 0.03);
+
+      function assignSovereignCrownMochi(excludeIdx = -1) {
+        if (!mochiItems.length) return;
+        let pick = Math.floor(Math.random() * mochiItems.length);
+        if (mochiItems.length > 1 && pick === excludeIdx) {
+          pick = (pick + 7) % mochiItems.length;
+        }
+        sovereignMochiIdx = pick;
+        const host = mochiItems[pick];
+        if (host && host.rig && host.rig.billboard) {
+          host.rig.billboard.add(sovereignCrownGroup);
+        }
+      }
+      assignSovereignCrownMochi(-1);
+
+      function triggerSovereignCrownJackpot(kingItem) {
+        SoundEngine.unlockAndEnable();
+        SoundEngine.playFoley('meteor');
+        setTimeout(() => SoundEngine.playFoley('reveal'), 160);
+
+        const wp = new THREE.Vector3();
+        kingItem.anchor.getWorldPosition(wp);
+        spawnStardustBurst(wp, 34, false);
+        spawnShootingMeteor(true);
+        setTimeout(() => spawnShootingMeteor(false), 260);
+
+        state.auroraBoost = 1.35;
+        triggerIceRipple(kingItem.curPos.x * 0.4, kingItem.curPos.z * 0.4);
+        pulseAura();
+
+        // All 64 Mochi Frogs bow/leap in a spiral Royal Choir wave!
+        mochiItems.forEach((m, idx) => {
+          const distDelay = Math.min(620, Math.round(m.curPos.distanceTo(kingItem.curPos) * 85));
+          setTimeout(() => {
+            m.hopVel = 2.9;
+            m.squishVel = -4.8;
+            m.spinTarget += Math.PI * 2;
+            if (idx % 7 === 0) SoundEngine.playCarolStep();
+          }, distDelay);
+        });
+
+        const prevIdx = sovereignMochiIdx;
+        setTimeout(() => {
+          assignSovereignCrownMochi(prevIdx);
+          if (mochiItems[sovereignMochiIdx]) {
+            const nextWp = new THREE.Vector3();
+            mochiItems[sovereignMochiIdx].anchor.getWorldPosition(nextWp);
+            spawnStardustBurst(nextWp, 18, true);
+          }
+        }, 950);
+      }
+
+      // 2) Mochi Constellation Harp ("麻薯星座竖琴")
+      const MAX_HARP_NODES = 10;
+      const constellationState = {
+        enabled: false,
+        nodes: [], // array of mochiItems
+        pulseBoost: 0
+      };
+      const harpLinePositions = new Float32Array(MAX_HARP_NODES * 3);
+      const harpLineGeo = new THREE.BufferGeometry();
+      harpLineGeo.setAttribute('position', new THREE.BufferAttribute(harpLinePositions, 3));
+      harpLineGeo.setDrawRange(0, 0);
+
+      const harpLineMat = new THREE.LineBasicMaterial({
+        color: 0xffe6a8,
+        transparent: true,
+        opacity: 0.88,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const constellationHarpLine = new THREE.Line(harpLineGeo, harpLineMat);
+      constellationHarpLine.frustumCulled = false;
+      treeGroup.add(constellationHarpLine);
+
+      const harpNodePointsMat = new THREE.PointsMaterial({
+        map: warmGlowTex,
+        color: 0xfff4d4,
+        size: 0.72,
+        transparent: true,
+        opacity: 0.92,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const constellationHarpDots = new THREE.Points(harpLineGeo, harpNodePointsMat);
+      constellationHarpDots.frustumCulled = false;
+      treeGroup.add(constellationHarpDots);
+
+      function addMochiToConstellationHarp(m) {
+        if (!m) return;
+        const existingIdx = constellationState.nodes.indexOf(m);
+        if (existingIdx !== -1) {
+          // Strumming an already-linked star frog plucks its harp string!
+          if (constellationState.nodes[constellationState.nodes.length - 1] !== m) {
+            m.hopVel = 1.9;
+            m.squishVel -= 3.4;
+            constellationState.pulseBoost = 1.0;
+            SoundEngine.unlockAndEnable();
+            SoundEngine.playFoley('celesta', m.hNorm);
+          }
+          return;
+        }
+        if (constellationState.nodes.length >= MAX_HARP_NODES) {
+          constellationState.nodes.shift();
+        }
+        constellationState.nodes.push(m);
+        constellationState.pulseBoost = 1.0;
+
+        m.hopVel = 2.4;
+        m.squishVel -= 4.2;
+        const wp = new THREE.Vector3();
+        m.anchor.getWorldPosition(wp);
+        spawnStardustBurst(wp, 12, false);
+        SoundEngine.unlockAndEnable();
+        SoundEngine.playFoley('celesta', m.hNorm);
+
+        if (m.index === sovereignMochiIdx) {
+          triggerSovereignCrownJackpot(m);
+        } else if (constellationState.nodes.length === 5 || constellationState.nodes.length === MAX_HARP_NODES) {
+          // Constellation Wish Resonance!
+          state.auroraBoost = 1.15;
+          spawnShootingMeteor(true);
+          triggerIceRipple(0, 0);
+          constellationState.nodes.forEach((node, idx) => {
+            setTimeout(() => {
+              node.hopVel = 2.6;
+              node.spinTarget += Math.PI * 2;
+              SoundEngine.playFoley('celesta', node.hNorm);
+            }, idx * 75);
+          });
+        }
+      }
+
+      function toggleConstellationHarp(forceFlag) {
+        const next = typeof forceFlag === 'boolean' ? forceFlag : !constellationState.enabled;
+        SoundEngine.unlockAndEnable();
+        if (!next && constellationState.nodes.length > 0) {
+          // Replay woven constellation melody once as it dissolves into stardust!
+          const snapshot = constellationState.nodes.slice();
+          snapshot.forEach((node, idx) => {
+            setTimeout(() => {
+              node.hopVel = 2.1;
+              SoundEngine.playFoley('celesta', node.hNorm);
+            }, idx * 65);
+          });
+          constellationState.nodes.length = 0;
+          harpLineGeo.setDrawRange(0, 0);
+        } else if (next) {
+          SoundEngine.playFoley('reveal');
+        }
+        constellationState.enabled = next;
+        const btn = document.getElementById('constellationHarpBtn');
+        if (btn) btn.classList.toggle('active', next);
+        pulseAura();
+      }
+
       function pokeMochi(item) {
+        if (item && item.index === sovereignMochiIdx) {
+          triggerSovereignCrownJackpot(item);
+          return;
+        }
+        if (constellationState.enabled) {
+          addMochiToConstellationHarp(item);
+        }
         SoundEngine.unlockAndEnable();
         pulseAura();
         item.squishVel -= 5.6 * (0.6 + state.bounciness * 0.8);
@@ -4776,6 +5953,15 @@
           syncNavigationUI();
         });
       });
+
+      const harpBtnEl = document.getElementById('constellationHarpBtn');
+      if (harpBtnEl) {
+        harpBtnEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          wakeUI();
+          toggleConstellationHarp();
+        });
+      }
 
       document.getElementById('nailongWaveBtn').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -5119,13 +6305,13 @@
         if (rheologyPath) rheologyPath.setAttribute('stroke', pal.uiAccent);
 
         const plaqueLabel = document.getElementById('plaquePaletteName');
-        if (plaqueLabel) plaqueLabel.textContent = pal.name;
+        if (plaqueLabel) plaqueLabel.textContent = (typeof formatPaletteLabel === 'function') ? formatPaletteLabel(pal.name) : pal.name;
 
         const vigEl = document.getElementById('vignetteOverlay');
         if (vigEl) {
           vigEl.style.background =
-            `radial-gradient(ellipse 60% 52% at 50% 44%, ${pal.uiAccent}12 0%, transparent 68%), ` +
-            `radial-gradient(ellipse 96% 92% at 50% 50%, transparent 46%, rgba(3, 5, 8, 0.74) 100%)`;
+            `radial-gradient(ellipse 54% 48% at 50% 45%, ${pal.uiAccent}0c 0%, transparent 66%), ` +
+            `radial-gradient(ellipse 92% 88% at 50% 50%, transparent 42%, rgba(2, 4, 6, 0.84) 100%)`;
         }
 
         document.querySelectorAll('.aurora-swatch-btn').forEach((b) => {
@@ -5227,47 +6413,183 @@
         });
       });
 
-      // Apple visionOS Floating Micro-HUD Tooltip Wiring
+      // Bilingual (ZH / EN) Apple visionOS Floating Micro-HUD Tooltip Wiring
+      const LANG_STORAGE_KEY = 'mochitree_lang_v1';
+      let currentLang = 'zh';
+      try {
+        const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+        if (savedLang === 'en' || savedLang === 'zh') currentLang = savedLang;
+      } catch (_) {}
+
       const hudTipEl = document.getElementById('appleHudTooltip');
-      const TIP_DICTIONARY = {
-        'Toggle Bar': '灵动控制岛 · Island',
-        'Organic Hang': '自然垂坠 · Organic',
-        'Symmetric Grid': '黄金阵列 · Symmetry',
-        'Tower Stack': '叠叠高塔 · Tower',
-        'Harmonic Wave': '多米诺音浪 · Wave',
-        'Circle Gathering': '篝火茶会 · Gathering',
-        'Compose Note': '书写火漆信 · Note',
-        'Read Notes': '展读心愿笺 · Read',
-        'Rheology & Atmosphere': '高级调色与流变学 · Atelier',
-        'Breeze': '微风轻拂 · Breeze',
-        'Hand Tracking': '空间手势识别 · Hand',
-        'Upload Artwork': '挂载画作 · Gallery',
-        'Capture Frame': '典藏艺术海报 · Poster',
-        'Audio': '水晶八音盒音效 · Audio',
-        'Dispense One': '挤出一只软萌挂件 · Dispense',
-        'Dispense Cascade': '十连缤纷礼赞 · Cascade',
-        'Tree': '高定松塔 · Couture Tree',
-        'Heart': '璀璨心形 · Heart',
-        'Mirror Lake': '黑曜镜湖 · Mirror Lake',
-        'Constellation': '璀璨星云 · Nebula',
-        'Orbit': '星环轨道 · Orbit',
-        'Signature Gaze': '经典坏笑 · Signature',
-        'Joyful Gaze': '治愈笑颜 · Joyful',
-        'Serene Gaze': '静谧微醺 · Serene',
-        'Original Mochi': '原味奶黄釉 · Custard',
-        'Celadon Glaze': '青瓷抹茶釉 · Celadon',
-        'Amber Glaze': '焦糖琥珀釉 · Amber',
-        'Velvet Glaze': '丝绒莓果釉 · Velvet',
-        'Standard': '全景标准镜 · 35mm',
-        'Low Angle': '仰视剧场镜 · 24mm',
-        'Macro': '微距特写镜 · 85mm',
-        'Crystal Dome': '水晶雪球穹顶 · Dome',
-        'Music Box': '自动八音盒演奏 · Carol'
+      const TIP_DICTIONARY_I18N = {
+        zh: {
+          'Toggle Bar': '灵动控制岛 · Island',
+          'Collapse': '收起控制岛',
+          'Organic Hang': '自然垂坠 · Organic',
+          'Symmetric Grid': '黄金阵列 · Symmetry',
+          'Tower Stack': '叠叠高塔 · Tower',
+          'Harmonic Wave': '多米诺音浪 · Wave',
+          'Constellation Harp': '星琴连线玩法 · 划过麻薯青蛙织就星图竖琴 (H)',
+          'Circle Gathering': '篝火茶会 · Gathering',
+          'Replay Greeting Card': '重温冬日贺卡 (R)',
+          'Fog Mirror': '冬日哈气雾窗手绘 · Fog Mirror (F)',
+          'Breathe Fog': '对着玻璃哈气重雾 · Breathe Mist (B)',
+          'Clear Fog Mirror': '拂去雾气步入松塔 · Melt Mist',
+          'Star on GitHub': '点亮 GitHub Star · xjsbx8/mochi-tree',
+          'Switch Language': '切换语言 · Switch to English (L)',
+          'Compose Note': '书写火漆信 · Note',
+          'Read Notes': '展读心愿笺 · Read',
+          'Rheology & Atmosphere': '高定调色与流变学 · Atelier',
+          'Breeze': '微风轻拂 · Breeze',
+          'Hand Tracking': '空间手势识别 · Hand',
+          'Upload Artwork': '挂载画作 · Gallery',
+          'Capture Frame': '典藏艺术海报 · Poster',
+          'Audio': '水晶八音盒音效 · Audio',
+          'Dispense One': '挤出一只麻薯青蛙 · Dispense',
+          'Dispense Cascade': '十连缤纷礼赞 · Cascade',
+          'Extrude Lever': '下拉挤出麻薯青蛙',
+          'Slide to Gather': '右滑开启篝火茶会',
+          'Toast': '举杯欢庆',
+          'First-Person View': '第一视角入座',
+          'Return to Tree': '返回松塔',
+          'Tree': '高定松塔 · Couture Tree',
+          'Heart': '璀璨心形 · Heart',
+          'Mirror Lake': '黑曜镜湖 · Mirror Lake',
+          'Constellation': '璀璨星云 · Nebula',
+          'Orbit': '星环轨道 · Orbit',
+          'Signature Gaze': '经典坏笑 · Signature',
+          'Joyful Gaze': '治愈笑颜 · Joyful',
+          'Serene Gaze': '静谧微醺 · Serene',
+          'Original Mochi': '原味奶黄釉 · Custard',
+          'Celadon Glaze': '青瓷抹茶釉 · Celadon',
+          'Amber Glaze': '焦糖琥珀釉 · Amber',
+          'Velvet Glaze': '丝绒莓果釉 · Velvet',
+          'Standard': '全景标准镜 · 35mm',
+          'Low Angle': '仰视剧场镜 · 24mm',
+          'Macro': '微距特写镜 · 85mm',
+          'Crystal Dome': '水晶雪球穹顶 · Dome',
+          'Music Box': '自动八音盒演奏 · Carol',
+          'Snow': '静谧初雪',
+          'Amber Motes': '琥珀暖尘',
+          'Fireflies': '森间流萤',
+          'Flurry': '冬夜风雪',
+          'Interactive Mochi Frog Cameo': '轻触麻薯青蛙切换釉色',
+          'Unseal Winter Greeting Card': '启封冬日贺卡',
+          'MochiTree Exhibition Plaque': '拉拽弹射弹珠连锁 · 寻找头戴金冠许愿蛙 · 开启星琴连线 (H)',
+          'Auto Color Symphony': '高定流光轮转 · Auto Color Symphony',
+          'Imperial Emerald & Champagne': '松烟香槟 · Pine Smoke & Champagne',
+          'VisionOS Prismatic Aurora': '月白钛金 · Lunar Titanium & Pearl',
+          'Cartier Rouge & Gold': '勃艮第鎏金 · Noir Bordeaux & Doré',
+          'Sakura Rose & Diamond': '侘寂茶珀 · Wabi-Sabi Matcha & Hinoki',
+          'Nordic Glacier & Celadon': '极夜青瓷 · Midnight Celadon & Mist',
+          'Kyoto Sunset & Kinpaku': '暮色玫瑰木 · Smoked Rosewood & Cashmere',
+          'Imperial Emerald': '松烟香槟',
+          'Vision Prismatic': '月白钛金',
+          'Cartier Rouge': '勃艮第鎏金',
+          'Sakura Rose': '侘寂茶珀',
+          'Nordic Celadon': '极夜青瓷',
+          'Kyoto Kinpaku': '暮色玫瑰木',
+          'Inspire': '随机灵感祝词',
+          'Hang Note': '挂上松塔',
+          'Share Link': '复制分享文字',
+          'Download PNG': '下载典藏海报',
+          'Close': '关闭',
+          'Previous': '上一封',
+          'Next': '下一封'
+        },
+        en: {
+          'Toggle Bar': 'Dynamic Control Island',
+          'Collapse': 'Collapse Island',
+          'Organic Hang': 'Organic Drape',
+          'Symmetric Grid': 'Golden Array',
+          'Tower Stack': 'Mochi Pagoda',
+          'Harmonic Wave': 'Harmonic Domino Wave (W)',
+          'Constellation Harp': 'Constellation Harp · Brush Mochis to weave star strings (H)',
+          'Circle Gathering': 'Hearthside Tea Gathering',
+          'Replay Greeting Card': 'Replay Winter Card (R)',
+          'Fog Mirror': 'Winter Fog Mirror Sketch (F)',
+          'Breathe Fog': 'Breathe Fresh Mist onto Glass (B)',
+          'Clear Fog Mirror': 'Melt Mist & Enter Sanctuary',
+          'Star on GitHub': 'Star on GitHub · xjsbx8/mochi-tree',
+          'Switch Language': '切换为中文 · Switch Language (L)',
+          'Compose Note': 'Compose Wax-Sealed Note',
+          'Read Notes': 'Read Hanging Notes',
+          'Rheology & Atmosphere': 'Couture Palette & Rheology',
+          'Breeze': 'Gentle Winter Breeze',
+          'Hand Tracking': 'Spatial Hand Tracking',
+          'Upload Artwork': 'Mount Gallery Frame',
+          'Capture Frame': 'Export Collector Poster',
+          'Audio': 'Celesta Music-Box Audio',
+          'Dispense One': 'Dispense One Mochi Frog',
+          'Dispense Cascade': 'Cascade Ten Mochi Frogs',
+          'Extrude Lever': 'Pull Lever to Extrude Mochi',
+          'Slide to Gather': 'Slide to Gather Around Hearth',
+          'Toast': 'Raise a Winter Toast',
+          'First-Person View': 'First-Person Seat View',
+          'Return to Tree': 'Return to Pine Tower',
+          'Tree': 'Couture Pine Tower',
+          'Heart': 'Luminous Heart',
+          'Mirror Lake': 'Obsidian Mirror Lake',
+          'Constellation': 'Celestial Nebula',
+          'Orbit': 'Astrolabe Orbit',
+          'Signature Gaze': 'Signature Smirk',
+          'Joyful Gaze': 'Joyful Smile',
+          'Serene Gaze': 'Serene Reverie',
+          'Original Mochi': 'Custard Mochi Glaze',
+          'Celadon Glaze': 'Celadon Matcha Glaze',
+          'Amber Glaze': 'Amber Caramel Glaze',
+          'Velvet Glaze': 'Velvet Berry Glaze',
+          'Standard': '35mm Gallery Lens',
+          'Low Angle': '24mm Theatre Low-Angle',
+          'Macro': '85mm Macro Portrait',
+          'Crystal Dome': 'Crystal Snow-Globe Dome',
+          'Music Box': 'Auto Celesta Music Box',
+          'Snow': 'Silent Snowfall',
+          'Amber Motes': 'Amber Dust Motes',
+          'Fireflies': 'Forest Fireflies',
+          'Flurry': 'Midnight Snow Flurry',
+          'Interactive Mochi Frog Cameo': 'Tap Mochi Frog to switch glaze',
+          'Unseal Winter Greeting Card': 'Unseal Winter Greeting Card',
+          'MochiTree Exhibition Plaque': 'Pull-slingshot Mochi pinball · Find the Golden Crown Frog · Star Harp (H)',
+          'Auto Color Symphony': 'Auto Couture Color Symphony',
+          'Imperial Emerald & Champagne': 'Pine Smoke & Champagne',
+          'VisionOS Prismatic Aurora': 'Lunar Titanium & Pearl',
+          'Cartier Rouge & Gold': 'Noir Bordeaux & Doré',
+          'Sakura Rose & Diamond': 'Wabi-Sabi Matcha & Hinoki',
+          'Nordic Glacier & Celadon': 'Midnight Celadon & Mist',
+          'Kyoto Sunset & Kinpaku': 'Smoked Rosewood & Cashmere',
+          'Imperial Emerald': 'Pine Smoke & Champagne',
+          'Vision Prismatic': 'Lunar Titanium',
+          'Cartier Rouge': 'Noir Bordeaux',
+          'Sakura Rose': 'Wabi-Sabi Matcha',
+          'Nordic Celadon': 'Midnight Celadon',
+          'Kyoto Kinpaku': 'Smoked Rosewood',
+          'Inspire': 'Random Poetic Wish',
+          'Hang Note': 'Hang Note on Tree',
+          'Share Link': 'Copy Wish Text',
+          'Download PNG': 'Download Collector Poster',
+          'Close': 'Close',
+          'Previous': 'Previous Note',
+          'Next': 'Next Note'
+        }
       };
+
+      function formatPaletteLabel(rawName) {
+        if (!rawName) return '';
+        const parts = rawName.split('·').map((s) => s.trim());
+        if (parts.length === 2) {
+          return currentLang === 'en' ? parts[1] : rawName;
+        }
+        return rawName;
+      }
 
       function showHudTip(el) {
         if (!hudTipEl || !el) return;
-        const text = el.getAttribute('data-tip') || TIP_DICTIONARY[el.getAttribute('aria-label') || ''];
+        const ariaKey = el.getAttribute('aria-label') || '';
+        const dict = TIP_DICTIONARY_I18N[currentLang] || TIP_DICTIONARY_I18N.zh;
+        const customAttr = el.getAttribute(currentLang === 'en' ? 'data-tip-en' : 'data-tip-zh');
+        const text = customAttr || dict[ariaKey] || (currentLang === 'zh' ? el.getAttribute('data-tip') : '');
         if (!text) return;
         hudTipEl.textContent = text;
         const r = el.getBoundingClientRect();
@@ -5397,8 +6719,11 @@
             breathAnalyser.getByteFrequencyData(buf);
             let sum = 0;
             for (let i = 0; i < 32; i++) sum += buf[i];
-            if (sum / 32 > 75) {
+            if (sum / 32 > 72) {
               mochiItems.forEach((m) => { m.velZ += 0.28; });
+              if (typeof triggerFogBreathCloud === 'function' && fogMirrorState && fogMirrorState.active) {
+                triggerFogBreathCloud(true);
+              }
             }
             breathRaf = requestAnimationFrame(pollBreath);
           };
@@ -5623,6 +6948,12 @@
         const dw = srcCanvas.width * scale;
         const dh = srcCanvas.height * scale;
         ctx.drawImage(srcCanvas, ix + (iw - dw) * 0.5, iy + (ih - dh) * 0.5, dw, dh);
+        if (typeof fogMirrorCanvas !== 'undefined' && fogMirrorCanvas && fogMirrorState && fogMirrorState.active && fogMirrorState.masterOpacity > 0.04) {
+          ctx.save();
+          ctx.globalAlpha = clamp(fogMirrorState.masterOpacity, 0, 1);
+          ctx.drawImage(fogMirrorCanvas, ix + (iw - dw) * 0.5, iy + (ih - dh) * 0.5, dw, dh);
+          ctx.restore();
+        }
         ctx.restore();
 
         const activePal = HAUTE_PALETTES[state.auroraIdx] || HAUTE_PALETTES[0];
@@ -5754,6 +7085,12 @@
       const dragHitWorld = new THREE.Vector3();
       const cursorTrail = [];
       let lastHoveredMochi = null;
+      let pointerHoverDirty = false;
+      let isShiftWeaving = false;
+      window.addEventListener('keydown', (e) => { if (e.key === 'Shift') isShiftWeaving = true; });
+      window.addEventListener('keyup', (e) => { if (e.key === 'Shift') isShiftWeaving = false; });
+      let hoverFrameSkip = 0;
+      const _dragLocalScratch = new THREE.Vector3();
 
       let lastMoveStamp = performance.now();
 
@@ -5814,6 +7151,7 @@
             picked.squishVel -= 3.6;
             SoundEngine.playFoley('extrude');
             container.classList.add('dragging');
+            document.body.classList.add('is-dragging-3d');
             return;
           }
         }
@@ -5829,12 +7167,16 @@
 
         state.isDraggingScene = true;
         container.classList.add('dragging');
+        document.body.classList.add('is-dragging-3d');
       });
 
       window.addEventListener('pointermove', (e) => {
         updateNDC(e.clientX, e.clientY);
-        cursorTrail.push({ x: e.clientX, y: e.clientY, age: 0 });
-        if (cursorTrail.length > 26) cursorTrail.shift();
+        const lastPt = cursorTrail.length > 0 ? cursorTrail[cursorTrail.length - 1] : null;
+        if (!lastPt || Math.hypot(e.clientX - lastPt.x, e.clientY - lastPt.y) >= 4) {
+          cursorTrail.push({ x: e.clientX, y: e.clientY, age: 0 });
+          if (cursorTrail.length > 20) cursorTrail.shift();
+        }
 
         if (state.draggedMochi) {
           const dx = e.clientX - state.lastDragX;
@@ -5842,13 +7184,6 @@
           state.movedDist += Math.hypot(dx, dy);
           state.lastDragX = e.clientX;
           state.lastDragY = e.clientY;
-
-          raycaster.setFromCamera(pointerNDC, camera);
-          if (raycaster.ray.intersectPlane(dragPlane, dragHitWorld)) {
-            const localPt = treeGroup.worldToLocal(dragHitWorld.clone());
-            localPt.y = clamp(localPt.y, 0.55, 8.6);
-            state.draggedMochi.dragLocalTarget.copy(localPt);
-          }
           return;
         }
 
@@ -5863,14 +7198,12 @@
             state.sitLookYaw = clamp(state.sitLookYaw - dx * 0.0045, -1.35, 1.35);
             state.sitLookPitch = clamp(state.sitLookPitch - dy * 0.0038, -0.15, 0.88);
           } else if (state.isBendingTree) {
-            // Direct Elastic Tree Pull-Bend + Gentle 3D Parallax Orbit!
             const rawPull = state.dragBendOffset + (dx / Math.max(320, window.innerWidth)) * 5.2 * state.swayFlexibility;
             state.dragBendOffset = Math.tanh(rawPull / 1.85) * 1.85;
             state.yawTarget += dx * 0.0022;
             state.yawVel = dx * 0.0009;
             state.targetPitchOffset = clamp(state.targetPitchOffset + dy * 0.0036, -0.48, 0.68);
           } else {
-            // Q-Bouncy Spring-Driven 360° Orbit + Inertial Tree Sway Coupling!
             state.yawTarget += dx * 0.0072;
             state.yawVel = clamp(dx * 0.0028, -0.09, 0.09);
             state.targetPitchOffset = clamp(state.targetPitchOffset + dy * 0.0045, -0.52, 0.72);
@@ -5880,25 +7213,12 @@
           return;
         }
 
-        raycaster.setFromCamera(pointerNDC, camera);
-        const hoverHits = raycaster.intersectObjects([starHitMesh, ...mochiHitMeshes, ...greetingCardHits, ...photoHitMeshes], false);
-        container.classList.toggle('hovering-interactive', hoverHits.length > 0);
-
-        if (hoverHits.length > 0 && hoverHits[0].object.userData.mochiItem) {
-          const m = hoverHits[0].object.userData.mochiItem;
-          if (m !== lastHoveredMochi) {
-            lastHoveredMochi = m;
-            m.squishVel -= 2.4 * (0.5 + state.bounciness * 0.65);
-            m.velZ += (Math.random() - 0.5) * 2.8 + state.pointerVelX * 0.25;
-            SoundEngine.playFoley('celesta', m.hNorm);
-          }
-        } else {
-          lastHoveredMochi = null;
-        }
-      });
+        pointerHoverDirty = true;
+      }, { passive: true });
 
       window.addEventListener('pointerup', (e) => {
         container.classList.remove('dragging');
+        document.body.classList.remove('is-dragging-3d');
 
         if (state.draggedMochi) {
           const m = state.draggedMochi;
@@ -5909,9 +7229,23 @@
           if (state.movedDist < 7) {
             pokeMochi(m);
           } else {
-            m.squishVel -= 5.2 * (0.6 + state.bounciness * 0.75);
-            m.velZ += 3.6;
-            SoundEngine.playFoley('bounce', m.hNorm);
+            // Slingshot Launch Physics! Stretch vector launches Mochi across canopy for Pinball Chain Reactions!
+            if (!m.slingVel) m.slingVel = new THREE.Vector3();
+            const stretchVec = m.hangSlot.clone().sub(m.curPos);
+            const pullDist = stretchVec.length();
+            if (pullDist > 0.42) {
+              m.slingVel.copy(stretchVec).multiplyScalar(clamp(5.8 + pullDist * 1.9, 6.0, 14.5));
+              m.slingTimer = 0.78;
+              m.lastBumpedSet = new Set([m.index]);
+              m.spinTarget += Math.PI * 2 * (pullDist > 1.2 ? 2 : 1);
+              SoundEngine.playFoley('pinch');
+              SoundEngine.playFoley('bounce', clamp(pullDist * 0.35, 0.2, 0.95));
+              triggerIceRipple(m.curPos.x * 0.4, m.curPos.z * 0.4);
+            } else {
+              m.squishVel -= 5.2 * (0.6 + state.bounciness * 0.75);
+              m.velZ += 3.6;
+              SoundEngine.playFoley('bounce', m.hNorm);
+            }
           }
           return;
         }
@@ -5941,7 +7275,8 @@
               triggerMochiDominoWave();
               const wp = new THREE.Vector3();
               starGroup.getWorldPosition(wp);
-              spawnStardustBurst(wp, 32, false);
+              spawnStardustBurst(wp, 34, false);
+              spawnShootingMeteor(true);
               return;
             }
 
@@ -5986,6 +7321,8 @@
             if (raycaster.ray.intersectPlane(groundPlane, lakePt) && lakePt.length() < 16) {
               triggerIceRipple(lakePt.x, lakePt.z);
               SoundEngine.playFoley('celesta', 0.3);
+            } else if (raycaster.ray.direction.y > 0.04) {
+              spawnShootingMeteor(true, raycaster.ray.direction);
             }
           }
         }
@@ -6015,7 +7352,10 @@
           return;
         }
         if (introCeremony.phase === 'blessing') {
-          if (e.code === 'Space' || e.code === 'Enter' || e.code === 'Escape') {
+          if (e.key && e.key.toLowerCase() === 'b') {
+            e.preventDefault();
+            triggerFogBreathCloud(false);
+          } else if (e.code === 'Space' || e.code === 'Enter' || e.code === 'Escape') {
             e.preventDefault();
             enterFullMochiTreeStage();
           }
@@ -6031,6 +7371,11 @@
         else if (e.key === '5') setSpatialMode('vortex');
         else if (e.key.toLowerCase() === 'w') triggerMochiDominoWave();
         else if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey) replayIntroGreetingCard();
+        else if (e.key.toLowerCase() === 'l' && !e.metaKey && !e.ctrlKey) toggleAppLanguage();
+        else if (e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey) spawnShootingMeteor(true);
+        else if (e.key.toLowerCase() === 'h' && !e.metaKey && !e.ctrlKey) toggleConstellationHarp();
+        else if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey) toggleStandaloneFogMirror();
+        else if (e.key.toLowerCase() === 'b' && !e.metaKey && !e.ctrlKey && fogMirrorState.active) triggerFogBreathCloud(false);
       });
 
       // =========================================================================
@@ -6042,11 +7387,16 @@
         camera.aspect = w / Math.max(1, h);
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.65);
         renderer.setPixelRatio(dpr);
         foliageUniforms.uPixelRatio.value = dpr;
-        overlayCanvas.width = Math.round(w * dpr);
-        overlayCanvas.height = Math.round(h * dpr);
+        if (typeof bokehUniforms !== 'undefined') bokehUniforms.uPixelRatio.value = dpr;
+        const cursorDpr = Math.min(window.devicePixelRatio || 1, 1.35);
+        const optCvs = document.getElementById('opticalCursorCanvas');
+        if (optCvs) {
+          optCvs.width = Math.round(w * cursorDpr);
+          optCvs.height = Math.round(h * cursorDpr);
+        }
       }
       handleResize();
       window.addEventListener('resize', handleResize);
@@ -6054,6 +7404,17 @@
       const clock = new THREE.Clock();
       const dummyObj = new THREE.Object3D();
       const tmpWorldPos = new THREE.Vector3();
+      const _jTargetScratch = new THREE.Vector3();
+      const _orbitPosScratch = new THREE.Vector3();
+      const _orbitLookScratch = new THREE.Vector3();
+      const _povPosScratch = new THREE.Vector3();
+      const _povLookScratch = new THREE.Vector3();
+      const _baseSlotScratch = new THREE.Vector3();
+      const _targetPosScratch = new THREE.Vector3();
+      const _photoVecScratch = new THREE.Vector3();
+      let _prevTrunkBendX = 999, _prevTrunkBendZ = 999, _prevTrunkWhipX = 999, _prevTrunkWhipZ = 999;
+      let _prevDockPx = '', _prevDockPy = '', _prevMeterStr = '';
+      let _opticalCanvasDirty = true;
       const swayMeterDotEl = document.getElementById('swayMeterDot');
       const dockSpatialEl = document.getElementById('spatialControlDock');
       const dockPaletteEl = document.getElementById('couturePaletteDock');
@@ -6088,30 +7449,58 @@
       const blessingProgressEl   = document.getElementById('blessingProgressFill');
       const replayCardBtnEl      = document.getElementById('replayCardBtn');
 
-      const GLAZE_BLESSINGS = {
-        classic: {
-          label: '原味奶黄釉',
-          eyebrow: 'CUSTARD GLAZE · WINTER EDITION',
-          line1: '愿这一季松烟与暖金落满枝头',
-          line2: '软糯麻薯青蛙替你接住岁末所有的温柔与欢喜'
+      const GLAZE_BLESSINGS_I18N = {
+        zh: {
+          classic: {
+            label: '原味奶黄釉',
+            eyebrow: 'CUSTARD GLAZE · WINTER EDITION',
+            line1: '愿这一季松烟与暖金落满枝头',
+            line2: '软糯麻薯青蛙替你接住岁末所有的温柔与欢喜'
+          },
+          matcha: {
+            label: '青瓷抹茶釉',
+            eyebrow: 'CELADON MATCHA · WINTER EDITION',
+            line1: '松雪初霁，茶烟与星光轻轻相拥',
+            line2: '愿新岁如青瓷麻薯青蛙般澄澈松弛，万事顺遂'
+          },
+          cocoa: {
+            label: '焦糖琥珀釉',
+            eyebrow: 'AMBER CARAMEL · WINTER EDITION',
+            line1: '炉火微温，琥珀流光映亮冬夜长街',
+            line2: '愿每一份软糯甜意，都化作你新年的暖阳'
+          },
+          berry: {
+            label: '丝绒莓果釉',
+            eyebrow: 'VELVET BERRY · WINTER EDITION',
+            line1: '绯红丝绒拂过冬夜星河与松针',
+            line2: '愿烂漫与惊喜常伴左右，岁岁皆有回甘'
+          }
         },
-        matcha: {
-          label: '青瓷抹茶釉',
-          eyebrow: 'CELADON MATCHA · WINTER EDITION',
-          line1: '松雪初霁，茶烟与星光轻轻相拥',
-          line2: '愿新岁如青瓷麻薯青蛙般澄澈松弛，万事顺遂'
-        },
-        cocoa: {
-          label: '焦糖琥珀釉',
-          eyebrow: 'AMBER CARAMEL · WINTER EDITION',
-          line1: '炉火微温，琥珀流光映亮冬夜长街',
-          line2: '愿每一份软糯甜意，都化作你新年的暖阳'
-        },
-        berry: {
-          label: '丝绒莓果釉',
-          eyebrow: 'VELVET BERRY · WINTER EDITION',
-          line1: '绯红丝绒拂过冬夜星河与松针',
-          line2: '愿烂漫与惊喜常伴左右，岁岁皆有回甘'
+        en: {
+          classic: {
+            label: 'Custard Glaze',
+            eyebrow: 'CUSTARD GLAZE · WINTER EDITION',
+            line1: 'May pine smoke and warm champagne gold rest upon the boughs,',
+            line2: 'as soft Mochi Frogs gather every gentle joy of winter’s end.'
+          },
+          matcha: {
+            label: 'Celadon Matcha',
+            eyebrow: 'CELADON MATCHA · WINTER EDITION',
+            line1: 'Fresh snow clears as tea mist and starlight softly entwine,',
+            line2: 'wishing you a new year as serene and luminous as celadon glaze.'
+          },
+          cocoa: {
+            label: 'Amber Caramel',
+            eyebrow: 'AMBER CARAMEL · WINTER EDITION',
+            line1: 'Hearthlight glows in warm amber across the quiet winter night,',
+            line2: 'turning every soft sweetness into golden warmth for the year ahead.'
+          },
+          berry: {
+            label: 'Velvet Berry',
+            eyebrow: 'VELVET BERRY · WINTER EDITION',
+            line1: 'Crimson velvet brushes past pine needles and starry skies,',
+            line2: 'may wonder and tender delight linger with you through every season.'
+          }
         }
       };
       const GLAZE_ORDER = ['classic', 'matcha', 'cocoa', 'berry'];
@@ -6274,6 +7663,12 @@
         phase: 'card', // 'card' | 'blessing' | 'tree'
         cardHoverX: 0,
         cardHoverY: 0,
+        cardRotX: 0,
+        cardRotXVel: 0,
+        cardRotY: 0,
+        cardRotYVel: 0,
+        sheenX: 50,
+        sheenY: 38,
         cameoSquish: 0,
         cameoSquishVel: 0,
         cameoHop: 0,
@@ -6283,10 +7678,12 @@
         cameoBlush: 0.16,
         whisperTimer: null,
 
-        blessingDuration: 4.2,
+        blessingDuration: 4.4,
         blessingElapsed: 0,
-        heroScale: 0.35,
+        heroScale: 0.38,
         heroScaleVel: 0,
+        heroLiftY: 18,
+        heroLiftYVel: 0,
         heroSquish: 0,
         heroSquishVel: 0,
         heroTilt: 0,
@@ -6308,14 +7705,86 @@
       // Pull camera slightly back behind the sealed greeting card for a silky dolly-in
       state.camDistCur = 13.6;
 
+      const cardSealWhisperEl   = document.getElementById('cardSealWhisper');
+      const cardLangToggleEl    = document.getElementById('cardLangToggle');
+      const langToggleBtnEl     = document.getElementById('langToggleBtn');
+      const langToggleGlyphEl   = document.getElementById('langToggleGlyph');
+      const githubWhisperTextEl = document.getElementById('githubWhisperText');
+
       function syncBlessingCopyToGlaze() {
-        const meta = GLAZE_BLESSINGS[state.glazeEdition] || GLAZE_BLESSINGS.classic;
+        const langPack = GLAZE_BLESSINGS_I18N[currentLang] || GLAZE_BLESSINGS_I18N.zh;
+        const meta = langPack[state.glazeEdition] || langPack.classic;
         if (blessingEyebrowEl) blessingEyebrowEl.textContent = meta.eyebrow;
         if (blessingLine1El) blessingLine1El.textContent = meta.line1;
         if (blessingLine2El) blessingLine2El.textContent = meta.line2;
         if (cardGlazeWhisperEl) cardGlazeWhisperEl.textContent = meta.label;
       }
-      syncBlessingCopyToGlaze();
+
+      function applyAppLanguage(lang, animateSwitch = false) {
+        currentLang = lang === 'en' ? 'en' : 'zh';
+        try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (_) {}
+        document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
+
+        const commitCopy = () => {
+          const nextBadge = currentLang === 'en' ? '中' : 'EN';
+          const nextCardLabel = currentLang === 'en' ? '中文' : 'EN';
+          if (langToggleGlyphEl) langToggleGlyphEl.textContent = nextBadge;
+          if (cardLangToggleEl) cardLangToggleEl.textContent = nextCardLabel;
+          if (cardSealWhisperEl) cardSealWhisperEl.textContent = currentLang === 'en' ? 'UNSEAL' : '轻 启';
+          if (githubWhisperTextEl) {
+            githubWhisperTextEl.textContent = currentLang === 'en'
+              ? 'Enjoying MochiTree? Star on GitHub'
+              : '喜欢这棵松塔？点亮 GitHub Star';
+          }
+          const fogHintEl = document.getElementById('fogWhisperHint');
+          if (fogHintEl) {
+            fogHintEl.textContent = currentLang === 'en'
+              ? 'Wipe frosted glass to draw ♡ · Tap cloud to breathe mist'
+              : '指尖擦拭雾窗可写字画 ♡ · 点云朵哈气重雾';
+          }
+          if (cardToInput) cardToInput.placeholder = currentLang === 'en' ? 'To ♡' : '致 ♡';
+          if (cardBodyInput) cardBodyInput.placeholder = currentLang === 'en' ? 'Write a winter wish ✦' : '写下一段冬日心愿 ✦';
+          if (cardFromInput) cardFromInput.placeholder = currentLang === 'en' ? '— From' : '— 落款';
+
+          const pal = HAUTE_PALETTES[state.auroraIdx] || HAUTE_PALETTES[0];
+          const plaqueLabel = document.getElementById('plaquePaletteName');
+          if (plaqueLabel && pal) plaqueLabel.textContent = formatPaletteLabel(pal.name);
+
+          syncBlessingCopyToGlaze();
+        };
+
+        if (animateSwitch) {
+          document.body.classList.add('lang-switching');
+          setTimeout(() => {
+            commitCopy();
+            document.body.classList.remove('lang-switching');
+          }, 140);
+        } else {
+          commitCopy();
+        }
+      }
+
+      function toggleAppLanguage() {
+        SoundEngine.unlockAndEnable();
+        SoundEngine.playFoley('click');
+        hideHudTip();
+        applyAppLanguage(currentLang === 'zh' ? 'en' : 'zh', true);
+      }
+
+      if (cardLangToggleEl) {
+        cardLangToggleEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleAppLanguage();
+        });
+      }
+      if (langToggleBtnEl) {
+        langToggleBtnEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          wakeUI();
+          toggleAppLanguage();
+        });
+      }
+      applyAppLanguage(currentLang, false);
 
       function resizeBlessingHeroCanvas() {
         if (!blessingHeroCanvas || !blessingHeroWrapEl) return;
@@ -6343,7 +7812,7 @@
         });
       }
 
-      // 3D Tilt on the Collector's Shadow-Box Greeting Card
+      // Spring-Damped 3D Tilt & Specular Foil Sheen Target on Collector's Card
       if (introCardCurtainEl && introCardBookEl) {
         introCardCurtainEl.addEventListener('pointermove', (e) => {
           if (introCeremony.phase !== 'card') return;
@@ -6353,10 +7822,10 @@
           introCeremony.cardHoverY = ny;
           state.pointerNormX = nx;
           state.pointerNormY = ny;
-          const ry = clamp(nx * 8.5, -10, 10).toFixed(2);
-          const rx = clamp(-ny * 6.5, -8, 8).toFixed(2);
-          introCardBookEl.style.setProperty('--card-rx', `${rx}deg`);
-          introCardBookEl.style.setProperty('--card-ry', `${ry}deg`);
+        });
+        introCardCurtainEl.addEventListener('pointerleave', () => {
+          introCeremony.cardHoverX = 0;
+          introCeremony.cardHoverY = 0;
         });
       }
 
@@ -6392,7 +7861,529 @@
         });
       }
 
-      // Transition Chapter I -> Chapter II (Unseal Card -> Hero Mochi Frog Spotlight & Blessing)
+      // =========================================================================
+      // 12B-Fog. Haute-Atelier Satin Frost & Choreographed Automatic Silk-Wipe Reveal
+      //          (Unified Single-Stroke Vector Paths -> Zero Stamp Rings, Creamy Smoked
+      //          Champagne Bokeh Frost, & Awwwards C2 Automatic Diagonal Silk-Wipe!)
+      // =========================================================================
+      const fogMirrorCanvas      = document.getElementById('fogMirrorCanvas');
+      const fogMirrorCtx         = fogMirrorCanvas ? fogMirrorCanvas.getContext('2d') : null;
+      const fogHudPillEl         = document.getElementById('fogMirrorHudPill');
+      const fogBreathBtnEl       = document.getElementById('fogBreathBtn');
+      const fogDensitySliderEl   = document.getElementById('fogDensitySlider');
+      const fogMeltEnterBtnEl    = document.getElementById('fogMeltEnterBtn');
+      const fogWhisperHintEl     = document.getElementById('fogWhisperHint');
+      const fogMirrorToggleBtnEl = document.getElementById('fogMirrorToggleBtn');
+
+      // Cross-Browser 3-Level Bilinear Blur Pyramid (320x180 -> 112x63 -> 56x32 -> 320x180)
+      const fogMip1 = document.createElement('canvas'); fogMip1.width = 320; fogMip1.height = 180;
+      const fogMip1Ctx = fogMip1.getContext('2d');
+      const fogMip2 = document.createElement('canvas'); fogMip2.width = 112; fogMip2.height = 63;
+      const fogMip2Ctx = fogMip2.getContext('2d');
+      const fogMip3 = document.createElement('canvas'); fogMip3.width = 56;  fogMip3.height = 32;
+      const fogMip3Ctx = fogMip3.getContext('2d');
+
+      // Unified Vector Alpha Mask (white = satin frost, transparent = crystal-clear wiped glass)
+      const FOG_MASK_W = 640;
+      const FOG_MASK_H = 360;
+      const fogMaskCanvas = document.createElement('canvas');
+      fogMaskCanvas.width = FOG_MASK_W;
+      fogMaskCanvas.height = FOG_MASK_H;
+      const fogMaskCtx = fogMaskCanvas.getContext('2d');
+
+      // Subtle micro-crystalline satin frost grain baked once
+      const fogFrostTile = document.createElement('canvas');
+      fogFrostTile.width = 96;
+      fogFrostTile.height = 96;
+      (() => {
+        const fc = fogFrostTile.getContext('2d');
+        const id = fc.createImageData(96, 96);
+        const d = id.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = 232 + ((Math.random() * 23) | 0);
+          d[i] = v; d[i + 1] = v - 2; d[i + 2] = v - 6;
+          d[i + 3] = (Math.random() * 14) | 0;
+        }
+        fc.putImageData(id, 0, 0);
+      })();
+      const fogFrostPattern = fogMirrorCtx ? fogMirrorCtx.createPattern(fogFrostTile, 'repeat') : null;
+
+      // 4 Choreographed Diagonal Cashmere-Silk Wipe Ribbons for Automatic Post-Card Reveal
+      // Each ribbon is a cubic Bezier [p0, p1, p2, p3] in normalized viewport coords (0..1)
+      const AUTO_SILK_RIBBONS = [
+        {
+          tStart: 0.14, tEnd: 1.12, widthH: 0.19,
+          pts: [[0.22, 0.42], [0.38, 0.22], [0.62, 0.23], [0.78, 0.33]]
+        },
+        {
+          tStart: 0.58, tEnd: 1.62, widthH: 0.23,
+          pts: [[0.80, 0.36], [0.60, 0.45], [0.39, 0.42], [0.20, 0.51]]
+        },
+        {
+          tStart: 1.06, tEnd: 2.08, widthH: 0.20,
+          pts: [[0.23, 0.57], [0.43, 0.65], [0.63, 0.62], [0.79, 0.55]]
+        },
+        {
+          tStart: 1.52, tEnd: 2.45, widthH: 0.22,
+          pts: [[0.50, 0.20], [0.46, 0.38], [0.54, 0.52], [0.50, 0.70]]
+        }
+      ];
+
+      function quinticInOut(t) {
+        const x = clamp(t, 0, 1);
+        return x < 0.5 ? 16 * x * x * x * x * x : 1 - Math.pow(-2 * x + 2, 5) / 2;
+      }
+
+      function evalCubicBez2D(pts, t) {
+        const u = 1 - t;
+        const b0 = u * u * u;
+        const b1 = 3 * u * u * t;
+        const b2 = 3 * u * t * t;
+        const b3 = t * t * t;
+        return [
+          b0 * pts[0][0] + b1 * pts[1][0] + b2 * pts[2][0] + b3 * pts[3][0],
+          b0 * pts[0][1] + b1 * pts[1][1] + b2 * pts[2][1] + b3 * pts[3][1]
+        ];
+      }
+
+      const fogMirrorState = {
+        active: false,
+        standalone: false,
+        masterOpacity: 0,
+        targetOpacity: 0,
+        density: 0.90,
+        ceremonyAge: 0,
+        isWiping: false,
+        userStrokes: [],        // Array of { widthH, points: [[nx, ny], ...] }
+        activeStroke: null,
+        hoverTrail: [],         // Subtle warm cursor melt points during auto-ceremony
+        nibMotes: [],           // Delicate champagne starlight motes trailing the automatic wipe nib
+        lastSoundMs: 0,
+        blurTick: 0,
+        hintTimer: null
+      };
+
+      function resizeFogMirrorCanvas() {
+        if (!fogMirrorCanvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        const w = Math.max(320, Math.round(window.innerWidth * dpr));
+        const h = Math.max(240, Math.round(window.innerHeight * dpr));
+        if (fogMirrorCanvas.width !== w || fogMirrorCanvas.height !== h) {
+          fogMirrorCanvas.width = w;
+          fogMirrorCanvas.height = h;
+        }
+      }
+      resizeFogMirrorCanvas();
+      window.addEventListener('resize', resizeFogMirrorCanvas);
+
+      // Stroke a single continuous polyline/spline onto fogMaskCtx with 4 concentric feather passes
+      // -> ZERO self-overlapping circle rings, 100% silky optical condensation edge!
+      const FEATHER_PASSES = [
+        { mul: 1.56, alpha: 0.22 },
+        { mul: 1.30, alpha: 0.36 },
+        { mul: 1.08, alpha: 0.62 },
+        { mul: 0.84, alpha: 1.00 }
+      ];
+
+      function traceSmoothMaskPath(ctx, pts) {
+        if (!pts || pts.length === 0) return;
+        ctx.beginPath();
+        if (pts.length === 1) {
+          ctx.moveTo(pts[0][0] * FOG_MASK_W, pts[0][1] * FOG_MASK_H);
+          ctx.lineTo(pts[0][0] * FOG_MASK_W + 0.1, pts[0][1] * FOG_MASK_H + 0.1);
+          return;
+        }
+        ctx.moveTo(pts[0][0] * FOG_MASK_W, pts[0][1] * FOG_MASK_H);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const mx = (pts[i][0] + pts[i + 1][0]) * 0.5 * FOG_MASK_W;
+          const my = (pts[i][1] + pts[i + 1][1]) * 0.5 * FOG_MASK_H;
+          ctx.quadraticCurveTo(pts[i][0] * FOG_MASK_W, pts[i][1] * FOG_MASK_H, mx, my);
+        }
+        const last = pts[pts.length - 1];
+        ctx.lineTo(last[0] * FOG_MASK_W, last[1] * FOG_MASK_H);
+      }
+
+      function eraseContinuousRibbonOnMask(pts, baseWidthPx) {
+        if (!pts || pts.length === 0) return;
+        fogMaskCtx.save();
+        fogMaskCtx.globalCompositeOperation = 'destination-out';
+        fogMaskCtx.lineCap = 'round';
+        fogMaskCtx.lineJoin = 'round';
+        for (let p = 0; p < FEATHER_PASSES.length; p++) {
+          const fp = FEATHER_PASSES[p];
+          fogMaskCtx.strokeStyle = `rgba(0, 0, 0, ${fp.alpha})`;
+          fogMaskCtx.lineWidth = baseWidthPx * fp.mul;
+          traceSmoothMaskPath(fogMaskCtx, pts);
+          fogMaskCtx.stroke();
+        }
+        fogMaskCtx.restore();
+      }
+
+      let lastBreathTriggerMs = 0;
+      function triggerFogBreathCloud(fromMic = false) {
+        const now = performance.now();
+        if (now - lastBreathTriggerMs < (fromMic ? 950 : 320)) return;
+        lastBreathTriggerMs = now;
+
+        if (!fogMirrorState.active) {
+          startFogMirrorSession(true);
+        }
+        fogMirrorState.targetOpacity = 1.0;
+        fogMirrorState.density = 0.92;
+        if (fogDensitySliderEl) fogDensitySliderEl.value = '92';
+        fogMirrorState.userStrokes.length = 0;
+        fogMirrorState.activeStroke = null;
+        fogMirrorState.hoverTrail.length = 0;
+
+        SoundEngine.unlockAndEnable();
+        SoundEngine.playFoley('breath');
+      }
+
+      function startFogMirrorSession(standaloneMode = false) {
+        resizeFogMirrorCanvas();
+        fogMirrorState.active = true;
+        fogMirrorState.standalone = standaloneMode;
+        fogMirrorState.masterOpacity = standaloneMode ? 0.05 : 1.0;
+        fogMirrorState.targetOpacity = 1.0;
+        fogMirrorState.density = standaloneMode ? 0.88 : 0.92;
+        if (fogDensitySliderEl) fogDensitySliderEl.value = String(Math.round(fogMirrorState.density * 100));
+        fogMirrorState.ceremonyAge = 0;
+        fogMirrorState.isWiping = false;
+        fogMirrorState.userStrokes.length = 0;
+        fogMirrorState.activeStroke = null;
+        fogMirrorState.hoverTrail.length = 0;
+        fogMirrorState.nibMotes.length = 0;
+
+        if (fogMirrorCanvas) {
+          fogMirrorCanvas.classList.add('active');
+          fogMirrorCanvas.classList.toggle('interactive-sketch', standaloneMode);
+        }
+
+        // Keep post-card opening ceremony 100% frameless & clutter-free; show HUD pill ONLY in standalone 'F' mode!
+        if (fogHudPillEl) fogHudPillEl.classList.toggle('visible', standaloneMode);
+        if (fogMirrorToggleBtnEl) fogMirrorToggleBtnEl.classList.toggle('active', standaloneMode);
+
+        if (standaloneMode) {
+          SoundEngine.playFoley('breath');
+          if (fogWhisperHintEl) {
+            fogWhisperHintEl.classList.add('visible');
+            if (fogMirrorState.hintTimer) clearTimeout(fogMirrorState.hintTimer);
+            fogMirrorState.hintTimer = setTimeout(() => {
+              fogWhisperHintEl.classList.remove('visible');
+            }, 3200);
+          }
+        } else if (fogWhisperHintEl) {
+          fogWhisperHintEl.classList.remove('visible');
+        }
+      }
+
+      function meltAndCloseFogMirror() {
+        fogMirrorState.targetOpacity = 0;
+        fogMirrorState.isWiping = false;
+        fogMirrorState.activeStroke = null;
+        document.body.classList.remove('fog-sketching');
+        if (fogMirrorCanvas) fogMirrorCanvas.classList.remove('interactive-sketch');
+        if (fogHudPillEl) fogHudPillEl.classList.remove('visible');
+        if (fogWhisperHintEl) fogWhisperHintEl.classList.remove('visible');
+        if (fogMirrorToggleBtnEl) fogMirrorToggleBtnEl.classList.remove('active');
+      }
+
+      function toggleStandaloneFogMirror() {
+        if (introCeremony.phase !== 'tree') return;
+        SoundEngine.unlockAndEnable();
+        if (fogMirrorState.active && fogMirrorState.targetOpacity > 0.1) {
+          SoundEngine.playFoley('reveal');
+          meltAndCloseFogMirror();
+        } else {
+          startFogMirrorSession(true);
+        }
+      }
+
+      if (fogMirrorToggleBtnEl) {
+        fogMirrorToggleBtnEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          wakeUI();
+          toggleStandaloneFogMirror();
+        });
+      }
+
+      if (fogBreathBtnEl) {
+        fogBreathBtnEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          triggerFogBreathCloud(false);
+        });
+      }
+
+      if (fogDensitySliderEl) {
+        fogDensitySliderEl.addEventListener('input', (e) => {
+          e.stopPropagation();
+          const v = clamp(parseInt(e.target.value || '90', 10) / 100, 0, 1);
+          fogMirrorState.density = v;
+        });
+      }
+
+      if (fogMeltEnterBtnEl) {
+        fogMeltEnterBtnEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          SoundEngine.unlockAndEnable();
+          SoundEngine.playFoley('reveal');
+          meltAndCloseFogMirror();
+        });
+      }
+
+      // Gentle cursor warmth melt during automatic post-card reveal (no clicks or ugly rings!)
+      window.addEventListener('pointermove', (e) => {
+        if (!fogMirrorState.active || fogMirrorState.standalone) return;
+        const nx = clamp(e.clientX / Math.max(1, window.innerWidth), 0, 1);
+        const ny = clamp(e.clientY / Math.max(1, window.innerHeight), 0, 1);
+        const last = fogMirrorState.hoverTrail.length ? fogMirrorState.hoverTrail[fogMirrorState.hoverTrail.length - 1] : null;
+        if (!last || Math.hypot(nx - last[0], ny - last[1]) > 0.018) {
+          fogMirrorState.hoverTrail.push([nx, ny]);
+          if (fogMirrorState.hoverTrail.length > 26) fogMirrorState.hoverTrail.shift();
+        }
+      }, { passive: true });
+
+      // Clean Vector Calligraphy in Standalone Fog Mirror Sketch Mode ('F' Toggle)
+      if (fogMirrorCanvas) {
+        fogMirrorCanvas.addEventListener('pointerdown', (e) => {
+          if (!fogMirrorState.active || !fogMirrorState.standalone || fogMirrorState.targetOpacity < 0.05) return;
+          e.stopPropagation();
+          try { fogMirrorCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+          SoundEngine.unlockAndEnable();
+
+          const nx = clamp(e.clientX / Math.max(1, window.innerWidth), 0, 1);
+          const ny = clamp(e.clientY / Math.max(1, window.innerHeight), 0, 1);
+          fogMirrorState.isWiping = true;
+          const stroke = { widthH: 0.088, points: [[nx, ny]] };
+          fogMirrorState.userStrokes.push(stroke);
+          if (fogMirrorState.userStrokes.length > 28) fogMirrorState.userStrokes.shift();
+          fogMirrorState.activeStroke = stroke;
+          if (fogWhisperHintEl) fogWhisperHintEl.classList.remove('visible');
+          SoundEngine.playFoley('wipe', 1 - ny);
+        });
+
+        fogMirrorCanvas.addEventListener('pointermove', (e) => {
+          if (!fogMirrorState.isWiping || !fogMirrorState.activeStroke) return;
+          const nx = clamp(e.clientX / Math.max(1, window.innerWidth), 0, 1);
+          const ny = clamp(e.clientY / Math.max(1, window.innerHeight), 0, 1);
+          const pts = fogMirrorState.activeStroke.points;
+          const prev = pts[pts.length - 1];
+          if (Math.hypot(nx - prev[0], ny - prev[1]) < 0.006) return;
+          pts.push([nx, ny]);
+
+          const now = performance.now();
+          if (now - fogMirrorState.lastSoundMs > 80) {
+            fogMirrorState.lastSoundMs = now;
+            SoundEngine.playFoley('wipe', clamp(1 - ny, 0.1, 0.95));
+          }
+        });
+
+        const endFogSketch = (e) => {
+          if (!fogMirrorState.isWiping) return;
+          fogMirrorState.isWiping = false;
+          fogMirrorState.activeStroke = null;
+          try { fogMirrorCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        };
+        fogMirrorCanvas.addEventListener('pointerup', endFogSketch);
+        fogMirrorCanvas.addEventListener('pointercancel', endFogSketch);
+      }
+
+      function updateFogMirrorStage(dt) {
+        if (!fogMirrorState.active || !fogMirrorCtx || !fogMirrorCanvas) return;
+
+        fogMirrorState.masterOpacity = lerp(
+          fogMirrorState.masterOpacity,
+          fogMirrorState.targetOpacity,
+          Math.min(1, dt * (fogMirrorState.targetOpacity < 0.05 ? 3.0 : 5.2))
+        );
+        if (fogMirrorState.targetOpacity < 0.02 && fogMirrorState.masterOpacity < 0.01) {
+          fogMirrorState.active = false;
+          fogMirrorState.masterOpacity = 0;
+          fogMirrorCanvas.classList.remove('active', 'interactive-sketch');
+          return;
+        }
+
+        fogMirrorState.ceremonyAge += dt;
+
+        // 1. Rebuild Clean Vector Mask Each Active Frame (0.04ms -> ZERO Ring/Worm Artifacts!)
+        fogMaskCtx.save();
+        fogMaskCtx.globalCompositeOperation = 'source-over';
+        fogMaskCtx.clearRect(0, 0, FOG_MASK_W, FOG_MASK_H);
+        fogMaskCtx.fillStyle = '#ffffff';
+        fogMaskCtx.fillRect(0, 0, FOG_MASK_W, FOG_MASK_H);
+        fogMaskCtx.restore();
+
+        const activeNibTips = [];
+
+        if (!fogMirrorState.standalone) {
+          // Choreographed 4-Sweep Cashmere-Silk Automatic Wipe Reveal!
+          const tAge = fogMirrorState.ceremonyAge;
+          for (let ri = 0; ri < AUTO_SILK_RIBBONS.length; ri++) {
+            const rb = AUTO_SILK_RIBBONS[ri];
+            if (tAge <= rb.tStart) continue;
+            const rawP = clamp((tAge - rb.tStart) / (rb.tEnd - rb.tStart), 0, 1);
+            const easedP = quinticInOut(rawP);
+            const samples = Math.max(3, Math.ceil(easedP * 28));
+            const subPts = [];
+            for (let s = 0; s <= samples; s++) {
+              subPts.push(evalCubicBez2D(rb.pts, (s / samples) * easedP));
+            }
+            eraseContinuousRibbonOnMask(subPts, rb.widthH * FOG_MASK_H);
+
+            if (rawP > 0.02 && rawP < 0.98) {
+              const tip = subPts[subPts.length - 1];
+              activeNibTips.push(tip);
+              if (fogMirrorState.nibMotes.length < 32 && Math.random() < 0.65) {
+                fogMirrorState.nibMotes.push({
+                  nx: tip[0] + (Math.random() - 0.5) * 0.028,
+                  ny: tip[1] + (Math.random() - 0.5) * 0.028,
+                  vx: (Math.random() - 0.5) * 0.04,
+                  vy: -0.02 - Math.random() * 0.04,
+                  age: 0,
+                  life: 0.55 + Math.random() * 0.35,
+                  r: 1.2 + Math.random() * 1.8
+                });
+              }
+            }
+          }
+
+          // Subtle cursor warmth trail if visitor glides mouse during ceremony
+          if (fogMirrorState.hoverTrail.length > 1) {
+            eraseContinuousRibbonOnMask(fogMirrorState.hoverTrail, 0.12 * FOG_MASK_H);
+          }
+
+          // Phase C (2.95s -> 4.35s): Warm Radial Sunlight Frost-Melt Expanding Outward to Corners!
+          if (tAge > 2.95) {
+            const meltP = quinticInOut(clamp((tAge - 2.95) / 1.38, 0, 1));
+            const maxR = Math.hypot(FOG_MASK_W, FOG_MASK_H) * 0.78;
+            const curR = (0.18 + meltP * 1.05) * maxR;
+            fogMaskCtx.save();
+            fogMaskCtx.globalCompositeOperation = 'destination-out';
+            const mg = fogMaskCtx.createRadialGradient(
+              FOG_MASK_W * 0.5, FOG_MASK_H * 0.44, curR * 0.42,
+              FOG_MASK_W * 0.5, FOG_MASK_H * 0.44, curR
+            );
+            mg.addColorStop(0, 'rgba(0, 0, 0, 1)');
+            mg.addColorStop(0.65, `rgba(0, 0, 0, ${(0.55 + 0.45 * meltP).toFixed(3)})`);
+            mg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            fogMaskCtx.fillStyle = mg;
+            fogMaskCtx.fillRect(0, 0, FOG_MASK_W, FOG_MASK_H);
+            fogMaskCtx.restore();
+          }
+        } else {
+          // Standalone 'F' Sketch Mode: Render all clean user vector strokes without any ring artifacts!
+          for (let si = 0; si < fogMirrorState.userStrokes.length; si++) {
+            const st = fogMirrorState.userStrokes[si];
+            eraseContinuousRibbonOnMask(st.points, st.widthH * FOG_MASK_H);
+          }
+        }
+
+        // 2. Refresh 3-Level Creamy Satin-Champagne Frosted Bokeh Buffer at 30Hz (<0.09ms!)
+        fogMirrorState.blurTick = (fogMirrorState.blurTick + 1) % 2;
+        if (fogMirrorState.blurTick === 0) {
+          fogMip1Ctx.clearRect(0, 0, 320, 180);
+          fogMip1Ctx.drawImage(renderer.domElement, 0, 0, 320, 180);
+
+          if (blessingInterludeEl && blessingHeroCanvas && blessingHeroWrapEl &&
+              (blessingInterludeEl.classList.contains('active') || blessingInterludeEl.classList.contains('exiting'))) {
+            const hr = blessingHeroWrapEl.getBoundingClientRect();
+            if (hr.width > 10 && window.innerWidth > 10) {
+              fogMip1Ctx.drawImage(
+                blessingHeroCanvas,
+                (hr.left / window.innerWidth) * 320,
+                (hr.top / window.innerHeight) * 180,
+                (hr.width / window.innerWidth) * 320,
+                (hr.height / window.innerHeight) * 180
+              );
+            }
+          }
+
+          // Dual-Kawase-style 3-step downsample/upsample -> wide silky optical frosted glass blur
+          fogMip2Ctx.drawImage(fogMip1, 0, 0, 112, 63);
+          fogMip3Ctx.drawImage(fogMip2, 0, 0, 56, 32);
+          fogMip2Ctx.drawImage(fogMip3, 0, 0, 112, 63);
+          fogMip1Ctx.drawImage(fogMip2, 0, 0, 320, 180);
+
+          // Luxury Smoked-Champagne Baccarat Satin Frost Tint (NEVER muddy cement gray!)
+          fogMip1Ctx.save();
+          fogMip1Ctx.globalCompositeOperation = 'screen';
+          const bloomG = fogMip1Ctx.createRadialGradient(160, 76, 8, 160, 84, 155);
+          bloomG.addColorStop(0, 'rgba(244, 220, 176, 0.22)');
+          bloomG.addColorStop(0.55, 'rgba(185, 198, 214, 0.11)');
+          bloomG.addColorStop(1, 'rgba(30, 40, 52, 0.04)');
+          fogMip1Ctx.fillStyle = bloomG;
+          fogMip1Ctx.fillRect(0, 0, 320, 180);
+          fogMip1Ctx.restore();
+
+          // Delicate translucent frost condensation mist + icy boutique window perimeter vignette
+          const frostStrength = 0.18 + 0.16 * fogMirrorState.density;
+          const frostG = fogMip1Ctx.createRadialGradient(160, 84, 24, 160, 90, 205);
+          frostG.addColorStop(0, `rgba(220, 228, 238, ${(frostStrength * 0.72).toFixed(3)})`);
+          frostG.addColorStop(0.68, `rgba(176, 190, 206, ${(frostStrength * 0.86).toFixed(3)})`);
+          frostG.addColorStop(1, `rgba(22, 30, 38, ${(0.36 + frostStrength * 0.5).toFixed(3)})`);
+          fogMip1Ctx.fillStyle = frostG;
+          fogMip1Ctx.fillRect(0, 0, 320, 180);
+        }
+
+        // 3. Final Composite onto #fogMirrorCanvas
+        const cw = fogMirrorCanvas.width;
+        const ch = fogMirrorCanvas.height;
+        const effAlpha = clamp(fogMirrorState.masterOpacity * clamp(fogMirrorState.density * 1.08, 0, 1), 0, 1);
+
+        fogMirrorCtx.clearRect(0, 0, cw, ch);
+        if (effAlpha <= 0.005) return;
+
+        fogMirrorCtx.save();
+        fogMirrorCtx.globalAlpha = effAlpha;
+        fogMirrorCtx.imageSmoothingEnabled = true;
+        fogMirrorCtx.drawImage(fogMip1, 0, 0, cw, ch);
+
+        if (fogFrostPattern) {
+          fogMirrorCtx.fillStyle = fogFrostPattern;
+          fogMirrorCtx.fillRect(0, 0, cw, ch);
+        }
+
+        // Mask frosted glass cleanly by our ring-free continuous vector mask!
+        fogMirrorCtx.globalCompositeOperation = 'destination-in';
+        fogMirrorCtx.drawImage(fogMaskCanvas, 0, 0, cw, ch);
+        fogMirrorCtx.restore();
+
+        // 4. Render Delicate Trailing Champagne Starlight Motes Guiding the Automatic Silk Wipe
+        if (activeNibTips.length > 0 || fogMirrorState.nibMotes.length > 0) {
+          fogMirrorCtx.save();
+          fogMirrorCtx.globalCompositeOperation = 'lighter';
+          for (let ti = 0; ti < activeNibTips.length; ti++) {
+            const tx = activeNibTips[ti][0] * cw;
+            const ty = activeNibTips[ti][1] * ch;
+            const ng = fogMirrorCtx.createRadialGradient(tx, ty, 0, tx, ty, 26);
+            ng.addColorStop(0, 'rgba(255, 248, 228, 0.52)');
+            ng.addColorStop(0.45, 'rgba(236, 208, 158, 0.18)');
+            ng.addColorStop(1, 'rgba(236, 208, 158, 0)');
+            fogMirrorCtx.fillStyle = ng;
+            fogMirrorCtx.beginPath();
+            fogMirrorCtx.arc(tx, ty, 26, 0, Math.PI * 2);
+            fogMirrorCtx.fill();
+          }
+          for (let mi = fogMirrorState.nibMotes.length - 1; mi >= 0; mi--) {
+            const m = fogMirrorState.nibMotes[mi];
+            m.age += dt;
+            if (m.age >= m.life) {
+              fogMirrorState.nibMotes.splice(mi, 1);
+              continue;
+            }
+            m.nx += m.vx * dt;
+            m.ny += m.vy * dt;
+            const a = Math.sin((1 - m.age / m.life) * Math.PI * 0.5) * 0.68;
+            fogMirrorCtx.fillStyle = `rgba(255, 243, 212, ${a.toFixed(3)})`;
+            fogMirrorCtx.beginPath();
+            fogMirrorCtx.arc(m.nx * cw, m.ny * ch, m.r, 0, Math.PI * 2);
+            fogMirrorCtx.fill();
+          }
+          fogMirrorCtx.restore();
+        }
+      }
+
+      // Transition Chapter I -> Chapter II (Unseal Card -> Steamed Winter Fog Mirror + Hero Mochi Frog & Blessing)
       function openIntroGreetingCard() {
         if (introCeremony.phase !== 'card') return;
         introCeremony.phase = 'blessing';
@@ -6412,10 +8403,12 @@
         }
 
         introCeremony.blessingElapsed = 0;
-        introCeremony.heroScale = 0.42;
-        introCeremony.heroScaleVel = 3.4;
-        introCeremony.heroSquish = -0.18;
-        introCeremony.heroSquishVel = 2.6;
+        introCeremony.heroScale = 0.46;
+        introCeremony.heroScaleVel = 3.15;
+        introCeremony.heroLiftY = 24;
+        introCeremony.heroLiftYVel = -85;
+        introCeremony.heroSquish = -0.16;
+        introCeremony.heroSquishVel = 2.4;
         introCeremony.heroYaw = 0;
         introCeremony.heroYawTarget = 0;
         introCeremony.heroBlush = 0.34;
@@ -6431,6 +8424,9 @@
           blessingInterludeEl.classList.remove('exiting');
           blessingInterludeEl.classList.add('active');
         }
+
+        // Activate Steamed Winter Fog Mirror right as Velvet Card Doors swing open!
+        startFogMirrorSession(false);
 
         // Gentle background tree shimmer while Hero Mochi Frog takes spotlight
         state.auroraBoost = 0.65;
@@ -6465,6 +8461,7 @@
       function enterFullMochiTreeStage() {
         if (introCeremony.phase !== 'blessing') return;
         introCeremony.phase = 'tree';
+        meltAndCloseFogMirror();
         introCeremony.isPettingHero = false;
         introCeremony.isHoveringHero = false;
 
@@ -6472,8 +8469,9 @@
         SoundEngine.playFoley('reveal');
         setTimeout(() => SoundEngine.playCarolStep(), 120);
 
-        introCeremony.heroScaleVel = 2.2;
-        introCeremony.heroSquishVel = -3.6;
+        introCeremony.heroScaleVel = 1.4;
+        introCeremony.heroLiftYVel = -140;
+        introCeremony.heroSquishVel = -3.2;
 
         if (blessingInterludeEl) {
           blessingInterludeEl.classList.remove('active');
@@ -6482,11 +8480,13 @@
             if (introCeremony.phase === 'tree') {
               blessingInterludeEl.classList.remove('exiting');
             }
-          }, 860);
+          }, 880);
         }
 
-        state.auroraBoost = 0.95;
-        spawnStardustBurst(new THREE.Vector3(0, 4.1, 0.4), 26, false);
+        state.auroraBoost = 1.05;
+        state.yawVel += 0.011;
+        state.fovSpringVel -= 5.8;
+        spawnStardustBurst(new THREE.Vector3(0, 4.1, 0.4), 28, false);
         triggerIceRipple(0, 0);
         triggerMochiDominoWave();
         pulseAura();
@@ -6501,6 +8501,7 @@
 
       // Replay Full 3-Chapter Greeting Card Ceremony Anytime (Top-Right Icon or 'R' Key)
       function replayIntroGreetingCard() {
+        meltAndCloseFogMirror();
         if (introCeremony.unsealTimer) clearTimeout(introCeremony.unsealTimer);
         if (introCeremony.revealTimer) clearTimeout(introCeremony.revealTimer);
 
@@ -6548,28 +8549,110 @@
         });
       }
 
-      // Top-Right GitHub Star Icon Controller
+      // Top-Right GitHub Star Icon + 30-Second Active Exploration Gentle Whisper
       const GH_STAR_STORAGE_KEY = 'mochitree_gh_star_done_v1';
-      const githubStarBtnEl = document.getElementById('githubStarBtn');
+      const githubStarBtnEl     = document.getElementById('githubStarBtn');
+      const githubWhisperEl     = document.getElementById('githubGentleWhisper');
+      const githubWhisperLinkEl = document.getElementById('githubWhisperLink');
+      const githubWhisperCloseEl = document.getElementById('githubWhisperClose');
+
+      const ghNudgeState = {
+        activeSeconds: 0,
+        thresholdSeconds: 30.0,
+        shownThisSession: false,
+        donePermanently: false,
+        autoHideTimer: null
+      };
+
       try {
-        if (localStorage.getItem(GH_STAR_STORAGE_KEY) === '1' && githubStarBtnEl) {
-          githubStarBtnEl.classList.add('is-starred');
+        if (localStorage.getItem(GH_STAR_STORAGE_KEY) === '1') {
+          ghNudgeState.donePermanently = true;
+          if (githubStarBtnEl) githubStarBtnEl.classList.add('is-starred');
         }
       } catch (_) {}
-      if (githubStarBtnEl) {
-        githubStarBtnEl.addEventListener('click', () => {
-          wakeUI();
+
+      function positionGithubWhisper() {
+        if (!githubWhisperEl || !githubStarBtnEl) return;
+        const btnRect = githubStarBtnEl.getBoundingClientRect();
+        if (btnRect.width === 0) return;
+        const rightPx = clamp(window.innerWidth - btnRect.right - 10, 10, window.innerWidth - 220);
+        const topPx = btnRect.bottom + 11;
+        const arrowRight = clamp((window.innerWidth - rightPx) - (btnRect.left + btnRect.width * 0.5) - 4, 14, 180);
+        githubWhisperEl.style.top = `${Math.round(topPx)}px`;
+        githubWhisperEl.style.right = `${Math.round(rightPx)}px`;
+        githubWhisperEl.style.setProperty('--whisper-arrow-right', `${Math.round(arrowRight)}px`);
+      }
+
+      function dismissGithubWhisper(markPermanent = false) {
+        if (ghNudgeState.autoHideTimer) clearTimeout(ghNudgeState.autoHideTimer);
+        if (githubWhisperEl) githubWhisperEl.classList.remove('visible');
+        if (githubStarBtnEl) githubStarBtnEl.classList.remove('gh-nudge-active');
+        if (markPermanent) {
+          ghNudgeState.donePermanently = true;
           try { localStorage.setItem(GH_STAR_STORAGE_KEY, '1'); } catch (_) {}
+        }
+      }
+
+      function triggerGithubGentleNudge() {
+        if (ghNudgeState.shownThisSession || ghNudgeState.donePermanently || !githubWhisperEl) return;
+        ghNudgeState.shownThisSession = true;
+        positionGithubWhisper();
+        githubWhisperEl.classList.add('visible');
+        if (githubStarBtnEl) githubStarBtnEl.classList.add('gh-nudge-active');
+        SoundEngine.playCarolStep();
+        ghNudgeState.autoHideTimer = setTimeout(() => {
+          dismissGithubWhisper(false);
+        }, 9600);
+      }
+
+      function celebrateGithubStar() {
+        wakeUI();
+        dismissGithubWhisper(true);
+        if (githubStarBtnEl) {
           githubStarBtnEl.classList.add('is-starred', 'jelly-pop');
           setTimeout(() => githubStarBtnEl.classList.remove('jelly-pop'), 560);
+        }
+        SoundEngine.unlockAndEnable();
+        SoundEngine.playFoley('reveal');
+        setTimeout(() => SoundEngine.playCarolStep(), 130);
+        spawnStardustBurst(new THREE.Vector3(0, 4.4, 0.2), 20, false);
+        pulseAura();
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 28, spread: 58, origin: { x: 0.88, y: 0.12 }, colors: ['#f5e7cb', '#e6cfa3', '#8cb5a6'] });
+        }
+      }
+
+      if (githubStarBtnEl) {
+        githubStarBtnEl.addEventListener('click', celebrateGithubStar);
+      }
+      if (githubWhisperLinkEl) {
+        githubWhisperLinkEl.addEventListener('click', celebrateGithubStar);
+      }
+      if (githubWhisperCloseEl) {
+        githubWhisperCloseEl.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           SoundEngine.unlockAndEnable();
-          SoundEngine.playFoley('reveal');
-          setTimeout(() => SoundEngine.playCarolStep(), 130);
-          spawnStardustBurst(new THREE.Vector3(0, 4.4, 0.2), 20, false);
-          pulseAura();
-          if (typeof confetti === 'function') {
-            confetti({ particleCount: 28, spread: 58, origin: { x: 0.88, y: 0.12 }, colors: ['#f5e7cb', '#e6cfa3', '#8cb5a6'] });
-          }
+          SoundEngine.playFoley('click');
+          dismissGithubWhisper(true);
+        });
+      }
+      window.addEventListener('resize', () => {
+        if (githubWhisperEl && githubWhisperEl.classList.contains('visible')) positionGithubWhisper();
+      });
+
+      // Subtle Awwwards Magnetic Pull on Top-Right Glass Orbs (Desktop Fine Pointer)
+      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('#topRightIcons .glass-glyph-btn').forEach((btn) => {
+          btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const mx = ((e.clientX - (r.left + r.width * 0.5)) / Math.max(1, r.width)) * 7.0;
+            const my = ((e.clientY - (r.top + r.height * 0.5)) / Math.max(1, r.height)) * 7.0;
+            btn.style.transform = `translate3d(${mx.toFixed(1)}px, ${(my - 1.5).toFixed(1)}px, 0) scale(1.10)`;
+          });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.transform = '';
+          });
         });
       }
 
@@ -6640,8 +8723,39 @@
       }
 
       function updateIntroAndBlessingStage(dt, elapsed) {
-        // 1. Chapter I Cameo Mochi Frog Live Render inside Collector's Velvet Card
+        // 0. 30-Second Active Exploration Timer for Gentle GitHub Star Whisper
+        if (introCeremony.phase === 'tree' && !ghNudgeState.shownThisSession && !ghNudgeState.donePermanently) {
+          if (document.visibilityState !== 'hidden') {
+            ghNudgeState.activeSeconds += dt;
+            if (ghNudgeState.activeSeconds >= ghNudgeState.thresholdSeconds) {
+              const anyModalOpen =
+                document.getElementById('atelierDrawer').classList.contains('open') ||
+                document.getElementById('cardStudioModal').classList.contains('open') ||
+                document.getElementById('cardViewerModal').classList.contains('open') ||
+                document.getElementById('postcardModal').classList.contains('open');
+              if (!anyModalOpen) triggerGithubGentleNudge();
+            }
+          }
+        }
+
+        // 1. Chapter I Cameo Mochi Frog Live Render + 60fps Spring Card Tilt & Foil Sheen
         if (cardCameoCtx && (!introCardCurtainEl || !introCardCurtainEl.classList.contains('hidden'))) {
+          if (introCardBookEl && introCeremony.phase === 'card') {
+            const targetRx = clamp(-introCeremony.cardHoverY * 6.8, -8.5, 8.5);
+            const targetRy = clamp(introCeremony.cardHoverX * 8.8, -10.5, 10.5);
+            [introCeremony.cardRotX, introCeremony.cardRotXVel] = stepSpring(
+              introCeremony.cardRotX, introCeremony.cardRotXVel, targetRx, 92, 11.8, dt
+            );
+            [introCeremony.cardRotY, introCeremony.cardRotYVel] = stepSpring(
+              introCeremony.cardRotY, introCeremony.cardRotYVel, targetRy, 92, 11.8, dt
+            );
+            introCeremony.sheenX = lerp(introCeremony.sheenX, 50 + introCeremony.cardHoverX * 36, Math.min(1, dt * 7.5));
+            introCeremony.sheenY = lerp(introCeremony.sheenY, 38 + introCeremony.cardHoverY * 32, Math.min(1, dt * 7.5));
+            introCardBookEl.style.setProperty('--card-rx', `${introCeremony.cardRotX.toFixed(2)}deg`);
+            introCardBookEl.style.setProperty('--card-ry', `${introCeremony.cardRotY.toFixed(2)}deg`);
+            introCardBookEl.style.setProperty('--sheen-x', `${introCeremony.sheenX.toFixed(1)}%`);
+            introCardBookEl.style.setProperty('--sheen-y', `${introCeremony.sheenY.toFixed(1)}%`);
+          }
           const targetCameoYaw = clamp(-state.smoothLookX * 0.42, -0.55, 0.55);
           [introCeremony.cameoYaw, introCeremony.cameoYawVel] = stepSpring(
             introCeremony.cameoYaw, introCeremony.cameoYawVel, targetCameoYaw, 85, 9.2, dt
@@ -6699,9 +8813,13 @@
           }
         }
 
-        const targetScale = introCeremony.phase === 'blessing' ? 1.0 : 0.55;
+        const targetScale = introCeremony.phase === 'blessing' ? 1.0 : 0.46;
         [introCeremony.heroScale, introCeremony.heroScaleVel] = stepSpring(
-          introCeremony.heroScale, introCeremony.heroScaleVel, targetScale, 118, 9.4, dt
+          introCeremony.heroScale, introCeremony.heroScaleVel, targetScale, 112, 9.8, dt
+        );
+        const targetLiftY = introCeremony.phase === 'blessing' ? 0.0 : -46.0;
+        [introCeremony.heroLiftY, introCeremony.heroLiftYVel] = stepSpring(
+          introCeremony.heroLiftY, introCeremony.heroLiftYVel, targetLiftY, 96, 10.6, dt
         );
         const breathSquish = Math.sin(elapsed * 2.2) * 0.028;
         [introCeremony.heroSquish, introCeremony.heroSquishVel] = stepSpring(
@@ -6727,7 +8845,7 @@
         blessingHeroCtx.clearRect(0, 0, cw, ch);
 
         const cx = cw * 0.5;
-        const bobY = Math.sin(elapsed * 2.0) * 5.5 * dpr;
+        const bobY = (Math.sin(elapsed * 2.0) * 5.5 + introCeremony.heroLiftY) * dpr;
         const ringY = ch * 0.835 + bobY * 0.35;
         const ringRx = Math.min(cw * 0.33, ch * 0.34) * clamp(introCeremony.heroScale, 0.3, 1.15);
         const ringRy = ringRx * 0.23;
@@ -6841,6 +8959,65 @@
         }
       }
 
+      // =========================================================================
+      // 12C. Awwwards Optical Dual-Inertia Reticle & Click Shockwaves (Fine Pointer)
+      // =========================================================================
+      const opticalCursorCanvas = document.getElementById('opticalCursorCanvas');
+      const opticalCursorCtx = opticalCursorCanvas ? opticalCursorCanvas.getContext('2d') : null;
+      const hasFinePointer = Boolean(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
+
+      const opticalCursor = {
+        active: false,
+        rawX: window.innerWidth * 0.5,
+        rawY: window.innerHeight * 0.5,
+        ringX: window.innerWidth * 0.5,
+        ringY: window.innerHeight * 0.5,
+        ringVx: 0,
+        ringVy: 0,
+        radius: 13.5,
+        radiusVel: 0,
+        hovering: false,
+        pressed: false,
+        ripples: []
+      };
+
+      if (hasFinePointer && opticalCursorCanvas) {
+        window.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          if (!opticalCursor.active) {
+            opticalCursor.active = true;
+            opticalCursor.ringX = e.clientX;
+            opticalCursor.ringY = e.clientY;
+            document.body.classList.add('optical-cursor-ready');
+          }
+          opticalCursor.rawX = e.clientX;
+          opticalCursor.rawY = e.clientY;
+
+          const target = e.target;
+          const overDomInteractive = Boolean(
+            target && target.closest &&
+            target.closest('button, a, [role="button"], input, textarea, #cardCameoWindow, #blessingHeroWrap, #leverKnob, #slideToGatherTrack, #editorialPlaque')
+          );
+          opticalCursor.hovering = overDomInteractive || container.classList.contains('hovering-interactive');
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'touch') return;
+          opticalCursor.pressed = true;
+          opticalCursor.radiusVel -= 65;
+          opticalCursor.ripples.push({ x: e.clientX, y: e.clientY, age: 0, life: 0.48 });
+        }, { passive: true });
+
+        window.addEventListener('pointerup', () => {
+          opticalCursor.pressed = false;
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          opticalCursor.active = false;
+          document.body.classList.remove('optical-cursor-ready');
+        });
+      }
+
       function animate() {
         requestAnimationFrame(animate);
 
@@ -6852,6 +9029,13 @@
         foliageUniforms.uTime.value = elapsed;
         for (let rIdx = 0; rIdx < ribbonUniformsList.length; rIdx++) {
           ribbonUniformsList[rIdx].uTime.value = elapsed;
+        }
+        godRayUniforms.uTime.value = elapsed;
+        bokehUniforms.uTime.value = elapsed;
+        armillaryGroup.rotation.y = elapsed * 0.022;
+        for (let ai = 0; ai < armillaryRings.length; ai++) {
+          armillaryRings[ai].rotation.y = elapsed * armillaryRings[ai].userData.speedY;
+          armillaryRings[ai].rotation.x = armillaryRings[ai].userData.rx + Math.sin(elapsed * 0.25 + ai) * 0.06;
         }
 
         // Auto-Chromatic Symphony Cycle
@@ -6895,6 +9079,11 @@
         starCoreMat.color.lerp(paletteTargets.starCore, cRate);
         starCoreMat.emissive.lerp(paletteTargets.starEmissive, cRate);
         starHalo.material.color.lerp(paletteTargets.starEmissive, cRate);
+        godRayUniforms.uColor.value.lerp(paletteTargets.starEmissive, cRate);
+        armillaryRingMat.color.lerp(paletteTargets.starEmissive, cRate);
+        armNodeMat.color.lerp(paletteTargets.starCore, cRate);
+        bokehUniforms.uColorA.value.lerp(paletteTargets.starEmissive, cRate);
+        bokehUniforms.uColorB.value.lerp(paletteTargets.auroraB, cRate);
         coreTreeLight.color.lerp(paletteTargets.foliage[3], cRate);
         rimLightLeft.color.lerp(paletteTargets.foliage[2], cRate);
         rimLightRight.color.lerp(paletteTargets.foliage[4], cRate);
@@ -6957,6 +9146,7 @@
         ribbonUniformsList[1].uOpacity.value = 0.45 * (1 - nonTree);
         ribbonUniformsList[2].uOpacity.value = 0.38 * (1 - nonTree);
         fairyPearlMat.opacity = (0.72 + 0.22 * Math.sin(elapsed * 3.2)) * (1 - nonTree);
+        godRayUniforms.uOpacity.value = (0.095 + 0.032 * Math.sin(elapsed * 1.15) + state.auroraBoost * 0.05) * (1 - nonTree);
         pedestalGroup.visible = nonTree < 0.65;
         for (let cg = 0; cg < coreGlowSprites.length; cg++) {
           coreGlowSprites[cg].visible = nonTree < 0.7;
@@ -7073,19 +9263,30 @@
           ribbonUniformsList[rIdx].uWhipVec.value.set(localWhipX, localWhipZ);
         }
         iceUniforms.uSwaySpotX.value = bendWorldX + whipWorldX * 0.5;
+        godRayUniforms.uBendVec.value.set(localBendX, localBendZ);
+        godRayUniforms.uWhipVec.value.set(localWhipX, localWhipZ);
 
-        // Live Editorial Sway Telemetry Dot & Subtle Spatial Dock Parallax
-        if (swayMeterDotEl) {
-          const meterPx = clamp((bendWorldX + whipWorldX * 0.65) * 18, -28, 28);
-          swayMeterDotEl.style.transform = `translate(calc(-50% + ${meterPx.toFixed(1)}px), -50%)`;
+        // Live Editorial Sway Telemetry Dot & Subtle Spatial Dock Parallax (Dirty-Guarded & Skipped During Active Drag)
+        const activelyDragging3D = state.isDraggingScene || Boolean(state.draggedMochi) || state.isBendingTree;
+        if (swayMeterDotEl && !activelyDragging3D) {
+          const meterStr = clamp((bendWorldX + whipWorldX * 0.65) * 18, -28, 28).toFixed(1);
+          if (meterStr !== _prevMeterStr) {
+            _prevMeterStr = meterStr;
+            swayMeterDotEl.style.transform = `translate(calc(-50% + ${meterStr}px), -50%)`;
+          }
         }
         const uiIntroLocked = document.body.classList.contains('intro-ui-hidden') || document.body.classList.contains('intro-ui-revealing');
-        if (!uiIntroLocked && dockSpatialEl && window.innerWidth > 680) {
-          const px = (state.smoothLookX * 3.2).toFixed(2);
-          const py = (-state.smoothLookY * 2.0).toFixed(2);
-          dockSpatialEl.style.transform = `translate3d(calc(-50% + ${px}px), ${py}px, 0)`;
-          if (dockPaletteEl) dockPaletteEl.style.transform = `translate3d(${(state.smoothLookX * -2.2).toFixed(2)}px, calc(-50% + ${py}px), 0)`;
-          if (dockDispenserEl) dockDispenserEl.style.transform = `translate3d(${(state.smoothLookX * -2.2).toFixed(2)}px, calc(-50% + ${py}px), 0)`;
+        if (!uiIntroLocked && !activelyDragging3D && dockSpatialEl && window.innerWidth > 680) {
+          const px = (state.smoothLookX * 3.2).toFixed(1);
+          const py = (-state.smoothLookY * 2.0).toFixed(1);
+          if (px !== _prevDockPx || py !== _prevDockPy) {
+            _prevDockPx = px;
+            _prevDockPy = py;
+            dockSpatialEl.style.transform = `translate3d(calc(-50% + ${px}px), ${py}px, 0)`;
+            const sidePx = (state.smoothLookX * -2.2).toFixed(1);
+            if (dockPaletteEl) dockPaletteEl.style.transform = `translate3d(${sidePx}px, calc(-50% + ${py}px), 0)`;
+            if (dockDispenserEl) dockDispenserEl.style.transform = `translate3d(${sidePx}px, calc(-50% + ${py}px), 0)`;
+          }
         }
 
         const applyLocalCantilever = (outVec, yVal, weight = 1.0) => {
@@ -7099,41 +9300,50 @@
           outVec.y -= 0.13 * (dx * dx + dz * dz) * h;
         };
 
-        // Deform Segmented Trunk Smoothly Along Cantilever Curve
-        const trunkPosAttr = trunkGeo.attributes.position;
-        const tArr = trunkPosAttr.array;
-        for (let vi = 0; vi < tArr.length; vi += 3) {
-          const rx = trunkRestPositions[vi];
-          const ry = trunkRestPositions[vi + 1];
-          const rz = trunkRestPositions[vi + 2];
-          const h = clamp((ry - TREE_BASE_Y) / TREE_HEIGHT, 0.0, 1.1);
-          const p1 = Math.pow(h, 1.50);
-          const p2 = Math.pow(h, 2.55);
-          const dx = localBendX * p1 + localWhipX * p2;
-          const dz = localBendZ * p1 + localWhipZ * p2;
-          tArr[vi]     = rx + dx;
-          tArr[vi + 1] = ry - 0.13 * (dx * dx + dz * dz) * h;
-          tArr[vi + 2] = rz + dz;
-        }
-        trunkPosAttr.needsUpdate = true;
+        // Deform Segmented Trunk & 320 Fairy Pearls ONLY when cantilever displacement actually changes
+        if (Math.abs(localBendX - _prevTrunkBendX) > 0.0004 ||
+            Math.abs(localBendZ - _prevTrunkBendZ) > 0.0004 ||
+            Math.abs(localWhipX - _prevTrunkWhipX) > 0.0004 ||
+            Math.abs(localWhipZ - _prevTrunkWhipZ) > 0.0004) {
+          _prevTrunkBendX = localBendX;
+          _prevTrunkBendZ = localBendZ;
+          _prevTrunkWhipX = localWhipX;
+          _prevTrunkWhipZ = localWhipZ;
 
-        // Deform 320 Helical Fairy Pearls & 7 Core Glow Sprites
-        const fpAttr = fairyPearlGeo.attributes.position;
-        const fpArr = fpAttr.array;
-        for (let fi = 0; fi < fpArr.length; fi += 3) {
-          const rx = fairyPearlRestPos[fi];
-          const ry = fairyPearlRestPos[fi + 1];
-          const rz = fairyPearlRestPos[fi + 2];
-          const h = clamp((ry - TREE_BASE_Y) / TREE_HEIGHT, 0.0, 1.15);
-          const p1 = Math.pow(h, 1.50);
-          const p2 = Math.pow(h, 2.55);
-          const dx = localBendX * p1 + localWhipX * p2;
-          const dz = localBendZ * p1 + localWhipZ * p2;
-          fpArr[fi]     = rx + dx;
-          fpArr[fi + 1] = ry - 0.13 * (dx * dx + dz * dz) * h;
-          fpArr[fi + 2] = rz + dz;
+          const trunkPosAttr = trunkGeo.attributes.position;
+          const tArr = trunkPosAttr.array;
+          for (let vi = 0; vi < tArr.length; vi += 3) {
+            const rx = trunkRestPositions[vi];
+            const ry = trunkRestPositions[vi + 1];
+            const rz = trunkRestPositions[vi + 2];
+            const h = clamp((ry - TREE_BASE_Y) / TREE_HEIGHT, 0.0, 1.1);
+            const p1 = Math.pow(h, 1.50);
+            const p2 = Math.pow(h, 2.55);
+            const dx = localBendX * p1 + localWhipX * p2;
+            const dz = localBendZ * p1 + localWhipZ * p2;
+            tArr[vi]     = rx + dx;
+            tArr[vi + 1] = ry - 0.13 * (dx * dx + dz * dz) * h;
+            tArr[vi + 2] = rz + dz;
+          }
+          trunkPosAttr.needsUpdate = true;
+
+          const fpAttr = fairyPearlGeo.attributes.position;
+          const fpArr = fpAttr.array;
+          for (let fi = 0; fi < fpArr.length; fi += 3) {
+            const rx = fairyPearlRestPos[fi];
+            const ry = fairyPearlRestPos[fi + 1];
+            const rz = fairyPearlRestPos[fi + 2];
+            const h = clamp((ry - TREE_BASE_Y) / TREE_HEIGHT, 0.0, 1.15);
+            const p1 = Math.pow(h, 1.50);
+            const p2 = Math.pow(h, 2.55);
+            const dx = localBendX * p1 + localWhipX * p2;
+            const dz = localBendZ * p1 + localWhipZ * p2;
+            fpArr[fi]     = rx + dx;
+            fpArr[fi + 1] = ry - 0.13 * (dx * dx + dz * dz) * h;
+            fpArr[fi + 2] = rz + dz;
+          }
+          fpAttr.needsUpdate = true;
         }
-        fpAttr.needsUpdate = true;
 
         for (let cg = 0; cg < coreGlowSprites.length; cg++) {
           const sp = coreGlowSprites[cg];
@@ -7157,15 +9367,16 @@
         starHalo.scale.setScalar(2.45 + Math.sin(elapsed * 3.4) * 0.18);
         starFlareStreak.material.opacity = 0.38 + 0.16 * Math.sin(elapsed * 2.7);
 
-        // Morph & Sway the 156 Physical 3D Couture Jewel Ornaments
+        // Morph & Sway the 156 Physical 3D Couture Jewel Ornaments (Zero Heap Allocations!)
+        const jLerp = Math.min(1, dt * 7.5);
         for (let j = 0; j < coutureJewels.length; j++) {
           const jw = coutureJewels[j];
-          const jTarget = jw.treeSlot.clone();
-          if (state.heartBlend > 0.005) jTarget.lerp(jw.heartSlot, state.heartBlend);
-          if (state.scatterBlend > 0.005) jTarget.lerp(jw.scatterSlot, state.scatterBlend);
-          if (state.nebulaBlend > 0.005) jTarget.lerp(jw.nebulaSlot, state.nebulaBlend);
-          if (state.vortexBlend > 0.005) jTarget.lerp(jw.vortexSlot, state.vortexBlend);
-          jw.curPos.lerp(jTarget, Math.min(1, dt * 7.5));
+          _jTargetScratch.copy(jw.treeSlot);
+          if (state.heartBlend > 0.005) _jTargetScratch.lerp(jw.heartSlot, state.heartBlend);
+          if (state.scatterBlend > 0.005) _jTargetScratch.lerp(jw.scatterSlot, state.scatterBlend);
+          if (state.nebulaBlend > 0.005) _jTargetScratch.lerp(jw.nebulaSlot, state.nebulaBlend);
+          if (state.vortexBlend > 0.005) _jTargetScratch.lerp(jw.vortexSlot, state.vortexBlend);
+          jw.curPos.lerp(_jTargetScratch, jLerp);
           jw.holder.position.copy(jw.curPos);
           applyLocalCantilever(jw.holder.position, jw.curPos.y, 1.0 + 0.08 * jw.curPos.length());
           jw.holder.position.y += Math.sin(elapsed * 2.0 + jw.phase) * 0.018;
@@ -7190,28 +9401,76 @@
           camera.updateProjectionMatrix();
         }
 
-        const orbitPos = new THREE.Vector3(0, state.camYCur, state.camDistCur);
-        const orbitLook = new THREE.Vector3(bendWorldX * 0.14, state.lookYCur, 0);
+        _orbitPosScratch.set(0, state.camYCur, state.camDistCur);
+        _orbitLookScratch.set(bendWorldX * 0.14, state.lookYCur, 0);
 
         if (state.sitPovBlend > 0.005) {
           const seatAng = state.yaw;
-          const povPos = new THREE.Vector3(Math.sin(seatAng) * 4.35, 0.92, Math.cos(seatAng) * 4.35);
+          _povPosScratch.set(Math.sin(seatAng) * 4.35, 0.92, Math.cos(seatAng) * 4.35);
           const lookAng = seatAng + Math.PI + state.sitLookYaw;
-          const povLook = new THREE.Vector3(
-            povPos.x + Math.sin(lookAng) * 4.5,
+          _povLookScratch.set(
+            _povPosScratch.x + Math.sin(lookAng) * 4.5,
             1.45 + state.sitLookPitch * 5.2,
-            povPos.z + Math.cos(lookAng) * 4.5
+            _povPosScratch.z + Math.cos(lookAng) * 4.5
           );
-          camera.position.lerpVectors(orbitPos, povPos, state.sitPovBlend);
-          camera.lookAt(orbitLook.clone().lerp(povLook, state.sitPovBlend));
+          camera.position.lerpVectors(_orbitPosScratch, _povPosScratch, state.sitPovBlend);
+          _orbitLookScratch.lerp(_povLookScratch, state.sitPovBlend);
+          camera.lookAt(_orbitLookScratch);
         } else {
-          camera.position.copy(orbitPos);
-          camera.lookAt(orbitLook);
+          camera.position.copy(_orbitPosScratch);
+          camera.lookAt(_orbitLookScratch);
         }
 
         worldPivot.updateMatrixWorld();
 
-        // Update All 64–108 1:1 Mochi Frog Ornaments (360° Turntable + Cantilever Sway + Centrifugal Pendulum!)
+        // Coalesced Once-Per-Frame Drag Plane Projection & 15Hz Throttled Hover Raycast
+        if (state.draggedMochi) {
+          raycaster.setFromCamera(pointerNDC, camera);
+          if (raycaster.ray.intersectPlane(dragPlane, dragHitWorld)) {
+            _dragLocalScratch.copy(dragHitWorld);
+            treeGroup.worldToLocal(_dragLocalScratch);
+            _dragLocalScratch.y = clamp(_dragLocalScratch.y, 0.55, 8.6);
+            state.draggedMochi.dragLocalTarget.copy(_dragLocalScratch);
+          }
+        } else if (pointerHoverDirty && !state.isDraggingScene && !state.isBendingTree && introCeremony.phase === 'tree') {
+          hoverFrameSkip = (hoverFrameSkip + 1) % 4;
+          if (hoverFrameSkip === 0) {
+            pointerHoverDirty = false;
+            raycaster.setFromCamera(pointerNDC, camera);
+            let hitObj = null;
+            const mHits = raycaster.intersectObjects(mochiHitMeshes, false);
+            if (mHits.length > 0) {
+              hitObj = mHits[0].object;
+            } else if (raycaster.intersectObject(starHitMesh, false).length > 0) {
+              hitObj = starHitMesh;
+            } else {
+              const cHits = raycaster.intersectObjects(greetingCardHits, false);
+              if (cHits.length > 0) hitObj = cHits[0].object;
+              else {
+                const pHits = raycaster.intersectObjects(photoHitMeshes, false);
+                if (pHits.length > 0) hitObj = pHits[0].object;
+              }
+            }
+            container.classList.toggle('hovering-interactive', Boolean(hitObj));
+            if (hitObj && hitObj.userData.mochiItem) {
+              const m = hitObj.userData.mochiItem;
+              if (m !== lastHoveredMochi) {
+                lastHoveredMochi = m;
+                if (constellationState.enabled || isShiftWeaving) {
+                  addMochiToConstellationHarp(m);
+                } else {
+                  m.squishVel -= 2.4 * (0.5 + state.bounciness * 0.65);
+                  m.velZ += (Math.random() - 0.5) * 2.8 + state.pointerVelX * 0.25;
+                  SoundEngine.playFoley('celesta', m.hNorm);
+                }
+              }
+            } else {
+              lastHoveredMochi = null;
+            }
+          }
+        }
+
+        // Update All 64–108 1:1 Mochi Frog Ornaments (Zero Heap Allocations!)
         const stiffness = 135 + state.wiggleTempo * 195;
         const damping = 10.8 - state.bounciness * 7.2;
         const wiggleFreq = 2.4 + state.wiggleTempo * 3.8;
@@ -7219,16 +9478,17 @@
         for (let i = 0; i < mochiItems.length; i++) {
           const m = mochiItems[i];
 
-          let baseSlot = m.hangSlot;
-          if (state.nailongPose === 'neat') baseSlot = m.neatSlot;
-          else if (state.nailongPose === 'stack') baseSlot = m.stackSlot;
+          let rawSlot = m.hangSlot;
+          if (state.nailongPose === 'neat') rawSlot = m.neatSlot;
+          else if (state.nailongPose === 'stack') rawSlot = m.stackSlot;
+          _baseSlotScratch.copy(rawSlot);
 
           const inPartySeat = (m.index < 12 && state.gatherBlend > 0.01 && partySeats[m.index].occupied);
           if (inPartySeat) {
-            baseSlot = baseSlot.clone().lerp(m.gatherSlot, clamp(state.gatherBlend, 0, 1));
+            _baseSlotScratch.lerp(m.gatherSlot, clamp(state.gatherBlend, 0, 1));
           }
-
-          const targetPos = baseSlot.clone();
+          const baseSlot = _baseSlotScratch;
+          const targetPos = _targetPosScratch.copy(baseSlot);
           if (state.heartBlend > 0.005) targetPos.lerp(m.heartSlot, state.heartBlend);
           if (state.scatterBlend > 0.005) targetPos.lerp(m.scatterSlot, state.scatterBlend);
           if (state.nebulaBlend > 0.005) targetPos.lerp(m.nebulaSlot, state.nebulaBlend);
@@ -7251,6 +9511,41 @@
             posArr[3] = m.curPos.x; posArr[4] = m.curPos.y; posArr[5] = m.curPos.z;
             tetherGeo.attributes.position.needsUpdate = true;
             tetherLine.visible = true;
+          } else if (m.slingTimer && m.slingTimer > 0) {
+            // Slingshot Pinball Flight & Neighbor Chain-Reaction Collisions!
+            m.slingTimer -= dt;
+            const pullForceX = (targetPos.x - m.curPos.x) * 42;
+            const pullForceY = (targetPos.y - m.curPos.y) * 42;
+            const pullForceZ = (targetPos.z - m.curPos.z) * 42;
+            m.slingVel.x = (m.slingVel.x + pullForceX * dt) * Math.exp(-4.4 * dt);
+            m.slingVel.y = (m.slingVel.y + pullForceY * dt) * Math.exp(-4.4 * dt);
+            m.slingVel.z = (m.slingVel.z + pullForceZ * dt) * Math.exp(-4.4 * dt);
+            m.curPos.x += m.slingVel.x * dt;
+            m.curPos.y += m.slingVel.y * dt;
+            m.curPos.z += m.slingVel.z * dt;
+
+            if (m.slingVel.lengthSq() > 2.2) {
+              for (let k = 0; k < mochiItems.length; k++) {
+                if (k === i || (m.lastBumpedSet && m.lastBumpedSet.has(k))) continue;
+                const other = mochiItems[k];
+                const dx = m.curPos.x - other.curPos.x;
+                const dy = m.curPos.y - other.curPos.y;
+                const dz = m.curPos.z - other.curPos.z;
+                if (dx * dx + dy * dy + dz * dz < 0.88) {
+                  if (m.lastBumpedSet) m.lastBumpedSet.add(k);
+                  other.hopVel = 2.4;
+                  other.squishVel = -4.6;
+                  other.velZ += (dx >= 0 ? -3.8 : 3.8);
+                  other.spinTarget += Math.PI * 2;
+                  tmpWorldPos.copy(other.anchor.position).applyMatrix4(treeGroup.matrixWorld);
+                  spawnStardustBurst(tmpWorldPos, 9, k % 2 === 0);
+                  SoundEngine.playFoley('celesta', other.hNorm);
+                  if (k === sovereignMochiIdx) {
+                    triggerSovereignCrownJackpot(other);
+                  }
+                }
+              }
+            }
           } else {
             m.curPos.lerp(targetPos, Math.min(1, dt * 11.5));
           }
@@ -7319,6 +9614,33 @@
           }
         }
 
+        // Animate Floating Golden Sovereign Crown & Live 3D Constellation Harp Strings
+        if (sovereignCrownGroup.parent) {
+          sovereignCrownGroup.rotation.y = elapsed * 1.45;
+          sovereignCrownGroup.position.y = 0.045 + Math.sin(elapsed * 3.1) * 0.024;
+          crownHaloSprite.material.opacity = 0.62 + 0.28 * Math.sin(elapsed * 3.8);
+        }
+
+        if (constellationState.nodes.length > 0) {
+          const cnt = constellationState.nodes.length;
+          for (let hi = 0; hi < cnt; hi++) {
+            const ap = constellationState.nodes[hi].anchor.position;
+            harpLinePositions[hi * 3]     = ap.x;
+            harpLinePositions[hi * 3 + 1] = ap.y - 0.34 * (constellationState.nodes[hi].curScale || 1);
+            harpLinePositions[hi * 3 + 2] = ap.z + 0.05;
+          }
+          harpLineGeo.attributes.position.needsUpdate = true;
+          harpLineGeo.setDrawRange(0, cnt);
+          constellationState.pulseBoost = Math.max(0, constellationState.pulseBoost - dt * 1.8);
+          harpLineMat.opacity = 0.62 + 0.34 * constellationState.pulseBoost + 0.12 * Math.sin(elapsed * 4.0);
+          harpNodePointsMat.size = 0.66 + 0.25 * constellationState.pulseBoost;
+          constellationHarpLine.visible = true;
+          constellationHarpDots.visible = true;
+        } else {
+          constellationHarpLine.visible = false;
+          constellationHarpDots.visible = false;
+        }
+
         if (partyTableGroup.visible) {
           partySeats.forEach((seat, sIdx) => {
             seat.steam.visible = seat.occupied;
@@ -7327,17 +9649,18 @@
           });
         }
 
-        photoCards.forEach((pc) => {
+        for (let pi = 0; pi < photoCards.length; pi++) {
+          const pc = photoCards[pi];
           if (state.focusedPhotoCard === pc) {
-            const frontDir = new THREE.Vector3(0, 0, -3.4).applyQuaternion(camera.quaternion).add(camera.position);
-            pc.root.position.lerp(frontDir, Math.min(1, dt * 7));
+            _photoVecScratch.set(0, 0, -3.4).applyQuaternion(camera.quaternion).add(camera.position);
+            pc.root.position.lerp(_photoVecScratch, Math.min(1, dt * 7));
             pc.root.quaternion.slerp(camera.quaternion, Math.min(1, dt * 7));
             pc.curScale = lerp(pc.curScale, 1.32, Math.min(1, dt * 7));
           } else {
-            const localTarget = pc.treeSlot.clone().lerp(pc.nebulaSlot, clamp(state.nebulaBlend, 0, 1));
-            applyLocalCantilever(localTarget, localTarget.y, 1.0 - clamp(state.nebulaBlend, 0, 1));
-            const worldTarget = localTarget.applyMatrix4(worldPivot.matrixWorld);
-            pc.root.position.lerp(worldTarget, Math.min(1, dt * 8));
+            _photoVecScratch.copy(pc.treeSlot).lerp(pc.nebulaSlot, clamp(state.nebulaBlend, 0, 1));
+            applyLocalCantilever(_photoVecScratch, _photoVecScratch.y, 1.0 - clamp(state.nebulaBlend, 0, 1));
+            _photoVecScratch.applyMatrix4(worldPivot.matrixWorld);
+            pc.root.position.lerp(_photoVecScratch, Math.min(1, dt * 8));
             dummyObj.position.copy(pc.root.position);
             dummyObj.lookAt(camera.position);
             pc.root.quaternion.slerp(dummyObj.quaternion, Math.min(1, dt * 7));
@@ -7345,7 +9668,7 @@
             pc.curScale = lerp(pc.curScale, targetSc, Math.min(1, dt * 6));
           }
           pc.root.scale.setScalar(pc.curScale);
-        });
+        }
 
         greetingCards3D.forEach((gc, idx) => {
           gc.anchor.visible = nonTree < 0.5;
@@ -7383,31 +9706,164 @@
           b.sprite.material.opacity = 1 - b.age / b.life;
         }
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+        // Step Ambient & Summoned 3D Celestial Shooting Meteors
+        if (elapsed >= nextAutoMeteorAt) {
+          nextAutoMeteorAt = elapsed + 11.5 + Math.random() * 6.5;
+          if (introCeremony.phase === 'tree') spawnShootingMeteor(false);
+        }
+        for (let mi = activeMeteors.length - 1; mi >= 0; mi--) {
+          const mt = activeMeteors[mi];
+          mt.age += dt;
+          const tNorm = mt.age / mt.life;
+          if (tNorm >= 1.0) {
+            scene.remove(mt.line);
+            scene.remove(mt.headSprite);
+            mt.geo.dispose();
+            mt.lineMat.dispose();
+            mt.headSprite.material.dispose();
+            activeMeteors.splice(mi, 1);
+            continue;
+          }
+          const headT = clamp(1 - Math.pow(1 - tNorm, 1.85), 0, 1);
+          const tailLen = 0.24 * Math.sin(tNorm * Math.PI);
+          const arr = mt.geo.attributes.position.array;
+          for (let s = 0; s < mt.segCount; s++) {
+            const st = clamp(headT - tailLen * (1 - s / (mt.segCount - 1)), 0, 1);
+            const pt = mt.curve.getPoint(st);
+            arr[s * 3]     = pt.x;
+            arr[s * 3 + 1] = pt.y;
+            arr[s * 3 + 2] = pt.z;
+          }
+          mt.geo.attributes.position.needsUpdate = true;
+          const headPt = mt.curve.getPoint(headT);
+          mt.headSprite.position.copy(headPt);
+          const env = Math.sin(tNorm * Math.PI);
+          mt.lineMat.opacity = 0.88 * env;
+          mt.headSprite.material.opacity = 0.95 * env;
+          mt.headSprite.scale.setScalar(1.0 + 0.75 * env);
+        }
+
+        // Single Merged Lightweight 2D Layer (#opticalCursorCanvas at 1.35x DPR): Silk Wake + Optical Reticle
         for (let i = cursorTrail.length - 1; i >= 0; i--) {
           cursorTrail[i].age += dt;
-          if (cursorTrail[i].age > 0.36) cursorTrail.splice(i, 1);
+          if (cursorTrail[i].age > 0.34) cursorTrail.splice(i, 1);
         }
-        if (cursorTrail.length > 2) {
-          for (let i = 1; i < cursorTrail.length; i++) {
-            const p0 = cursorTrail[i - 1];
-            const p1 = cursorTrail[i];
-            const alpha = (1 - p1.age / 0.36) * 0.48;
+        if (hasFinePointer && opticalCursorCtx && opticalCursorCanvas) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+          const hasWork = opticalCursor.active || cursorTrail.length > 0 || opticalCursor.ripples.length > 0;
+          if (hasWork || _opticalCanvasDirty) {
+            opticalCursorCtx.clearRect(0, 0, opticalCursorCanvas.width, opticalCursorCanvas.height);
+            _opticalCanvasDirty = hasWork;
+          }
+          if (cursorTrail.length > 3) {
             const trCol = foliageUniforms.uPal3.value;
-            overlayCtx.strokeStyle = `rgba(${Math.round(trCol.r * 255)}, ${Math.round(trCol.g * 255)}, ${Math.round(trCol.b * 255)}, ${alpha.toFixed(3)})`;
-            overlayCtx.lineWidth = (1 - p1.age / 0.36) * 3.5 * dpr;
-            overlayCtx.lineCap = 'round';
-            overlayCtx.beginPath();
-            overlayCtx.moveTo(p0.x * dpr, p0.y * dpr);
-            overlayCtx.lineTo(p1.x * dpr, p1.y * dpr);
-            overlayCtx.stroke();
+            const cr = Math.round(trCol.r * 255);
+            const cg = Math.round(trCol.g * 255);
+            const cb = Math.round(trCol.b * 255);
+            opticalCursorCtx.lineCap = 'round';
+            opticalCursorCtx.lineJoin = 'round';
+            for (let i = 1; i < cursorTrail.length - 1; i++) {
+              const p0 = cursorTrail[i - 1];
+              const p1 = cursorTrail[i];
+              const p2 = cursorTrail[i + 1];
+              const lifeFrac = clamp(1 - p1.age / 0.34, 0, 1);
+              opticalCursorCtx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${(lifeFrac * 0.30).toFixed(3)})`;
+              opticalCursorCtx.lineWidth = (0.5 + lifeFrac * 1.9) * dpr;
+              opticalCursorCtx.beginPath();
+              opticalCursorCtx.moveTo((p0.x + p1.x) * 0.5 * dpr, (p0.y + p1.y) * 0.5 * dpr);
+              opticalCursorCtx.quadraticCurveTo(p1.x * dpr, p1.y * dpr, (p1.x + p2.x) * 0.5 * dpr, (p1.y + p2.y) * 0.5 * dpr);
+              opticalCursorCtx.stroke();
+            }
+          }
+          if (opticalCursor.active) {
+            [opticalCursor.ringX, opticalCursor.ringVx] = stepSpring(
+              opticalCursor.ringX, opticalCursor.ringVx, opticalCursor.rawX, 260, 21.5, dt
+            );
+            [opticalCursor.ringY, opticalCursor.ringVy] = stepSpring(
+              opticalCursor.ringY, opticalCursor.ringVy, opticalCursor.rawY, 260, 21.5, dt
+            );
+            const targetR = opticalCursor.pressed ? 10.5 : (opticalCursor.hovering ? 22.5 : 13.5);
+            [opticalCursor.radius, opticalCursor.radiusVel] = stepSpring(
+              opticalCursor.radius, opticalCursor.radiusVel, targetR, 230, 18.0, dt
+            );
+
+            const speed = Math.hypot(opticalCursor.ringVx, opticalCursor.ringVy);
+            const stretch = clamp(speed / 1900, 0, 0.34);
+            const angle = Math.atan2(opticalCursor.ringVy, opticalCursor.ringVx);
+            const rx = Math.max(5, opticalCursor.radius * (1 + stretch)) * dpr;
+            const ry = Math.max(5, opticalCursor.radius * (1 - stretch * 0.55)) * dpr;
+
+            const trCol = foliageUniforms.uPal3.value;
+            const cr = Math.round(lerp(236, trCol.r * 255, 0.35));
+            const cg = Math.round(lerp(212, trCol.g * 255, 0.35));
+            const cb = Math.round(lerp(168, trCol.b * 255, 0.35));
+
+            // Outer Inertial Hairline Loupe Ring
+            opticalCursorCtx.save();
+            opticalCursorCtx.translate(opticalCursor.ringX * dpr, opticalCursor.ringY * dpr);
+            opticalCursorCtx.rotate(angle);
+            if (opticalCursor.hovering) {
+              const g = opticalCursorCtx.createRadialGradient(0, 0, 0, 0, 0, rx);
+              g.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, 0.03)`);
+              g.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0.14)`);
+              opticalCursorCtx.fillStyle = g;
+              opticalCursorCtx.beginPath();
+              opticalCursorCtx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+              opticalCursorCtx.fill();
+            }
+            opticalCursorCtx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${opticalCursor.hovering ? 0.78 : 0.46})`;
+            opticalCursorCtx.lineWidth = (opticalCursor.hovering ? 1.15 : 0.9) * dpr;
+            opticalCursorCtx.beginPath();
+            opticalCursorCtx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+            opticalCursorCtx.stroke();
+
+            // 4 Delicate Jeweler's Compass Ticks on Hover
+            if (opticalCursor.hovering) {
+              opticalCursorCtx.rotate(-angle + elapsed * 0.45);
+              opticalCursorCtx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, 0.58)`;
+              opticalCursorCtx.lineWidth = 0.85 * dpr;
+              const tickIn = rx * 0.76;
+              const tickOut = rx * 0.96;
+              for (let k = 0; k < 4; k++) {
+                const a = k * Math.PI * 0.5;
+                opticalCursorCtx.beginPath();
+                opticalCursorCtx.moveTo(Math.cos(a) * tickIn, Math.sin(a) * tickIn);
+                opticalCursorCtx.lineTo(Math.cos(a) * tickOut, Math.sin(a) * tickOut);
+                opticalCursorCtx.stroke();
+              }
+            }
+            opticalCursorCtx.restore();
+
+            // Zero-Latency Champagne Pinpoint Core
+            opticalCursorCtx.fillStyle = `rgba(255, 248, 232, ${opticalCursor.hovering ? 0.98 : 0.88})`;
+            opticalCursorCtx.beginPath();
+            opticalCursorCtx.arc(opticalCursor.rawX * dpr, opticalCursor.rawY * dpr, (opticalCursor.pressed ? 2.6 : 1.9) * dpr, 0, Math.PI * 2);
+            opticalCursorCtx.fill();
+
+            // Expanding Click Shockwave Rings
+            for (let ri = opticalCursor.ripples.length - 1; ri >= 0; ri--) {
+              const rp = opticalCursor.ripples[ri];
+              rp.age += dt;
+              if (rp.age >= rp.life) {
+                opticalCursor.ripples.splice(ri, 1);
+                continue;
+              }
+              const p = rp.age / rp.life;
+              const easeOut = 1 - Math.pow(1 - p, 2.4);
+              const rad = (8 + easeOut * 30) * dpr;
+              opticalCursorCtx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${((1 - p) * 0.55).toFixed(3)})`;
+              opticalCursorCtx.lineWidth = 0.95 * dpr;
+              opticalCursorCtx.beginPath();
+              opticalCursorCtx.arc(rp.x * dpr, rp.y * dpr, rad, 0, Math.PI * 2);
+              opticalCursorCtx.stroke();
+            }
           }
         }
 
-        updateIntroAndBlessingStage(dt, elapsed);
-
         renderer.render(scene, camera);
+
+        updateIntroAndBlessingStage(dt, elapsed);
+        updateFogMirrorStage(dt);
       }
 
       animate();
