@@ -9,7 +9,6 @@
 
 ## 亮点
 
-- **三段开幕**：蜡封贺卡启封 → 雾镜祝福（点任意处融雾入林）→ 星光树展开，全程可重播。
 - **64 只麻薯青蛙**：9 帧 360° 转台贴图 + 流变着色器，每只都有独立的呼吸、挤压与回弹。
 - **空间装置**：three.js 实时渲染极光穹顶、黑曜镜面湖、祖母绿星光树与满树玻璃彩球，12 座炉边座椅环绕。
 - **可玩**：挤料出麻薯、多米诺人浪、派对模式；射线拾取可直接戳肚子、拎起、拖拽。
@@ -20,8 +19,7 @@
 
 ## 从抖音来的朋友
 
-- [打开这棵圣诞树](https://htmlpreview.github.io/?https://github.com/rtzeromega/mochi-tree/blob/main/index.html)。iPhone 用户可将此链接粘贴到 Safari 地址栏，打开后轻点蜡封。电脑也可双击本地 `index.html`。
-- 开场先点蜡封启封贺卡，看到「Merry Christmas」那一屏后点任意处融雾入林，才进入主场景。
+- [打开这棵圣诞树](https://htmlpreview.github.io/?https://github.com/rtzeromega/mochi-tree/blob/main/index.html)。iPhone 用户可将此链接粘贴到 Safari 地址栏，打开后即进入互动场景。电脑也可双击本地 `index.html`。不支持脚本的文件预览会直接显示圣诞树静态图。
 - 拖动画面转视角，滚轮缩放，点麻薯肚子会陷下去，按住可以拎起来。
 - 手机端 3D 负载较重，建议用电脑看全效果。
 - 喜欢的话，点一下右上角的猫头图标（GitHub Star），或仓库右上角的 **Star**——这棵树能不能长到更多人的时间线里，就靠这一下。
