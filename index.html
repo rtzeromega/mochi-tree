@@ -1970,21 +1970,29 @@
     }
 
     /* Sculpted Bordeaux-Crimson & Champagne-Gold Molten Wax Seal Clasp */
-    .card-seal-cluster {
+    #waxSealOpenBtn {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
       pointer-events: auto;
     }
 
-    #waxSealOpenBtn {
+    #waxSealOpenBtn:focus-visible {
+      outline: 2px solid #f3dfb9;
+      outline-offset: 5px;
+    }
+
+    .card-seal-medallion {
       position: relative;
       width: 62px;
       height: 62px;
-      border: none;
       border-radius: 52% 48% 50% 50% / 49% 52% 48% 51%;
-      cursor: pointer;
       background:
         radial-gradient(circle at 34% 28%, #c9484b 0%, #8f2228 48%, #541015 88%, #3b0a0e 100%);
       box-shadow:
@@ -1999,7 +2007,7 @@
       transition: transform 0.42s var(--ease-spring), box-shadow 0.38s var(--ease-silk);
     }
 
-    #waxSealOpenBtn::before {
+    .card-seal-medallion::before {
       content: "";
       position: absolute;
       inset: 7px;
@@ -2021,7 +2029,7 @@
       transition: transform 0.45s var(--ease-spring);
     }
 
-    #waxSealOpenBtn:hover {
+    #waxSealOpenBtn:hover .card-seal-medallion {
       transform: scale(1.08) translateY(-1px);
       box-shadow:
         0 16px 34px rgba(0, 0, 0, 0.74),
@@ -2034,7 +2042,7 @@
       transform: rotate(12deg) scale(1.06);
     }
 
-    #waxSealOpenBtn:active {
+    #waxSealOpenBtn:active .card-seal-medallion {
       transform: scale(0.94);
     }
 
@@ -2399,7 +2407,7 @@
         height: auto;
         margin-bottom: 6px;
       }
-      #waxSealOpenBtn {
+      .card-seal-medallion {
         width: 54px;
         height: 54px;
       }
@@ -2649,15 +2657,15 @@
             <canvas id="cardCameoFrogCanvas" width="450" height="460"></canvas>
           </div>
 
-          <div class="card-seal-cluster">
-            <button id="waxSealOpenBtn" type="button" aria-label="Unseal Winter Greeting Card" data-tip="启封冬日贺卡 · Unseal">
+          <button id="waxSealOpenBtn" type="button" aria-label="Unseal Winter Greeting Card" aria-labelledby="cardSealWhisper" data-tip="启封冬日贺卡 · Unseal">
+            <span class="card-seal-medallion" aria-hidden="true">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2.6l2.3 6.1 6.1 2.3-6.1 2.3-2.3 6.1-2.3-6.1-6.1-2.3 6.1-2.3L12 2.6z"/>
                 <circle cx="12" cy="11" r="1.35"/>
               </svg>
-            </button>
+            </span>
             <span class="card-seal-whisper i18n-crossfade" id="cardSealWhisper">轻 启</span>
-          </div>
+          </button>
         </div>
       </div>
     </div>
