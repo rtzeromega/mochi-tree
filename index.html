@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MochiTree — Spatial Soft-Body Installation</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
   <style>
     :root {
       --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1983,6 +1980,22 @@
       pointer-events: auto;
     }
 
+    #waxSealOpenBtn[hidden] { display: none; }
+
+    #cardBrowserEntry {
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #e6cfa3;
+      pointer-events: auto;
+    }
+
+    #cardBrowserEntry a {
+      display: inline-block;
+      padding: 10px;
+      color: #fff2db;
+    }
+
     #waxSealOpenBtn:focus-visible {
       outline: 2px solid #f3dfb9;
       outline-offset: 5px;
@@ -2657,7 +2670,11 @@
             <canvas id="cardCameoFrogCanvas" width="450" height="460"></canvas>
           </div>
 
-          <button id="waxSealOpenBtn" type="button" aria-label="Unseal Winter Greeting Card" aria-labelledby="cardSealWhisper" data-tip="启封冬日贺卡 · Unseal">
+          <div id="cardBrowserEntry">
+            <p id="cardBootMessage" role="status">互动贺卡需要在浏览器中打开。</p>
+            <a href="https://htmlpreview.github.io/?https://github.com/rtzeromega/mochi-tree/blob/main/index.html">在 Safari 中打开圣诞树</a>
+          </div>
+          <button id="waxSealOpenBtn" hidden type="button" aria-label="Unseal Winter Greeting Card" aria-labelledby="cardSealWhisper" data-tip="启封冬日贺卡 · Unseal">
             <span class="card-seal-medallion" aria-hidden="true">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2.6l2.3 6.1 6.1 2.3-6.1 2.3-2.3 6.1-2.3-6.1-6.1-2.3 6.1-2.3L12 2.6z"/>
@@ -3197,7 +3214,7 @@
   </div>
 
   <script>
-    (() => {
+    function startMochiTree() {
       'use strict';
 
       // =========================================================================
@@ -3627,6 +3644,7 @@
         turnStrip.addEventListener('error', () => {
           turnStrip.src = turnStrip.dataset.embeddedSrc;
         }, { once: true });
+        turnStrip.crossOrigin = 'anonymous';
         turnStrip.src = turnStrip.dataset.src;
       }
       if (hoodImgEl.complete) {
@@ -9863,6 +9881,36 @@
 
       animate();
       setTimeout(pulseAura, 350);
+      document.getElementById('cardBrowserEntry').hidden = true;
+      waxSealOpenBtnEl.hidden = false;
+    }
+
+    (() => {
+      const status = document.getElementById('cardBootMessage');
+      status.textContent = '正在加载圣诞树…';
+      const engine = document.createElement('script');
+      engine.onload = () => {
+        try {
+          startMochiTree();
+        } catch (err) {
+          console.error(err);
+          status.textContent = '3D 画面未能启动，请在支持 WebGL 的浏览器中重新打开。';
+        }
+      };
+      engine.onerror = () => {
+        status.textContent = '3D 组件加载失败，请检查网络后刷新。';
+      };
+      engine.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      document.head.appendChild(engine);
+
+      for (const url of [
+        'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js',
+        'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js'
+      ]) {
+        const script = document.createElement('script');
+        script.src = url;
+        document.head.appendChild(script);
+      }
     })();
   </script>
 </body>

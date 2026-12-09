@@ -20,7 +20,7 @@
 
 ## 从抖音来的朋友
 
-- 直接用电脑浏览器打开 **https://xjsbx8.github.io/mochi-tree/**（或本地打开 `index.html`）就能玩，不用注册、不装任何东西。
+- [打开这棵圣诞树](https://htmlpreview.github.io/?https://github.com/rtzeromega/mochi-tree/blob/main/index.html)。iPhone 用户可将此链接粘贴到 Safari 地址栏，打开后轻点蜡封。电脑也可双击本地 `index.html`。
 - 开场先点蜡封启封贺卡，看到「Merry Christmas」那一屏后点任意处融雾入林，才进入主场景。
 - 拖动画面转视角，滚轮缩放，点麻薯肚子会陷下去，按住可以拎起来。
 - 手机端 3D 负载较重，建议用电脑看全效果。
